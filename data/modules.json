@@ -41,7 +41,8 @@
       "description": "Come funzionano i componenti di un computer: archiviazione, accesso ai dati e prestazioni.",
       "icon": "assets/icons/areas/computer-essentials.svg",
       "scenarios": [
-        { "id": "hdd-vs-ssd", "title": "HDD vs SSD", "available": true }
+        { "id": "hdd-vs-ssd", "title": "HDD vs SSD", "available": true },
+        { "id": "input-output", "title": "Dispositivi di input e output", "available": true }
       ]
     }
   ]

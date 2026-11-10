@@ -7,6 +7,7 @@ const token = require("./token.spec.js");
 const llm = require("./llm.spec.js");
 const packet = require("./packet.spec.js");
 const disk = require("./disk.spec.js");
+const ioDevices = require("./io.spec.js");
 
 async function main() {
   const summaries = [];
@@ -19,6 +20,7 @@ async function main() {
   summaries.push(await llm.run());
   summaries.push(await packet.run());
   summaries.push(await disk.run());
+  summaries.push(await ioDevices.run());
 
   const totalChecks = summaries.reduce((sum, s) => sum + s.total, 0);
   const totalFailed = summaries.reduce((sum, s) => sum + s.failed, 0);

@@ -1,0 +1,143 @@
+{
+  "areaLabel": "Computer Essentials",
+  "word": "CIAO",
+  "letters": [
+    { "char": "C", "ascii": 67, "bits": "01000011", "color": "primary", "pattern": "solid", "colorName": "blu" },
+    { "char": "I", "ascii": 73, "bits": "01001001", "color": "warning", "pattern": "stripes", "colorName": "ambra" },
+    { "char": "A", "ascii": 65, "bits": "01000001", "color": "success", "pattern": "dots", "colorName": "verde" },
+    { "char": "O", "ascii": 79, "bits": "01001111", "color": "error", "pattern": "grid", "colorName": "rosso" }
+  ],
+  "keyRows": ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
+  "actions": { "next": "Prosegui", "replay": "Rivedi", "restart": "Ricomincia" },
+  "settings": {
+    "defaultSpeed": 1,
+    "speeds": [
+      { "value": 0.5, "label": "0.5x" },
+      { "value": 1, "label": "1x" },
+      { "value": 2, "label": "2x" }
+    ]
+  },
+  "labels": {
+    "scenarioGroup": "Variante",
+    "stepperAria": "Passaggi dello scenario",
+    "stepCounter": "Passaggio {n} di {total}",
+    "stepLocked": "Completa prima il passaggio precedente",
+    "stepLockedSr": "bloccato",
+    "stepDone": "completato",
+    "settings": "Impostazioni",
+    "speedGroup": "Velocità dell'animazione",
+    "info": "Informazioni sul modello semplificato",
+    "proceedBusy": "Attendi la fine dell'animazione",
+    "sceneAria": "Animazione: il dato CIAO attraversa i dispositivi",
+    "tagInput": "input",
+    "tagCpu": "elaborazione",
+    "tagOutput": "output",
+    "fieldPlaceholder": "Scrivi un messaggio…",
+    "colorLetter": "{char}, colore {colorName}"
+  },
+  "variants": [
+    {
+      "id": "keyboard",
+      "name": "Tastiera",
+      "devices": { "input": "Tastiera", "cpu": "CPU", "output": "Monitor" },
+      "shiftLabel": "Maiusc",
+      "info": "Semplificazione didattica. La tastiera fisica non manda direttamente numeri ASCII: manda un segnale per ogni tasto e sono il sistema operativo e i programmi a trasformarlo in carattere. La CPU esegue le istruzioni e lavora sui dati digitali, ma la codifica dei caratteri non è un suo compito esclusivo. Anche sul monitor il testo passa da font e grafica prima di diventare visibile.",
+      "steps": [
+        {
+          "title": "Input",
+          "text": "La tastiera è un dispositivo di input: serve a dare informazioni al computer. Ogni volta che premi un tasto, il computer riceve un segnale. Premiamo Maiusc e poi C, I, A, O: i quattro segnali, messi insieme, formano il dato «CIAO»."
+        },
+        {
+          "title": "Elaborazione",
+          "text": "Il dato viaggia dentro il computer fino alla CPU, il processore: la parte che esegue le istruzioni e lavora sui dati. Il computer può elaborare soltanto informazioni digitali, cioè rappresentate con numeri. Per capire come, seguiamo CIAO passo dopo passo."
+        },
+        {
+          "title": "ASCII decimale",
+          "text": "Il computer non conosce le lettere: conosce solo i numeri. Per questo esiste una tabella di corrispondenza, chiamata ASCII, che dà un numero a ogni carattere. Qui CIAO si separa nelle sue quattro lettere e ognuna mostra il proprio numero: C = 67, I = 73, A = 65, O = 79."
+        },
+        {
+          "title": "Binario a 8 bit",
+          "text": "Anche i numeri vengono scritti con soli due simboli: 0 e 1, chiamati bit. Qui ogni numero usa 8 bit: 67 diventa 01000011. Ogni lettera ha quindi il suo numero e la sua sequenza di 0 e 1, sempre dello stesso colore."
+        },
+        {
+          "title": "Output",
+          "text": "Ora il percorso si inverte: gli 0 e 1 tornano numeri, i numeri tornano lettere e la parola CIAO è di nuovo intera. Il monitor è un dispositivo di output: serve a mostrare il risultato a chi usa il computer. Ecco CIAO sullo schermo."
+        }
+      ],
+      "captions": {
+        "ready": "La tastiera è pronta",
+        "shift": "Si tiene premuto Maiusc per scrivere le lettere maiuscole",
+        "press": "Tasto {char}: il computer riceve un segnale",
+        "composed": "I quattro segnali formano il dato digitale: CIAO",
+        "leave": "Il dato lascia la tastiera",
+        "cpuZoom": "Il dato arriva alla CPU",
+        "cpuWork": "La CPU esegue istruzioni e lavora sul dato",
+        "split": "Il dato si separa nelle sue quattro lettere",
+        "ascii": "{char} = {ascii} nella tabella ASCII",
+        "toBits": "Ogni numero si scrive con 8 bit",
+        "bits": "{ascii} si scrive {bits}",
+        "interpret": "Il computer rilegge gli 0 e 1: tornano numeri e poi lettere",
+        "recompose": "Le lettere si riuniscono nel dato CIAO",
+        "travelOut": "Il dato viaggia verso il monitor",
+        "arrive": "Il monitor riceve il dato",
+        "result": "Il monitor mostra la parola: CIAO"
+      }
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "devices": { "input": "Tastiera sullo schermo", "cpu": "Processore", "output": "Schermo" },
+      "shiftLabel": "⇧",
+      "app": {
+        "name": "Chiacchierio",
+        "contact": "Luca B.",
+        "incoming": "Ci vediamo alle 5?"
+      },
+      "info": "Semplificazione didattica. Gli smartphone usano di solito Unicode (UTF-8): per queste lettere maiuscole i numeri sono gli stessi dell'ASCII, quindi il modello resta corretto. Il processore (SoC) esegue le istruzioni, ma il testo viene gestito anche dal sistema operativo e dall'app. L'app «Chiacchierio» è inventata e qui il messaggio resta nella conversazione: non viene inviato a nessuno.",
+      "steps": [
+        {
+          "title": "Input",
+          "text": "Apri l'app di messaggi: si apre una conversazione e sullo schermo compare la tastiera. Lo schermo touch è un dispositivo di input: capisce dove lo tocchi. Tocchiamo Maiuscole e poi C, I, A, O: i quattro tocchi, messi insieme, formano il dato «CIAO»."
+        },
+        {
+          "title": "Elaborazione",
+          "text": "Il dato viaggia dentro lo smartphone fino al processore: la parte che esegue le istruzioni e lavora sui dati. Anche uno smartphone può elaborare soltanto informazioni digitali, cioè rappresentate con numeri. Per capire come, seguiamo CIAO passo dopo passo."
+        },
+        {
+          "title": "ASCII decimale",
+          "text": "Il telefono non conosce le lettere: conosce solo i numeri. Una tabella di corrispondenza, come l'ASCII, dà un numero a ogni carattere. Qui CIAO si separa nelle sue quattro lettere e ognuna mostra il proprio numero: C = 67, I = 73, A = 65, O = 79."
+        },
+        {
+          "title": "Binario a 8 bit",
+          "text": "Anche i numeri vengono scritti con soli due simboli: 0 e 1, chiamati bit. Qui ogni numero usa 8 bit: 67 diventa 01000011. Ogni lettera ha quindi il suo numero e la sua sequenza di 0 e 1, sempre dello stesso colore."
+        },
+        {
+          "title": "Output",
+          "text": "Ora il percorso si inverte: gli 0 e 1 tornano numeri, i numeri tornano lettere e la parola CIAO è di nuovo intera. Lo schermo è un dispositivo di output: mostra il risultato, qui come messaggio nella conversazione. È anche un dispositivo di input: lo stesso schermo che mostra le immagini sente anche i tocchi."
+        }
+      ],
+      "captions": {
+        "home": "Lo smartphone mostra la schermata iniziale",
+        "tapApp": "Tocco sull'icona dell'app di messaggi",
+        "chatOpen": "Si apre la conversazione",
+        "kbUp": "Sullo schermo compare la tastiera",
+        "ready": "La tastiera sullo schermo è pronta",
+        "shift": "Si tocca Maiuscole per scrivere le lettere maiuscole",
+        "press": "Tocco su {char}: lo schermo sente il tocco",
+        "composed": "I quattro tocchi formano il dato digitale: CIAO",
+        "leave": "Il dato lascia lo schermo e va al processore",
+        "cpuZoom": "Il dato arriva al processore",
+        "cpuWork": "Il processore esegue istruzioni e lavora sul dato",
+        "split": "Il dato si separa nelle sue quattro lettere",
+        "ascii": "{char} = {ascii} nella tabella ASCII",
+        "toBits": "Ogni numero si scrive con 8 bit",
+        "bits": "{ascii} si scrive {bits}",
+        "interpret": "Il telefono rilegge gli 0 e 1: tornano numeri e poi lettere",
+        "recompose": "Le lettere si riuniscono nel dato CIAO",
+        "travelOut": "Il dato torna verso lo schermo",
+        "arrive": "Lo schermo riceve il dato",
+        "result": "Lo schermo mostra il messaggio: CIAO"
+      }
+    }
+  ]
+}

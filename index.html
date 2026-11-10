@@ -64,6 +64,7 @@
   <link rel="stylesheet" href="css/scenarios/llm-response-cycle.css" />
   <link rel="stylesheet" href="css/scenarios/packet-journey.css" />
   <link rel="stylesheet" href="css/scenarios/disk-compare.css" />
+  <link rel="stylesheet" href="css/scenarios/io-devices.css" />
   <link rel="stylesheet" href="css/layouts/login-page.css" />
   <link rel="stylesheet" href="css/layouts/home-page.css" />
   <link rel="stylesheet" href="css/layouts/scenario-page.css" />
@@ -86,6 +87,7 @@
     import { renderLlmResponseCycle } from "./js/scenarios/renderers/llmResponseCycleRenderer.js";
     import { renderPacketJourney } from "./js/scenarios/renderers/packetJourneyRenderer.js";
     import { renderDiskCompare } from "./js/scenarios/renderers/diskCompareRenderer.js";
+    import { renderIoDevices } from "./js/scenarios/renderers/ioDevicesRenderer.js";
 
     initTheme();
 
@@ -97,6 +99,7 @@
     registerRenderer("llm-response-cycle", renderLlmResponseCycle);
     registerRenderer("packet-journey", renderPacketJourney);
     registerRenderer("disk-compare", renderDiskCompare);
+    registerRenderer("io-devices", renderIoDevices);
 
     registerRoute("#/login", createLoginPageController, { protected: false, title: "Accedi" });
     registerRoute("#/home", createHomePageController, { protected: true, title: "Home" });

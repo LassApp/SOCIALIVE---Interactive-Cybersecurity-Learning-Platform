@@ -1,0 +1,9 @@
+{
+  "id": "input-output",
+  "type": "io-devices",
+  "title": "Dispositivi di input e output",
+  "description": "La parola CIAO entra in un dispositivo da un dispositivo di input, viene rappresentata con numeri e bit, elaborata e mostrata da un dispositivo di output: la stessa storia su un computer con tastiera e su uno smartphone.",
+  "dataRefs": {
+    "io": "data/scenarios/input-output/io.json"
+  }
+}

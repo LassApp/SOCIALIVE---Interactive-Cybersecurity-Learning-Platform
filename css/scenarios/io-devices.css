@@ -1,0 +1,537 @@
+/**
+ * io-devices.css
+ * -----------------------------------------------------------------------
+ * Stile del renderer "io-devices" (scenario "Dispositivi di input e
+ * output"). Intestazione, selettore, barra dei passaggi, pannello velocità
+ * e riquadro di spiegazione usano le classi `sl-disk-compare__*` di
+ * disk-compare.css (stesso aspetto di HDD vs SSD, nessun CSS duplicato):
+ * questo file possiede SOLO palcoscenico, dispositivi 3D, carte-lettera e
+ * tesseratto.
+ *
+ * COLORI — nessun nuovo accostamento testo/sfondo: il testo è sempre
+ * --sl-color-text-primary/-secondary su bg-surface/bg-canvas/bg-elevated
+ * (già verificati). I 4 colori delle lettere (token -500 di
+ * primary/warning/success/error, gli stessi dei 4 pacchetti di "Viaggio
+ * dei dati") compaiono SOLO come bordi, trame e linee (elementi grafici,
+ * soglia 3:1), mai come sfondo di testo. Ogni lettera ha anche una trama
+ * (pieno, righe, punti, griglia) e il testo: l'informazione non dipende
+ * dal solo colore. Gli oggetti fisici (cornice del monitor, bordo dello
+ * smartphone) hanno un grigio scuro fisso in entrambi i temi.
+ *
+ * PROFONDITÀ — .world ha transform-style: preserve-3d; ogni oggetto vive
+ * in coordinate di mondo (--x, --y, --z, in px) e la camera è un solo
+ * transform su .world. Solo transform/opacity cambiano durante le
+ * animazioni (nessun reflow). Le durate passano da --k (moltiplicatore di
+ * velocità del renderer): global.css azzera comunque transizioni e
+ * animazioni con prefers-reduced-motion.
+ */
+
+.sl-io-devices {
+  --k: 1;
+}
+
+.sl-io-devices__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--sl-space-4);
+  align-items: start;
+}
+
+@media (max-width: 1099px) {
+  .sl-io-devices__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sl-io-devices__view {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  perspective: 1000px;
+  border-radius: var(--sl-radius-md);
+  background: radial-gradient(var(--sl-color-bg-elevated), transparent 78%);
+}
+
+@media (max-width: 719px) {
+  .sl-io-devices__view {
+    height: 320px;
+  }
+}
+
+.sl-io-devices__world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transition: transform calc(1.1s * var(--k)) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+/* Applicazione istantanea di uno stato (reset, ridimensionamento): nessuna transizione. */
+.sl-io-devices__world.is-instant,
+.sl-io-devices__world.is-instant *,
+.sl-io-devices__piece.is-instant {
+  transition: none !important;
+}
+
+.sl-io-devices__obj {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(calc(var(--x, 0) * 1px - 50%), calc(var(--y, 0) * 1px - 50%), var(--z, 0px));
+}
+
+/* --- Dispositivi ------------------------------------------------------------------------- */
+
+.sl-io-devices__dev {
+  padding: var(--sl-space-3);
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-md);
+  box-shadow: 6px 6px 0 var(--sl-color-border-subtle), 12px 12px 0 color-mix(in srgb, var(--sl-color-border-strong) 45%, transparent);
+  color: var(--sl-color-text-primary);
+  font-size: 12px;
+  transition: outline-color 0.4s, border-color 0.4s;
+}
+
+.sl-io-devices__dev.is-active {
+  border-color: var(--sl-color-primary-500);
+  outline: 3px solid var(--sl-color-primary-500);
+}
+
+.sl-io-devices__dlabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--sl-space-2);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-io-devices__tag {
+  padding: 1px 7px;
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  background-color: var(--sl-color-bg-surface);
+  color: var(--sl-color-text-secondary);
+  font-size: 10px;
+  font-weight: var(--sl-font-weight-semibold);
+}
+
+.sl-io-devices__cab {
+  height: 0;
+  border-top: 3px dashed var(--sl-color-border-strong);
+}
+
+/* Tastiera (fisica o virtuale) */
+.sl-io-devices__kb {
+  width: 340px;
+}
+
+.sl-io-devices__krow {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.sl-io-devices__key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 var(--sl-color-border-strong);
+  color: var(--sl-color-text-primary);
+  font-size: 11px;
+  font-weight: var(--sl-font-weight-bold);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.sl-io-devices__key--shift {
+  width: 54px;
+}
+
+.sl-io-devices__key--space {
+  width: 150px;
+  margin-left: 50px;
+}
+
+.sl-io-devices__key.is-down {
+  transform: translateY(3px);
+  border-color: var(--c, var(--sl-color-primary-500));
+  box-shadow: 0 0 0 3px var(--c, var(--sl-color-primary-500));
+}
+
+/* CPU / processore */
+.sl-io-devices__cpu {
+  width: 170px;
+  height: 170px;
+  text-align: center;
+}
+
+.sl-io-devices__cpu .sl-io-devices__dlabel {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sl-io-devices__die {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 10px auto 0;
+  background-color: var(--sl-color-bg-elevated);
+  border: 3px solid var(--sl-color-border-strong);
+  border-radius: 8px;
+  box-shadow: 0 0 0 8px var(--sl-color-bg-surface), 0 0 0 11px var(--sl-color-border-strong);
+}
+
+.sl-io-devices__die i {
+  position: absolute;
+  inset: 22px;
+  border: 2px dashed var(--sl-color-border-strong);
+  border-radius: 4px;
+}
+
+.sl-io-devices__cpu.is-busy .sl-io-devices__die {
+  animation: sl-io-busy 1s ease-in-out infinite alternate;
+}
+
+@keyframes sl-io-busy {
+  to {
+    border-color: var(--sl-color-primary-500);
+    box-shadow: 0 0 0 8px var(--sl-color-bg-surface), 0 0 0 11px var(--sl-color-primary-500);
+  }
+}
+
+/* Monitor */
+.sl-io-devices__mon {
+  width: 290px;
+}
+
+.sl-io-devices__bezel {
+  height: 112px;
+  padding: 8px;
+  background-color: var(--sl-color-bg-canvas);
+  border: 6px solid #2c3038;
+  border-radius: 8px;
+}
+
+.sl-io-devices__scr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--sl-color-text-secondary);
+  font-size: 22px;
+}
+
+.sl-io-devices__scr .sl-io-devices__chip {
+  min-width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+
+/* Smartphone */
+.sl-io-devices__phone {
+  width: 176px;
+  padding: 8px;
+  border: 4px solid #2c3038;
+  border-radius: 26px;
+}
+
+.sl-io-devices__pscr {
+  position: relative;
+  height: 190px;
+  padding: 8px;
+  overflow: hidden;
+  background-color: var(--sl-color-bg-elevated);
+  border-radius: 12px;
+}
+
+.sl-io-devices__home {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.sl-io-devices__ai {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: 9px;
+}
+
+.sl-io-devices__ai--app {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+
+.sl-io-devices__ai--app svg {
+  width: 60%;
+}
+
+.sl-io-devices__ai.is-tap {
+  outline: 3px solid var(--sl-color-primary-500);
+  animation: sl-io-tap 0.6s;
+}
+
+@keyframes sl-io-tap {
+  50% {
+    transform: scale(0.85);
+  }
+}
+
+.sl-io-devices__world[data-ph="home"] .sl-io-devices__chat,
+.sl-io-devices__world[data-ph="chat"] .sl-io-devices__home {
+  display: none;
+}
+
+.sl-io-devices__apphead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-io-devices__contact {
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--sl-color-border-strong);
+  color: var(--sl-color-text-secondary);
+  font-size: 10px;
+}
+
+.sl-io-devices__bubble {
+  max-width: 85%;
+  margin-bottom: 6px;
+  padding: 5px 9px;
+  background-color: var(--sl-color-bg-surface);
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.sl-io-devices__bubble--me {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+  border: 1.5px solid var(--sl-color-primary-500);
+}
+
+.sl-io-devices__bubble[hidden] {
+  display: none;
+}
+
+.sl-io-devices__field {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 3px 6px;
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: 14px;
+}
+
+.sl-io-devices__placeholder {
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-io-devices__pscr .sl-io-devices__tag--in {
+  position: absolute;
+  right: 6px;
+  bottom: 44px;
+}
+
+.sl-io-devices__tag[hidden] {
+  display: none;
+}
+
+.sl-io-devices__phone .sl-io-devices__kbd {
+  margin-top: 8px;
+  transition: opacity calc(0.5s * var(--k)), transform calc(0.5s * var(--k));
+}
+
+.sl-io-devices__world[data-kb="0"] .sl-io-devices__phone .sl-io-devices__kbd {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.sl-io-devices--mobile .sl-io-devices__krow {
+  gap: 2px;
+  margin-bottom: 3px;
+}
+
+.sl-io-devices--mobile .sl-io-devices__key {
+  width: 14px;
+  height: 19px;
+  border-width: 1px;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--sl-color-border-strong);
+  font-size: 8px;
+}
+
+.sl-io-devices--mobile .sl-io-devices__key--shift {
+  width: 26px;
+}
+
+.sl-io-devices--mobile .sl-io-devices__key--space {
+  width: 70px;
+  margin-left: 26px;
+}
+
+/* --- Lettere: carte e chip (colore + trama + testo) ------------------------------------------ */
+
+.sl-io-devices__pat--solid {
+  --band: var(--c);
+}
+
+.sl-io-devices__pat--stripes {
+  --band: repeating-linear-gradient(45deg, var(--c) 0 4px, transparent 4px 7px);
+}
+
+.sl-io-devices__pat--dots {
+  --band: radial-gradient(var(--c) 1.8px, transparent 2.2px) 0 0 / 7px 7px;
+}
+
+.sl-io-devices__pat--grid {
+  --band: linear-gradient(90deg, var(--c) 1.5px, transparent 1.5px) 0 0 / 7px 7px, linear-gradient(var(--c) 1.5px, transparent 1.5px) 0 0 / 7px 7px;
+}
+
+.sl-io-devices__chip,
+.sl-io-devices__piece {
+  overflow: hidden;
+  background-color: var(--sl-color-bg-surface);
+  border: 3px solid var(--c);
+  border-radius: 7px;
+  color: var(--sl-color-text-primary);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-io-devices__chip::before,
+.sl-io-devices__piece::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: var(--band);
+}
+
+.sl-io-devices__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 28px;
+  padding: 6px 4px 0;
+  animation: sl-io-in 0.4s both;
+  font-size: 11px;
+}
+
+@keyframes sl-io-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* position:absolute è già dato da __obj (coordinate di mondo): non ridichiararlo "relative". */
+.sl-io-devices__piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--w, 34) * 1px);
+  height: calc(var(--h, 34) * 1px);
+  padding-top: 6px;
+  opacity: 0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+  line-height: 1.15;
+  transition: transform calc(0.9s * var(--k)) cubic-bezier(0.5, 0, 0.2, 1), width calc(0.7s * var(--k)), height calc(0.7s * var(--k)), opacity calc(0.5s * var(--k));
+}
+
+.sl-io-devices__piece span {
+  font-size: 11px;
+  font-weight: var(--sl-font-weight-semibold);
+}
+
+.sl-io-devices__bits {
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+/* --- Tesseratto (disegno SVG: geometria in utils/tesseract.js) ---------------------------------- */
+
+.sl-io-devices__tess {
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  transition: transform calc(0.9s * var(--k)) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.sl-io-devices__tess svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sl-io-devices-tess__part {
+  transition: opacity calc(0.5s * var(--k));
+}
+
+.sl-io-devices-tess__edge {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Trasferimenti tra dispositivi: più lenti, la camera è zoomata indietro. */
+.sl-io-devices__world.is-flying .sl-io-devices__tess {
+  transition-duration: calc(1.6s * var(--k));
+}
+
+/* --- Didascalia sulla scena --------------------------------------------------------------------- */
+
+.sl-io-devices__caption {
+  position: absolute;
+  left: var(--sl-space-2);
+  right: var(--sl-space-2);
+  bottom: var(--sl-space-2);
+  margin: 0;
+  padding: 6px 12px;
+  background-color: var(--sl-color-bg-surface);
+  border: 1px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  color: var(--sl-color-text-primary);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  text-align: center;
+}
+
+.sl-io-devices__caption:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-io-devices__cpu.is-busy .sl-io-devices__die {
+    animation: none;
+  }
+}
