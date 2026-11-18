@@ -65,6 +65,7 @@
   <link rel="stylesheet" href="css/scenarios/packet-journey.css" />
   <link rel="stylesheet" href="css/scenarios/disk-compare.css" />
   <link rel="stylesheet" href="css/scenarios/io-devices.css" />
+  <link rel="stylesheet" href="css/scenarios/http-vs-https.css" />
   <link rel="stylesheet" href="css/layouts/login-page.css" />
   <link rel="stylesheet" href="css/layouts/home-page.css" />
   <link rel="stylesheet" href="css/layouts/scenario-page.css" />
@@ -88,6 +89,7 @@
     import { renderPacketJourney } from "./js/scenarios/renderers/packetJourneyRenderer.js";
     import { renderDiskCompare } from "./js/scenarios/renderers/diskCompareRenderer.js";
     import { renderIoDevices } from "./js/scenarios/renderers/ioDevicesRenderer.js";
+    import { renderHttpCompare } from "./js/scenarios/renderers/httpCompareRenderer.js";
 
     initTheme();
 
@@ -100,6 +102,7 @@
     registerRenderer("packet-journey", renderPacketJourney);
     registerRenderer("disk-compare", renderDiskCompare);
     registerRenderer("io-devices", renderIoDevices);
+    registerRenderer("http-compare", renderHttpCompare);
 
     registerRoute("#/login", createLoginPageController, { protected: false, title: "Accedi" });
     registerRoute("#/home", createHomePageController, { protected: true, title: "Home" });

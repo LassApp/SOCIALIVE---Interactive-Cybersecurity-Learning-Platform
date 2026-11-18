@@ -1,0 +1,9 @@
+{
+  "id": "http-vs-https",
+  "type": "http-compare",
+  "title": "HTTP vs HTTPS",
+  "description": "Cosa può osservare chi intercetta una comunicazione su Internet: con HTTP il contenuto dei pacchetti è leggibile, con HTTPS è protetto dalla cifratura TLS.",
+  "dataRefs": {
+    "config": "data/scenarios/http-vs-https/http-vs-https.json"
+  }
+}

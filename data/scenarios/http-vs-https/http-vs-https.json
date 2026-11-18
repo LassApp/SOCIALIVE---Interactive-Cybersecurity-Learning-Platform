@@ -1,0 +1,525 @@
+{
+  "areaLabel": "Reti",
+  "character": {
+    "name": "Prof. Erasmo"
+  },
+  "card": {
+    "number": "4532 XXXX XXXX XXXX",
+    "expiry": "XX/XX",
+    "cvv": "XXX"
+  },
+  "payloadTemplate": "numero={number}&scadenza={expiry}&cvv={cvv}",
+  "cipherSamples": [
+    "7f3a c91e 02bd 5e",
+    "b04c 18f7 a3d9 e1",
+    "2d9e 66a0 f45b 8c",
+    "e813 7b2c 90d4 3a"
+  ],
+  "observed": {
+    "source": "192.0.2.10",
+    "destination": "198.51.100.20",
+    "site": "negozio.example",
+    "size": "1,4 KB"
+  },
+  "labels": {
+    "pathGroup": "Scegli il percorso",
+    "modeGroup": "Modalità del passaggio 2",
+    "stepperAria": "Passaggi dello scenario",
+    "stepCounter": "Passaggio {n} di {total}",
+    "stepLocked": "Completa prima il passaggio precedente",
+    "stepLockedHacker": "Scegli «Hacker in ascolto» nel passaggio 2",
+    "stepLockedSr": "bloccato",
+    "stepDone": "completato",
+    "settings": "Impostazioni",
+    "speedGroup": "Velocità dell'animazione",
+    "proceedBusy": "Attendi la fine dell'animazione",
+    "info": "Informazioni sulla semplificazione",
+    "back": "Scelta del percorso",
+    "backAria": "Torna alla scelta del percorso (azzera lo stato)",
+    "compare": "Confronta HTTP e HTTPS",
+    "compareBack": "Torna allo scenario",
+    "compareAria": "Confronto tra HTTP e HTTPS",
+    "sceneAria": "Animazione dello scenario",
+    "maskNotice": "Valori mascherati a scopo didattico",
+    "start": "Partenza",
+    "gateway": "Nodo",
+    "end": "Arrivo",
+    "server": "Server del negozio",
+    "arrivalOrder": "Ordine di arrivo",
+    "hacker": "Hacker in ascolto",
+    "hackerNote": "copia il traffico, non lo blocca",
+    "formCardNumber": "Numero carta",
+    "formExpiry": "Scadenza",
+    "formCvv": "CVV",
+    "formSubmit": "Conferma acquisto",
+    "tlsTitle": "Handshake TLS (semplificato)",
+    "tlsBrowser": "Browser",
+    "tlsServer": "Server",
+    "tlsText": "Browser e server concordano le chiavi. Chi sta nel mezzo non le possiede.",
+    "sidePanelAria": "Traffico copiato dall'hacker",
+    "hint": "Lo scenario si conclude qui. Per vedere cosa osserva chi intercetta, scegli «Hacker in ascolto».",
+    "compareTitle": "Confronto tra HTTP e HTTPS",
+    "compareColumnHttp": "HTTP",
+    "compareColumnHttps": "HTTPS"
+  },
+  "actions": {
+    "next": "Prosegui",
+    "replay": "Rivedi",
+    "restart": "Ricomincia"
+  },
+  "settings": {
+    "defaultSpeed": 1,
+    "speeds": [
+      {
+        "value": 0.5,
+        "label": "0,5×"
+      },
+      {
+        "value": 1,
+        "label": "1×"
+      },
+      {
+        "value": 2,
+        "label": "2×"
+      }
+    ]
+  },
+  "modes": [
+    {
+      "id": "normal",
+      "label": "Trasmissione normale"
+    },
+    {
+      "id": "hacker",
+      "label": "Hacker in ascolto"
+    }
+  ],
+  "info": "Semplificazione didattica: il percorso dei pacchetti è uno solo tra i molti possibili e i pacchetti reali sono molti di più e non corrispondono ai campi del modulo. L'hacker è posizionato sul «Nodo», da cui passano tutti i pacchetti di questo esempio. La cassaforte è una metafora visiva, non un oggetto di TLS. Indirizzi e dimensioni sono esempi illustrativi (gli indirizzi sono riservati alla documentazione).",
+  "intro": {
+    "title": "Cosa succede ai tuoi dati quando acquisti online?",
+    "text": "Il Prof. Erasmo compra su un negozio online e inserisce i dati della carta. Seguiremo quei dati nella rete e vedremo cosa può osservare chi si trova nel mezzo. Il percorso, la rete e il negozio sono gli stessi: cambia solo la protezione."
+  },
+  "paths": [
+    {
+      "id": "http",
+      "name": "HTTP — Comunicazione non cifrata",
+      "short": "HTTP",
+      "description": "Il contenuto viaggia in chiaro: chi intercetta i pacchetti può leggerlo.",
+      "form": {
+        "url": "http://negozio.example/pagamento",
+        "badge": "Non sicuro"
+      },
+      "steps": [
+        {
+          "stepper": "Inserimento dei dati",
+          "title": "Inserimento dei dati",
+          "text": "Il Prof. Erasmo compila il modulo di pagamento su un sito che usa HTTP, senza TLS. HTTP da solo non cifra il contenuto. Un sito HTTP che raccoglie dati sensibili è oggi rischioso: qui è usato di proposito per mostrare il problema, non è una modalità sicura.",
+          "captions": [
+            "Il modulo di pagamento, compilato con valori mascherati. L'indirizzo del sito è «http», segnalato come non sicuro.",
+            "Alla conferma i dati vengono raccolti per essere inviati.",
+            "I dati pronti per l'invio, senza alcuna protezione: sono in chiaro."
+          ]
+        },
+        {
+          "stepper": "Viaggio dei dati",
+          "title": "Viaggio dei dati",
+          "text": {
+            "normal": "Alla conferma i dati si dividono in pacchetti, non cifrati e leggibili. Ogni pacchetto attraversa router e nodi e arriva al server del negozio. Nella realtà i percorsi possono variare e i pacchetti non corrispondono ai campi del modulo. Lo scenario si conclude qui: HTTP non protegge il contenuto durante il viaggio.",
+            "hacker": "Un osservatore è in ascolto su un nodo intermedio. Si sono sbloccati i passaggi 3 e 4: mostrano cosa può vedere."
+          },
+          "captions": [
+            "I dati, ancora tutti insieme e in chiaro.",
+            "I dati si dividono in 4 pacchetti numerati, leggibili.",
+            {
+              "normal": "I pacchetti attraversano router e nodi e arrivano al server, in ordine di arrivo.",
+              "hacker": "Un osservatore è in ascolto sul Nodo. I pacchetti attraversano router e nodi e arrivano al server, in ordine di arrivo."
+            }
+          ]
+        },
+        {
+          "stepper": "Intercettazione",
+          "title": "Intercettazione",
+          "text": "L'hacker, su un nodo intermedio, ascolta e copia il traffico senza bloccarlo. Con HTTP legge in chiaro il contenuto dei pacchetti che copia: con una parte dei pacchetti ottiene solo una parte delle informazioni. Vede anche i metadati: indirizzi, percorso, tempi e dimensioni.",
+          "captions": [
+            "Un osservatore in ascolto sul Nodo. I pacchetti sono arrivati al server.",
+            "L'hacker copia i pacchetti che passano dal Nodo e li legge in chiaro: a metà trasmissione ne ha solo una parte, quindi solo una parte delle informazioni.",
+            "Ha copiato tutti i 4 pacchetti: il contenuto è leggibile (valori mascherati), insieme ai metadati."
+          ]
+        },
+        {
+          "stepper": "Ricostruzione",
+          "title": "Ricostruzione",
+          "text": "L'hacker ricompone i pacchetti copiati e il contenuto diventa leggibile (valori mascherati). Serve avere tutti i pacchetti necessari e il contesto adeguato. HTTP senza cifratura può esporre il contenuto a chi riesce a intercettare la comunicazione.",
+          "captions": [
+            "I pacchetti copiati sono stati raccolti nell'ordine in cui sono passati dal Nodo.",
+            "Il numero d'ordine permette di rimetterli in sequenza.",
+            "Il contenuto è leggibile (valori mascherati) solo perché ha tutti i pacchetti necessari."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https",
+      "name": "HTTPS — Comunicazione cifrata",
+      "short": "HTTPS",
+      "description": "Il contenuto è protetto con la cifratura TLS: i pacchetti si possono intercettare, ma non leggere.",
+      "form": {
+        "url": "https://negozio.example/pagamento",
+        "badge": "Protetta (TLS)"
+      },
+      "steps": [
+        {
+          "stepper": "Inserimento e cifratura",
+          "title": "Inserimento e cifratura",
+          "text": "Stessi dati, ma il sito usa HTTPS: prima della trasmissione i dati vengono protetti con la cifratura TLS (nell'animazione, una cassaforte che si chiude). All'inizio della sessione browser e server concordano le chiavi (handshake): chi sta nel mezzo non le possiede. La cassaforte è solo una metafora visiva.",
+          "captions": [
+            "Lo stesso modulo di pagamento, con valori mascherati. L'indirizzo del sito è «https», con il lucchetto.",
+            "Prima di inviare i dati, browser e server concordano le chiavi (handshake TLS).",
+            "I dati sono racchiusi in una cassaforte chiusa, prima della trasmissione."
+          ]
+        },
+        {
+          "stepper": "Suddivisione e viaggio",
+          "title": "Suddivisione e viaggio",
+          "text": {
+            "normal": "I dati cifrati si dividono in pacchetti; nella metafora ogni pacchetto viaggia nella propria cassaforte, chiusa per tutto il percorso, fino al server. Lì il server, partecipante autorizzato alla sessione TLS, apre le casseforti: solo il server può farlo. Una cassaforte per pacchetto è una metafora didattica: non descrive come HTTPS tratta i pacchetti IP. Lo scenario si conclude qui.",
+            "hacker": "Un osservatore è in ascolto su un nodo intermedio. Si sono sbloccati i passaggi 3 e 4: mostrano cosa può vedere. Una cassaforte per pacchetto è una metafora didattica, non descrive come HTTPS tratta i pacchetti IP."
+          },
+          "captions": [
+            "I dati cifrati, ancora tutti insieme, nella loro cassaforte.",
+            "I dati cifrati si dividono in 4 pacchetti: ognuno ha la propria cassaforte, chiusa.",
+            {
+              "normal": "I pacchetti arrivano al server in ordine di arrivo. Il server, partecipante autorizzato alla sessione TLS, apre le casseforti: solo lì.",
+              "hacker": "Un osservatore è in ascolto sul Nodo. I pacchetti, nelle loro casseforti chiuse, arrivano al server in ordine di arrivo."
+            }
+          ]
+        },
+        {
+          "stepper": "Intercettazione",
+          "title": "Intercettazione",
+          "text": "Lo stesso hacker, nella stessa posizione, copia i pacchetti, ma le casseforti restano chiuse: il contenuto non è leggibile. Restano osservabili alcuni metadati: indirizzi IP, tempi, dimensioni e, a seconda del caso, il nome del sito. HTTPS non impedisce l'intercettazione: protegge il contenuto.",
+          "captions": [
+            "Un osservatore in ascolto sul Nodo. I pacchetti sono arrivati al server.",
+            "L'hacker copia i pacchetti che passano dal Nodo, ma le casseforti restano chiuse.",
+            "Ha copiato 4 pacchetti: nessun contenuto leggibile. Restano osservabili alcuni metadati."
+          ]
+        },
+        {
+          "stepper": "Arrivo e decifratura",
+          "title": "Arrivo e decifratura",
+          "text": "I pacchetti arrivano al server con le casseforti ancora chiuse. Il server, partecipante autorizzato alla sessione TLS, le apre: solo lì. I pacchetti si ricompongono e il server elabora i dati. Non significa che un server possa decifrare qualunque comunicazione HTTPS.",
+          "captions": [
+            "I pacchetti arrivano al server ancora protetti.",
+            "Il server, partecipante autorizzato alla sessione TLS, decifra: le casseforti si aprono.",
+            "I pacchetti si ricompongono: il server ha ricevuto i dati e li elabora."
+          ]
+        }
+      ]
+    }
+  ],
+  "panel": {
+    "title": "Traffico copiato dall'hacker",
+    "captured": "Pacchetti intercettati: {n} di {total}",
+    "waiting": "in attesa…",
+    "readTitle": "Letto in chiaro:",
+    "readPartial": "Con solo una parte dei pacchetti ottiene solo una parte delle informazioni.",
+    "readComplete": "Ha copiato tutti i pacchetti: il contenuto è leggibile (valori mascherati).",
+    "notReadable": "Contenuto: non leggibile. Le casseforti restano chiuse.",
+    "metaTitle": "Metadati osservabili (esempi illustrativi):",
+    "metaCommon": "origine {source} → destinazione {destination} · percorso via «Nodo» · tempi di passaggio · dimensione ≈ {size} per pacchetto",
+    "metaSite": " · nome del sito richiesto (a seconda del caso): {site}",
+    "rebuildTitle": "Ricostruzione dell'hacker",
+    "collected": "Pacchetti raccolti: {n} di {total}",
+    "captureOrder": "Li ha raccolti nell'ordine in cui sono passati dal Nodo ({order}).",
+    "reordering": "Li rimette in ordine con il numero d'ordine…",
+    "joined": "Ricomposto in ordine: contenuto leggibile (valori mascherati). Possibile perché ha tutti i pacchetti necessari e il contesto adeguato."
+  },
+  "announcements": {
+    "stepStart": "Passaggio {n} di {total}: {title}",
+    "stepDone": "completato",
+    "modeHacker": "Hacker in ascolto: passaggi 3 e 4 sbloccati.",
+    "modeNormal": "Trasmissione normale: passaggi 3 e 4 bloccati."
+  },
+  "comparison": {
+    "rows": [
+      {
+        "label": "Cifratura del contenuto",
+        "http": "No",
+        "https": "Sì"
+      },
+      {
+        "label": "Pacchetti intercettabili",
+        "http": "Sì",
+        "https": "Sì"
+      },
+      {
+        "label": "Contenuto leggibile in transito",
+        "http": "Potenzialmente sì",
+        "https": "Normalmente no"
+      },
+      {
+        "label": "Protezione dei dati in transito",
+        "http": "Assente",
+        "https": "Presente"
+      },
+      {
+        "label": "L'hacker legge i dati sensibili",
+        "http": "Potenzialmente sì",
+        "https": "No, se TLS è configurato correttamente e gli endpoint sono sicuri"
+      },
+      {
+        "label": "Metadati",
+        "http": "Possono essere osservabili",
+        "https": "Alcuni possono essere osservabili"
+      },
+      {
+        "label": "Server",
+        "http": "Riceve dati non cifrati a livello HTTP",
+        "https": "Riceve e decifra i dati della sessione TLS"
+      }
+    ],
+    "note": "Intercettare i pacchetti non significa riuscire a leggerne il contenuto. HTTPS non protegge da ogni attacco: contano configurazione, sicurezza degli endpoint e assenza di compromissioni."
+  },
+  "network": {
+    "timing": {
+      "dwellMs": 150
+    },
+    "laneGap": 6,
+    "nodes": [
+      {
+        "id": "P",
+        "role": "start",
+        "label": "Partenza",
+        "x": 88,
+        "y": 300
+      },
+      {
+        "id": "N",
+        "role": "gateway",
+        "label": "Nodo",
+        "x": 225,
+        "y": 300
+      },
+      {
+        "id": "a",
+        "role": "hop",
+        "x": 371,
+        "y": 88
+      },
+      {
+        "id": "b",
+        "role": "hop",
+        "x": 647,
+        "y": 75
+      },
+      {
+        "id": "c",
+        "role": "hop",
+        "x": 937,
+        "y": 105
+      },
+      {
+        "id": "d",
+        "role": "hop",
+        "x": 497,
+        "y": 228
+      },
+      {
+        "id": "e",
+        "role": "hop",
+        "x": 638,
+        "y": 268
+      },
+      {
+        "id": "f",
+        "role": "hop",
+        "x": 755,
+        "y": 245
+      },
+      {
+        "id": "g",
+        "role": "hop",
+        "x": 486,
+        "y": 372
+      },
+      {
+        "id": "h",
+        "role": "hop",
+        "x": 687,
+        "y": 520
+      },
+      {
+        "id": "i",
+        "role": "hop",
+        "x": 842,
+        "y": 395
+      },
+      {
+        "id": "A",
+        "role": "end",
+        "label": "Arrivo",
+        "x": 1040,
+        "y": 290
+      }
+    ],
+    "links": [
+      [
+        "P",
+        "N"
+      ],
+      [
+        "N",
+        "a"
+      ],
+      [
+        "N",
+        "d"
+      ],
+      [
+        "N",
+        "g"
+      ],
+      [
+        "g",
+        "i"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "f"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "A"
+      ],
+      [
+        "c",
+        "f"
+      ],
+      [
+        "f",
+        "A"
+      ],
+      [
+        "f",
+        "i"
+      ],
+      [
+        "f",
+        "d"
+      ],
+      [
+        "i",
+        "A"
+      ],
+      [
+        "i",
+        "h"
+      ],
+      [
+        "e",
+        "h"
+      ],
+      [
+        "e",
+        "d"
+      ],
+      [
+        "h",
+        "g"
+      ],
+      [
+        "d",
+        "g"
+      ]
+    ],
+    "packets": [
+      {
+        "seq": 1,
+        "color": "primary",
+        "route": [
+          "P",
+          "N",
+          "a",
+          "b",
+          "c",
+          "A"
+        ],
+        "speed": 337,
+        "departMs": 1000
+      },
+      {
+        "seq": 2,
+        "color": "warning",
+        "route": [
+          "P",
+          "N",
+          "g",
+          "h",
+          "i",
+          "A"
+        ],
+        "speed": 219,
+        "departMs": 1350
+      },
+      {
+        "seq": 3,
+        "color": "success",
+        "route": [
+          "P",
+          "N",
+          "d",
+          "f",
+          "A"
+        ],
+        "speed": 439,
+        "departMs": 1650
+      },
+      {
+        "seq": 4,
+        "color": "error",
+        "route": [
+          "P",
+          "N",
+          "d",
+          "e",
+          "b",
+          "c",
+          "A"
+        ],
+        "speed": 389,
+        "departMs": 2000
+      }
+    ],
+    "arrivalTray": {
+      "x": 840,
+      "y": 455,
+      "gap": 80,
+      "tailMs": 500,
+      "slideMs": 450
+    }
+  }
+}

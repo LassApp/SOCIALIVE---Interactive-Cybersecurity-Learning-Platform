@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  Pagina di prova SOLO per i test (tests/stepFlow.spec.js): monta il
+  componente StepFlow con il CSS reale, senza login e senza scenario.
+  Non è mai referenziata da index.html né servita agli utenti.
+-->
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StepFlow — harness di test</title>
+<link rel="stylesheet" href="../../css/base/reset.css" />
+<link rel="stylesheet" href="../../css/tokens/colors.css" />
+<link rel="stylesheet" href="../../css/tokens/spacing.css" />
+<link rel="stylesheet" href="../../css/tokens/typography.css" />
+<link rel="stylesheet" href="../../css/tokens/radius.css" />
+<link rel="stylesheet" href="../../css/tokens/shadows.css" />
+<link rel="stylesheet" href="../../css/tokens/motion.css" />
+<link rel="stylesheet" href="../../css/themes/theme-light.css" />
+<link rel="stylesheet" href="../../css/themes/theme-dark.css" />
+<link rel="stylesheet" href="../../css/base/global.css" />
+<link rel="stylesheet" href="../../css/components/button.css" />
+<link rel="stylesheet" href="../../css/scenarios/disk-compare.css" />
+</head>
+<body>
+<div id="mount" style="padding:16px;display:grid;gap:12px;max-width:900px"></div>
+<script type="module">
+  import { create } from "../../js/components/StepFlow.js";
+  const labels = {
+    stepperAria: "Passaggi dello scenario", stepCounter: "Passaggio {n} di {total}",
+    stepLocked: "Completa prima il passaggio precedente", stepLockedSr: "bloccato", stepDone: "completato",
+    settings: "Impostazioni", speedGroup: "Velocità dell'animazione", proceedBusy: "Attendi la fine dell'animazione",
+    next: "Prosegui", replay: "Rivedi", restart: "Ricomincia",
+  };
+  const flow = create({
+    steps: [{ title: "Uno" }, { title: "Due" }, { title: "Tre" }, { title: "Quattro" }],
+    labels,
+    speeds: [{ value: 0.5, label: "0.5x" }, { value: 1, label: "1x" }, { value: 2, label: "2x" }],
+    defaultSpeed: 1,
+  });
+  const log = [];
+  ["sl:step-select", "sl:step-proceed", "sl:step-replay", "sl:step-restart", "sl:speed-change"].forEach((name) =>
+    flow.element.addEventListener(name, (e) => log.push({ name, detail: e.detail }))
+  );
+  const root = document.getElementById("mount");
+  root.append(flow.settings, flow.element, flow.actions);
+  window.flow = flow;
+  window.eventLog = log;
+</script>
+</body>
+</html>

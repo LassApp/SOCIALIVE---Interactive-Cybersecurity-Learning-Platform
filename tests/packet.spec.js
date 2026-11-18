@@ -212,7 +212,7 @@ async function run() {
     assert.equal(area.available, true);
     assert.ok(area.description && area.description.length > 10);
     assert.ok(fs.existsSync(path.join(APP_ROOT, area.icon)), "icona dell'area non trovata");
-    assert.deepEqual(area.scenarios.map((s) => [s.id, s.available]), [["viaggio-dei-dati", true]]);
+    assert.deepEqual(area.scenarios.map((s) => [s.id, s.available]), [["viaggio-dei-dati", true], ["http-vs-https", true]]);
   });
 
   await suite.test("modules.json: l'area 'reti' segue le aree esistenti, che restano al loro posto (le aree successive, es. computer-essentials, vengono dopo)", async () => {
@@ -1085,8 +1085,9 @@ async function run() {
   await suite.test("Home: l'area 'Reti' compare con il suo scenario come link, e la ricerca 'viaggio' la individua", async () => {
     const card = page.locator(".sl-home-page__area-item", { hasText: "Reti" });
     assert.equal(await card.count(), 1);
-    assert.equal((await card.locator(".sl-area-card__scenario").textContent()).trim(), "Viaggio dei dati");
-    assert.equal(await card.locator(".sl-area-card__scenario").getAttribute("href"), "#/scenario/viaggio-dei-dati");
+    const viaggio = card.locator(".sl-area-card__scenario", { hasText: "Viaggio dei dati" });
+    assert.equal(await viaggio.count(), 1);
+    assert.equal(await viaggio.getAttribute("href"), "#/scenario/viaggio-dei-dati");
     await page.fill(".sl-app-header__search input", "viaggio");
     await page.waitForTimeout(200);
     const visible = (await page.locator(".sl-home-page__area-item:not([hidden]) .sl-area-card__title").allTextContents()).map((t) => t.trim());

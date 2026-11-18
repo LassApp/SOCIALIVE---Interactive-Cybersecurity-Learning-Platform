@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup v2 — HTTP vs HTTPS (area Reti)</title>
+<style>
+:root{--bg:#f7f8fa;--s:#fff;--el:#eef0f3;--t:#1a1c21;--t2:#5b6272;--bd:#7a8190;--sb:#e2e5ea;--p:#3951e0;--pt:#fff;--ok:#0f6b44;--er:#8e2e27;--wn:#7a5206;
+--c1:#4f6bff;--c2:#b8760a;--c3:#1fa971;--c4:#e1483d;color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+[data-theme=dark]{--bg:#101216;--s:#1a1c21;--el:#2c3038;--t:#f7f8fa;--t2:#a6acb8;--bd:#7a8190;--sb:#2c3038;--p:#6b85ff;--pt:#101216;--ok:#7fe3b4;--er:#f3a39c;--wn:#f5cb6b;--c1:#6b85ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:14px}
+.card{background:var(--s);border:1px solid var(--sb);border-radius:14px;padding:14px}
+.mk{border:2px dashed var(--wn);border-radius:12px;padding:8px 12px;font-size:.8rem;color:var(--t2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mk b{color:var(--wn)}.mk button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--bd);font-weight:600}.mk button[aria-pressed=true]{background:var(--p);color:var(--pt);border-color:var(--p)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{font-size:.8rem;color:var(--t2)}h1{font-size:1.5rem;display:inline-block;margin-right:8px}h2{font-size:1rem;margin-bottom:8px}h3{font-size:.9rem;margin:10px 0 4px}
+.tools{display:flex;gap:6px;align-items:center;position:relative}
+.ib{min-width:44px;min-height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.ib:hover{background:var(--sb)}.ib svg{width:22px;height:22px}
+.pop{position:absolute;right:0;top:50px;z-index:30;background:var(--s);border:1px solid var(--bd);border-radius:12px;padding:6px;display:flex;gap:4px}
+.pop button{min-width:52px;min-height:44px;border-radius:8px;font-weight:600}.pop button[aria-pressed=true]{background:var(--p);color:var(--pt)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--bd);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--p);color:var(--pt);border-color:var(--p)}
+.back{min-height:44px;padding:0 14px;border-radius:999px;color:var(--t2);font-weight:600}.back:hover{background:var(--sb)}
+.cnt{font-size:.85rem;color:var(--t2);margin-bottom:8px}
+.steps{list-style:none;padding:0 0 6px;display:flex;gap:8px;overflow-x:auto}
+.steps button{min-height:56px;min-width:150px;display:flex;align-items:center;gap:8px;text-align:left;padding:6px 12px;border-radius:12px;border:1.5px solid var(--bd);font-size:.85rem}
+.steps .ic{width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid currentColor}.steps svg{width:14px;height:14px}
+.steps .cur{background:var(--p);color:var(--pt);border-color:var(--p);font-weight:700}.steps .done .ic{background:var(--ok);color:var(--s);border-color:var(--ok)}
+.steps .lock{border-style:dashed;color:var(--t2);cursor:not-allowed}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.stage{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;align-items:start}@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.col{display:grid;gap:14px}
+.mask{display:inline-block;font-size:.78rem;font-weight:700;border:1.5px solid var(--bd);border-radius:999px;padding:3px 10px;color:var(--t2);background:var(--el)}
+.hint{font-size:.82rem;color:var(--wn);font-weight:600;min-height:1.2em}
+/* scena: due zone affiancate (mappa | pannello hacker), mai sovrapposte */
+.scene{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:radial-gradient(var(--sb),var(--bg) 78%);border:1px solid var(--sb);display:flex;container-type:inline-size}
+.view{position:relative;flex:1;min-width:0;overflow:hidden}
+.side{flex:none;width:calc(var(--pw,0)*40cqw);overflow:hidden;background:var(--bg);border-left:calc(var(--pw,0)*1px) solid var(--sb)}
+.persp{position:absolute;inset:0;perspective:1300px}.persp svg,.front{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#svgMap{transform-origin:50% 55%}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ovc{position:absolute;background:var(--s);border:1.5px solid var(--bd);border-radius:12px;padding:10px;font-size:clamp(.62rem,1.55cqw,.9rem);line-height:1.35}
+#form{left:3%;top:6%;width:46%}.url{display:flex;gap:6px;align-items:center;background:var(--el);border-radius:8px;padding:4px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:8px;font-size:.92em}
+.bdg{font-family:inherit;font-weight:700;font-size:.85em;border-radius:999px;padding:1px 8px;margin-left:auto;white-space:nowrap}.bdg.bad{background:var(--er);color:var(--s)}.bdg.good{background:var(--ok);color:var(--s)}
+.fld{display:grid;gap:1px;margin-bottom:6px}.fld span{color:var(--t2);font-size:.85em}.fld code{display:block;border:1.5px solid var(--bd);border-radius:6px;padding:4px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.btnx{margin-top:4px;background:var(--p);color:var(--pt);border-radius:999px;padding:6px 14px;font-weight:700;display:inline-block;transition:transform .2s}.btnx.press{transform:scale(.92);outline:3px solid var(--wn)}
+#hk{position:static;width:38cqw;height:100%;border:0;border-radius:0;overflow:auto;font-size:clamp(.62rem,1.5cqw,.9rem);padding:12px}
+#hk .row{display:flex;gap:6px;align-items:center;margin:3px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;word-break:break-all}
+.chip{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-family:inherit}
+.pend{color:var(--t2);font-style:italic;font-family:inherit}.slots{position:relative}.slot{position:absolute;left:0;right:0}
+.meta{margin-top:6px;border-top:1px dashed var(--bd);padding-top:5px;color:var(--t2);font-size:.9em}.meta b{color:var(--t)}
+#tls{left:52%;top:6%;width:44%}
+.keys{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:4px 0;font-weight:700}.keys i{flex:1;border-top:2px dashed var(--p);position:relative;height:0}
+.regia{margin-top:8px;border:2px dashed var(--wn);border-radius:10px;padding:6px 10px;font-size:.8rem;color:var(--t2);min-height:2.2em}.regia b{color:var(--wn)}
+@media(max-width:820px){.scene{display:block;aspect-ratio:auto;container-type:normal}.view{aspect-ratio:16/9}.side{width:auto!important;border:0;margin-top:8px}#hk{width:auto;height:auto;border:1.5px solid var(--bd);border-radius:12px}.ovc{font-size:.62rem}}
+h2.sc{font-size:1rem}#xt{font-size:.98rem;line-height:1.55;min-height:8em}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ctl button{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--bd);font-weight:700}
+.ctl .pri{background:var(--p);color:var(--pt);border-color:var(--p)}.ctl button:disabled{opacity:.45;cursor:not-allowed}
+.inner{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.inner button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--bd);font-weight:600}.inner button[aria-pressed=true]{background:var(--p);color:var(--pt);border-color:var(--p)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--sb);vertical-align:top}thead th{background:var(--el)}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:4px}.tag.r{background:var(--ok);color:var(--s)}.tag.n{background:var(--p);color:var(--pt)}.tag.q{background:var(--wn);color:var(--s)}
+.intro{display:grid;gap:14px}.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.pick{grid-template-columns:1fr}}
+.pick button{text-align:left;border:2px solid var(--bd);border-radius:16px;padding:18px;display:grid;gap:6px;min-height:120px;align-content:start}.pick button:hover{border-color:var(--p)}.pick b{font-size:1.15rem}.pick span{color:var(--t2);font-size:.9rem}
+ul.l{padding-left:18px;font-size:.88rem;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.btnx{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="mk" role="group" aria-label="Navigazione del mockup (non fa parte dell'app)"><b>MOCKUP v2 — solo storyboard, nessun codice dell'app.</b>
+ <button data-tab="app" aria-pressed="true">1 · Storyboard dell'app</button><button data-tab="cmp" aria-pressed="false">2 · Confronto finale</button><button data-tab="cmpn" aria-pressed="false">3 · Componenti e decisioni</button></div>
+
+<!-- ============ TAB 1: APP ============ -->
+<section id="tab-app" class="wrap" style="gap:14px">
+<header class="top card">
+ <div><div class="crumb">Reti</div><h1>HTTP vs HTTPS</h1><span class="crumb">Mockup v2 · tutto simulato</span></div>
+ <div class="tools">
+  <button class="ib" id="gear" aria-haspopup="true" aria-expanded="false" aria-label="Velocità: 1x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></button>
+  <button class="ib" id="thm" aria-label="Cambia tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  <div class="pop" id="pop" hidden role="group" aria-label="Velocità animazione"></div>
+ </div>
+</header>
+
+<!-- Schermata introduttiva -->
+<div id="intro" class="intro">
+ <div class="card"><h2>Cosa succede ai tuoi dati quando acquisti online?</h2>
+  <p style="font-size:.95rem;line-height:1.55">Il Prof. Erasmo compra su un negozio online e inserisce i dati della carta. Seguiremo quei dati nella rete e vedremo cosa può osservare chi si trova nel mezzo. Il percorso, la rete e il negozio sono gli stessi: cambia solo la protezione.</p>
+  <p style="margin-top:8px"><span class="mask">Valori mascherati a scopo didattico</span></p></div>
+ <div class="pick" role="group" aria-label="Scegli il percorso">
+  <button data-pick="http"><b>HTTP — Comunicazione non cifrata</b><span>Il contenuto viaggia in chiaro: chi intercetta i pacchetti può leggerlo.</span></button>
+  <button data-pick="https"><b>HTTPS — Comunicazione cifrata</b><span>Il contenuto è protetto con la cifratura TLS: i pacchetti si possono intercettare, ma non leggere.</span></button>
+ </div>
+</div>
+
+<!-- Percorso -->
+<div id="path" hidden class="wrap" style="gap:14px">
+ <div class="seg" role="group" aria-label="Percorso"><button class="back" id="backBtn" aria-label="Torna alla scelta del percorso (azzera lo stato)">← Scelta del percorso</button><button data-pick="http" aria-pressed="false">HTTP — non cifrata</button><button data-pick="https" aria-pressed="false">HTTPS — cifrata</button></div>
+ <nav class="card" aria-label="Passaggi dello scenario"><p class="cnt" id="cnt"></p><ol class="steps" id="steps"></ol></nav>
+ <div class="stage">
+  <div class="col">
+   <section class="card" aria-label="Scena animata">
+    <div class="scene" id="scene" role="img" aria-label="">
+     <div class="view" id="view">
+      <div class="persp"><svg id="svgMap" viewBox="0 0 1120 630"></svg></div>
+      <svg class="front" id="svgFront" viewBox="0 0 1120 630"></svg>
+      <div class="ov" id="ov">
+       <div class="ovc" id="form"><div class="url" id="url"></div>
+        <div class="fld"><span>Numero carta</span><code>4532 XXXX XXXX XXXX</code></div>
+        <div class="fld"><span>Scadenza</span><code>XX/XX</code></div>
+        <div class="fld"><span>CVV</span><code>XXX</code></div>
+        <span class="btnx" id="btnx">Conferma acquisto</span></div>
+       <div class="ovc" id="tls"><b>Handshake TLS (semplificato)</b>
+        <div class="keys"><span>Browser</span><i></i><span aria-hidden="true">🔑</span><i></i><span>Server</span></div>
+        <span>Browser e server concordano le chiavi. Chi sta nel mezzo non le possiede.</span></div>
+      </div>
+     </div>
+     <aside class="side" id="side" aria-label="Traffico copiato dall'hacker"><div class="ovc" id="hk"></div></aside>
+    </div>
+    <div class="regia" id="regia"><b>Nota di regia (solo mockup, non va nell'app):</b> <span id="cam"></span></div>
+    <p style="margin-top:6px"><span class="mask">Valori mascherati a scopo didattico</span></p>
+   </section>
+   <div class="mk" role="group" aria-label="Strumento del mockup"><b>Strumento del mockup (non è nell'app):</b> stato della scena (scegliere «Finale» completa il passaggio)
+     <button data-st="0" aria-pressed="true">Iniziale</button><button data-st="1" aria-pressed="false">Intermedio</button><button data-st="2" aria-pressed="false">Finale</button></div>
+  </div>
+  <div class="col">
+   <section class="card" aria-label="Spiegazione"><h2 class="sc" id="xh"></h2><p id="xt"></p>
+    <div class="inner" id="inner" hidden role="group" aria-label="Modalità del passaggio 3"><button data-mode="n" aria-pressed="true">Trasmissione normale</button><button data-mode="h" aria-pressed="false">Hacker in ascolto</button></div>
+    <p class="hint" id="hint" role="status"></p>
+    <div class="ctl"><button class="pri" id="go">Prosegui</button><button id="rp">Rivedi</button><button id="rs">Ricomincia</button><button id="cmpGo" hidden>Confronta HTTP e HTTPS</button></div></section>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- ============ TAB 2: CONFRONTO ============ -->
+<section id="tab-cmp" class="card" hidden aria-label="Confronto finale">
+ <h2>Confronto finale (schermata comparativa — raggiungibile dal pulsante «Confronta» dopo il passaggio 2)</h2>
+ <table><thead><tr><th></th><th>HTTP</th><th>HTTPS</th></tr></thead><tbody>
+ <tr><th>Cifratura del contenuto</th><td>No</td><td>Sì</td></tr>
+ <tr><th>Pacchetti intercettabili</th><td>Sì</td><td>Sì</td></tr>
+ <tr><th>Contenuto leggibile in transito</th><td>Potenzialmente sì</td><td>Normalmente no</td></tr>
+ <tr><th>Protezione dei dati in transito</th><td>Assente</td><td>Presente</td></tr>
+ <tr><th>L'hacker legge i dati sensibili</th><td>Potenzialmente sì</td><td>No, se TLS è configurato correttamente e gli endpoint sono sicuri</td></tr>
+ <tr><th>Metadati</th><td>Possono essere osservabili</td><td>Alcuni possono essere osservabili</td></tr>
+ <tr><th>Server</th><td>Riceve dati non cifrati a livello HTTP</td><td>Riceve e decifra i dati della sessione TLS</td></tr></tbody></table>
+ <p style="font-size:.85rem;color:var(--t2);margin-top:10px">Messaggio chiave: intercettare i pacchetti non significa riuscire a leggerne il contenuto. HTTPS non protegge da ogni attacco: contano configurazione, sicurezza degli endpoint e assenza di compromissioni.</p>
+</section>
+
+<!-- ============ TAB 3: COMPONENTI ============ -->
+<section id="tab-cmpn" class="card" hidden aria-label="Componenti e decisioni">
+ <p class="mk" style="margin-bottom:12px"><b>Questa scheda e le note di regia sono solo del mockup.</b> Il linguaggio dell'app (testi nei JSON) non nomina il «tesseratto» né i movimenti di camera.</p>
+ <h2>Struttura dei passaggi (come da tue indicazioni)</h2>
+ <ul class="l">
+  <li><b>Passaggi 1 e 2</b> (HTTP e HTTPS): inserimento dei dati e viaggio fino al server. In assenza di intercettazione lo scenario si conclude qui.</li>
+  <li><b>Selettore «Trasmissione normale» / «Hacker in ascolto» nel passaggio 2.</b> Scegliendo «Hacker in ascolto» si sbloccano i passaggi 3 e 4, dedicati solo all'hacker.</li>
+  <li><b>Regola di blocco (solo di questo scenario).</b> Se si seleziona il passaggio 1 o 2 (barra, Rivedi, Prosegui verso il 2, Ricomincia), i passaggi 3 e 4 si richiudono e il loro completamento viene dimenticato: per rivederli si passa di nuovo dal selettore. Nel componente condiviso questa regola non esiste: gli arriva come elenco <code>lockedSteps</code>.</li>
+  <li><b>Passaggio 3:</b> intercettazione (l'hacker copia i pacchetti dal «Nodo»). <b>Passaggio 4:</b> HTTP = ricostruzione; HTTPS = arrivo al server e apertura delle casseforti.</li>
+  <li><b>Personaggio:</b> «Prof. Erasmo» al posto di X. <b>Rete e dati:</b> indipendenti (nuovo JSON, copia dei dati di rete). <b>Hacker:</b> sul «Nodo», attraversato da tutti i pacchetti.</li>
+ </ul>
+ <h2 style="margin-top:16px">Componenti: riusati e nuovi</h2>
+ <table><thead><tr><th>Elemento</th><th>Stato</th><th>Note (verificate sul repository clonato, commit 9971f1e)</th></tr></thead><tbody>
+ <tr><td><code>utils/tesseract.js</code> + <code>tesseractView.js</code></td><td><span class="tag r">RIUSO</span></td><td>Geometria 4D→2D e disegno delle 4 parti. Nel mockup la stessa matematica è ricopiata solo per mostrarla.</td></tr>
+ <tr><td><code>utils/packetRoute.js</code>, <code>animationTimeline.js</code>, <code>stateIcons.js</code>, <code>settingsIcon.js</code></td><td><span class="tag r">RIUSO</span></td><td>Tempi di viaggio con sosta nei nodi, run interrompibili con moltiplicatore di velocità e reduced-motion, icone spunta/lucchetto, ingranaggio.</td></tr>
+ <tr><td><code>css/scenarios/disk-compare.css</code></td><td><span class="tag r">RIUSO</span></td><td>Header, barra passaggi, ingranaggio, riquadro spiegazione: come già fa <code>io-devices.css</code>.</td></tr>
+ <tr><td><code>js/components/StepFlow.js</code> (barra passaggi con sblocco, Prosegui/Rivedi/Ricomincia, ingranaggio)</td><td><span class="tag n">NUOVO — GIÀ CREATO</span></td><td>Estratto da <code>diskCompareRenderer.js</code> e <code>ioDevicesRenderer.js</code> (che non ho toccato). Stesso markup e stesse classi; blocchi del consumatore con <code>lockedSteps</code>. Suite <code>tests/stepFlow.spec.js</code>: 14/14.</td></tr>
+ <tr><td>Renderer <code>http-compare</code> (type nuovo) + JSON dello scenario + CSS <code>http-vs-https.css</code></td><td><span class="tag n">NUOVO</span></td><td>Registrato in <code>index.html</code> come gli altri; voce aggiunta all'area Reti.</td></tr>
+ <tr><td>Cassaforte 3D, figura dell'hacker, computer, server, pannello «traffico copiato», modulo mascherato</td><td><span class="tag n">NUOVO</span></td><td>Pannelli di testo in vista frontale, in una colonna separata dalla mappa (mai sovrapposti).</td></tr>
+ <tr><td><code>packetJourneyRenderer.js</code>, <code>packet-journey.css</code>, <code>network.json</code> (Viaggio dei dati)</td><td><span class="tag r">NON TOCCATI</span></td><td>Nessuna modifica.</td></tr>
+ </tbody></table>
+ <h2 style="margin-top:16px">Decisioni confermate</h2>
+ <ul class="l">
+  <li><b>A1 —</b> Scegliendo «Hacker in ascolto» nel passaggio 2 il passaggio si ripete con l'hacker visibile sul Nodo e si sbloccano subito 3 e 4; si prosegue con Prosegui. Tornare a «Trasmissione normale» li richiude.</li>
+  <li><b>A2 —</b> «Confronta HTTP e HTTPS» compare dopo il completamento del passaggio 2.</li>
+  <li><b>A3 —</b> Nel percorso HTTPS <em>senza</em> hacker, il passaggio 2 finisce con lo zoom sul server e l'apertura delle casseforti (solo lì). Con l'hacker, il passaggio 2 si ferma ai pacchetti arrivati chiusi e l'apertura si vede nel passaggio 4.</li>
+ </ul>
+</section>
+
+<script>
+/* ===== Mockup: dati e copioni andranno in JSON nell'implementazione ===== */
+const NS='http://www.w3.org/2000/svg';
+const MASK={card:'4532 XXXX XXXX XXXX',exp:'XX/XX',cvv:'XXX'};
+const PAYLOAD=`numero=${MASK.card}&scadenza=${MASK.exp}&cvv=${MASK.cvv}`;
+const CH=[0,1,2,3,4].map(i=>Math.round(i*PAYLOAD.length/4)),CHUNK=[0,1,2,3].map(i=>PAYLOAD.slice(CH[i],CH[i+1]));
+const HEX=['7f3a c91e 02bd 5e','b04c 18f7 a3d9 e1','2d9e 66a0 f45b 8c','e813 7b2c 90d4 3a'];
+const COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+// Rete: ricopiata da data/scenarios/viaggio-dei-dati/network.json (nodi, percorsi, velocità, partenze)
+const ND={P:[88,300],N:[225,300],a:[371,88],b:[647,75],c:[937,105],d:[497,228],e:[638,268],f:[755,245],g:[486,372],h:[687,520],i:[842,395],A:[1040,290]};
+const LINKS=[['P','N'],['N','a'],['N','d'],['N','g'],['g','i'],['a','b'],['a','d'],['a','f'],['b','c'],['b','f'],['b','d'],['b','e'],['c','A'],['c','f'],['f','A'],['f','i'],['f','d'],['i','A'],['i','h'],['e','h'],['e','d'],['h','g'],['d','g']];
+const PK=[{r:'PNabcA',v:337,dep:1000},{r:'PNghiA',v:219,dep:1350},{r:'PNdfA',v:439,dep:1650},{r:'PNdebcA',v:389,dep:2000}];
+const DWELL=150,PS=.75; // PS = scala dei pacchetti sulla mappa
+PK.forEach(p=>{p.pts=[...p.r].map(k=>ND[k]);let t=0,segs=[];for(let i=0;i<p.pts.length-1;i++){const a=p.pts[i],b=p.pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),d=L/p.v*1000;segs.push({t0:t,t1:t+d,a,b});t+=d;if(i===0)p.tN=p.dep+t;if(i<p.pts.length-2){segs.push({t0:t,t1:t+DWELL,a:b,b});t+=DWELL}}p.segs=segs;p.tot=t;p.end=p.dep+t});
+const TMAX=Math.max(...PK.map(p=>p.end)),TT=TMAX+500;
+const CAP=[0,1,2,3].sort((x,y)=>PK[x].tN-PK[y].tN);   // ordine di cattura al Nodo (dati reali): 1,3,2,4
+const RANK=[0,1,2,3].sort((x,y)=>PK[x].end-PK[y].end); // ordine di arrivo al server
+const SLOT=k=>[840+RANK.indexOf(k)*80,455];
+const TR_MID=1700/TT; // a metà trasmissione: 1 solo pacchetto passato dal Nodo
+function posAt(k,tr){const p=PK[k],tt=tr*TT,t=Math.max(0,tt-p.dep);for(const s of p.segs)if(t<=s.t1){const q=s.t1>s.t0?(t-s.t0)/(s.t1-s.t0):1;return[s.a[0]+(s.b[0]-s.a[0])*q,s.a[1]+(s.b[1]-s.a[1])*q]}
+ const l=p.pts[p.pts.length-1],b=Math.min(1,(tt-p.end)/450),e=b<.5?2*b*b:1-Math.pow(-2*b+2,2)/2,sl=SLOT(k);return[l[0]+(sl[0]-l[0])*e,l[1]+(sl[1]-l[1])*e]}
+const copied=tr=>PK.filter(p=>tr*TT>=p.tN).length;
+// copia compatta di tesseract.js (stessa proiezione 4D→2D, stesse pose)
+const TV=[...Array(16)].map((_,i)=>[i&1?1:-1,i&2?1:-1,i&4?1:-1,i&8?1:-1]),TE=[];for(let ax=0;ax<4;ax++)for(let i=0;i<16;i++)if(!(i&(1<<ax)))TE.push({a:i,b:i|(1<<ax),ax});
+const CAN={ay:.5,ax:-.38,a1:.7,a2:.4};
+function idle(ms){const s=ms/1000;return{ay:CAN.ay+.55*s,ax:CAN.ax+.07*Math.sin(ms/1100),a1:CAN.a1+.45*s,a2:CAN.a2+.3*s}}
+function proj(po,R=46,hd=2.4,F=620,CZ=620){const cy=Math.cos(po.ay),sy=Math.sin(po.ay),cx=Math.cos(po.ax),sx=Math.sin(po.ax),c1=Math.cos(po.a1),s1=Math.sin(po.a1),c2=Math.cos(po.a2),s2=Math.sin(po.a2);
+ return TV.map(([x,y,z,w])=>{const x1=x*c1-w*s1,w1=x*s1+w*c1,z1=z*c2-w1*s2,w2=z*s2+w1*c2,k=hd/(hd-w2)*R,px=x1*k,py=y*k,pz=z1*k,rx=px*cy+pz*sy,rz=-px*sy+pz*cy,ry=py*cx-rz*sx,rz2=py*sx+rz*cx,sc=F/(rz2+CZ);return{x:rx*sc,y:-ry*sc,z:rz2}})}
+const DIRS=[135,225,315,45].map(d=>[Math.cos(d*Math.PI/180),Math.sin(d*Math.PI/180)]);
+/* ===== SVG helpers ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let speed=1;const K=()=>(RM?.1:1)/speed;
+function E(tag,at={},par,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+function safe(par,fill){ // cassaforte (unità 100): corpo+facce 3D, interno, porta con quadrante
+ const back=E('g',{},par),inner=E('g',{},par),door=E('g',{},par);
+ E('rect',{x:-50,y:-50,width:100,height:100,rx:10,fill:'#4a5062',stroke:'#2c3038','stroke-width':2},back);
+ E('polygon',{points:'-50,-50 -38,-62 62,-62 50,-50',fill:'#6b7388',stroke:'#2c3038'},back);
+ E('polygon',{points:'50,-50 62,-62 62,38 50,50',fill:'#343946',stroke:'#2c3038'},back);
+ E('rect',{x:-42,y:-42,width:84,height:84,rx:6,fill:'#101216'},back);
+ const glow=E('rect',{x:-42,y:-42,width:84,height:84,rx:6,fill:'#f5cb6b',opacity:0},back);
+ const dr=E('g',{},door);E('rect',{x:-42,y:-42,width:84,height:84,rx:6,fill:'#5b6272',stroke:'#aeb4c0','stroke-width':2},dr);
+ E('rect',{x:-42,y:-42,width:84,height:14,rx:6,fill:fill||'#8a90a0'},dr);
+ E('circle',{cx:8,cy:6,r:16,fill:'#343946',stroke:'#aeb4c0','stroke-width':2},dr);E('line',{x1:8,y1:-4,x2:8,y2:6,stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},dr);
+ E('rect',{x:-34,y:0,width:6,height:22,rx:3,fill:'#aeb4c0'},dr);
+ const num=E('text',{x:-12,y:-12,'font-size':16,'font-weight':800,fill:'#fff','text-anchor':'middle'},dr,'');
+ return{back,inner,door,glow,num,setDoor(d){dr.setAttribute('transform',`translate(-42 0) scale(${d} 1) translate(42 0)`)}}
+}
+function disc(par,k){const g=E('g',{},par);E('circle',{r:30,fill:'var(--s)',stroke:COL[k],'stroke-width':5},g);E('text',{y:1,'font-size':26,'font-weight':800,fill:'var(--t)','text-anchor':'middle','dominant-baseline':'central'},g,String(k+1));return g}
+/* ===== Costruzione scena ===== */
+const map=$('#svgMap'),front=$('#svgFront');
+const camG=E('g',{},map);
+LINKS.forEach(([a,b])=>E('line',{x1:ND[a][0],y1:ND[a][1],x2:ND[b][0],y2:ND[b][1],stroke:'var(--bd)','stroke-width':3,opacity:.45},camG));
+PK.forEach((p,k)=>E('polyline',{points:p.pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:COL[k],'stroke-width':4,opacity:.45,'stroke-linejoin':'round'},camG));
+for(const[id,[x,y]]of Object.entries(ND)){if(id==='P'||id==='A')continue;const r=id==='N'?26:17;E('circle',{cx:x,cy:y,r,fill:'var(--s)',stroke:'var(--bd)','stroke-width':3},camG);if(id==='N')E('text',{x,y:y+48,'font-size':26,'font-weight':700,fill:'var(--t2)','text-anchor':'middle'},camG,'Nodo')}
+const pc=E('g',{transform:`translate(${ND.P[0]} ${ND.P[1]})`},camG);E('rect',{x:-34,y:-26,width:68,height:44,rx:5,fill:'#2c3038',stroke:'#aeb4c0','stroke-width':2},pc);E('rect',{x:-28,y:-20,width:56,height:32,fill:'#dce3ff'},pc);E('path',{d:'M-44 24H44L36 18H-36Z',fill:'#8a90a0'},pc);E('text',{y:56,'font-size':24,'font-weight':700,fill:'var(--t2)','text-anchor':'middle'},pc,'Prof. Erasmo');E('text',{y:82,'font-size':22,fill:'var(--t2)','text-anchor':'middle'},pc,'Partenza');
+const sv=E('g',{transform:`translate(${ND.A[0]} ${ND.A[1]})`},camG);[-30,-4,22].forEach(y=>{E('rect',{x:-30,y,width:60,height:22,rx:4,fill:'#2c3038',stroke:'#aeb4c0','stroke-width':2},sv);E('circle',{cx:-20,cy:y+11,r:3,fill:'#1fa971'},sv)});E('text',{x:-40,y:-48,'font-size':24,'font-weight':700,fill:'var(--t2)','text-anchor':'middle'},sv,'Server del negozio');E('text',{y:-24,x:0,'font-size':0},sv,'');
+const arrLbl=E('text',{x:960,y:520,'font-size':24,'font-weight':700,fill:'var(--t2)','text-anchor':'middle'},camG,'Ordine di arrivo');
+const hk=E('g',{transform:`translate(${ND.N[0]} ${ND.N[1]+170})`},camG);E('line',{x1:0,y1:-150,x2:0,y2:-44,stroke:'var(--c4)','stroke-width':3,'stroke-dasharray':'8 6'},hk);
+E('path',{d:'M-30 36C-30 6 -16 -20 0 -20S30 6 30 36Z',fill:'#343946',stroke:'#aeb4c0','stroke-width':2},hk);E('circle',{cy:-20,r:17,fill:'#101216',stroke:'#aeb4c0','stroke-width':2},hk);E('rect',{x:-26,y:30,width:52,height:20,rx:3,fill:'#2c3038',stroke:'#aeb4c0','stroke-width':2},hk);
+E('text',{y:84,'font-size':24,'font-weight':700,fill:'var(--t2)','text-anchor':'middle'},hk,'Hacker in ascolto');E('text',{y:112,'font-size':20,fill:'var(--t2)','text-anchor':'middle'},hk,'copia il traffico, non lo blocca');
+const mp=PK.map((_,k)=>{const g=E('g',{},camG),s=safe(g,COL[k]),d=disc(g,k);s.num.textContent=k+1;g.insertBefore(d,s.door);return{g,s,d}});
+const FAN=[[310,195],[475,120],[645,120],[810,195]];
+const bsG=E('g',{},front),bs=safe(bsG,'#8a90a0');
+const tG=E('g',{},front),tg=[0,1,2,3].map(k=>E('g',{},tG)),tl=TE.map(e=>E('line',{stroke:COL[e.ax],'stroke-width':2.2,'stroke-linecap':'round'},tg[e.ax]));
+const bsFront=E('g',{},front),bsDoor=safe(bsFront,'#8a90a0');
+const fan=FAN.map((_,k)=>{const g=E('g',{},front),s=safe(g,COL[k]),d=disc(g,k);s.num.textContent=k+1;g.insertBefore(d,s.door);return{g,s,d}});
+/* ===== Parametri e animazione (tween numerico) ===== */
+const P0={formO:0,formS:0,tessO:0,tessS:1,tessX:560,tessY:340,tessEx:0,bsO:0,bsDoor:1,bsGhost:0,bsS:1.9,fanO:0,fanSafe:0,fanDoor:1,mapO:0,tilt:0,camX:560,camY:315,camS:1,tr:0,pO:0,pSafe:0,pDoor:1,glow:0,hackO:0,tlsO:0,panelO:0,ordT:0,joinT:0};
+let P={...P0},RUN=0,TW=0,poseT0=performance.now();const cancel=()=>{RUN++;TW++};
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function paint(){
+ map.style.opacity=P.mapO;map.style.transform=`rotateX(${P.tilt}deg)`;camG.setAttribute('transform',`translate(560 315) scale(${P.camS}) translate(${-P.camX} ${-P.camY})`);
+ mp.forEach((q,k)=>{const[x,y]=posAt(k,P.tr);q.g.setAttribute('transform',`translate(${x} ${y}) scale(${PS})`);q.g.style.opacity=P.pO;q.s.back.style.opacity=q.s.door.style.opacity=P.pSafe;q.s.setDoor(P.pDoor);q.s.glow.setAttribute('opacity',P.glow*.9)});
+ arrLbl.style.opacity=Math.max(0,Math.min(1,(P.tr*TT-TMAX)/400))*P.pO;
+ hk.style.opacity=P.hackO;
+ const pose=RM?CAN:idle(performance.now()-poseT0),pts=proj(pose);
+ TE.forEach((e,i)=>{const a=pts[e.a],b=pts[e.b],l=tl[i];l.setAttribute('x1',a.x.toFixed(1));l.setAttribute('y1',a.y.toFixed(1));l.setAttribute('x2',b.x.toFixed(1));l.setAttribute('y2',b.y.toFixed(1));l.style.opacity=Math.min(1,Math.max(.4,.95-(a.z+b.z)/2*.006))});
+ tg.forEach((g,k)=>g.setAttribute('transform',`translate(${DIRS[k][0]*P.tessEx*74} ${DIRS[k][1]*P.tessEx*74})`));
+ tG.setAttribute('transform',`translate(${P.tessX} ${P.tessY}) scale(${P.tessS})`);tG.style.opacity=P.tessO;
+ const bsT=`translate(560 340) scale(${P.bsS})`;[bsG,bsFront].forEach(g=>g.setAttribute('transform',bsT));
+ bsG.style.opacity=Math.max(P.bsO,P.bsGhost);bs.door.style.opacity=0;bs.glow.setAttribute('opacity',P.glow*.9);
+ bsFront.style.opacity=P.bsO;bsDoor.back.style.opacity=0;bsDoor.setDoor(P.bsDoor);
+ fan.forEach((q,k)=>{q.g.setAttribute('transform',`translate(${FAN[k][0]} ${FAN[k][1]})`);q.g.style.opacity=P.fanO;q.s.back.style.opacity=q.s.door.style.opacity=P.fanSafe;q.s.setDoor(P.fanDoor)});
+ const set=(id,o)=>{const e=$(id);e.style.opacity=o;e.hidden=o<.02};
+ const f=$('#form');f.style.transform=`translate(${-P.formS*60}%,${-P.formS*30}%) scale(${1-P.formS*.45})`;f.style.transformOrigin='top left';set('#form',P.formO*(1-P.formS*.55));
+ set('#tls',P.tlsO);
+ $('#scene').style.setProperty('--pw',P.panelO);$('#side').hidden=P.panelO<.02;if(P.panelO>.02)drawPanel();
+}
+function tick(){paint();requestAnimationFrame(tick)}
+let panelMode='';
+function drawPanel(){
+ const H=PATH==='http',n=copied(P.tr),el=$('#hk'),m=panelMode;
+ if(m==='s3'){
+  const slots=[0,1,2,3].map(i=>{const k=CAP[i],have=i<n;return `<div class="row"><span class="chip" style="background:${COL[k]}">${have?k+1:'?'}</span>${have?(H?`<span>${CHUNK[k]}</span>`:`<span>🔒 ${HEX[k]}…</span>`):'<span class="pend">in attesa…</span>'}</div>`}).join('');
+  const sorted=[0,1,2,3].filter(k=>CAP.slice(0,n).includes(k));
+  let read='';
+  if(H){const txt=sorted.map(k=>CHUNK[k]).join(' … ');read=`<div class="meta"><b>Letto in chiaro:</b> ${n===0?'—':txt+(n<4?' …':'')}<br>${n<4?'Con solo una parte dei pacchetti ottiene solo una parte delle informazioni.':'Ha copiato tutti i pacchetti: il contenuto è leggibile (valori mascherati).'}</div>`}
+  else read=`<div class="meta"><b>Contenuto:</b> non leggibile. Le casseforti restano chiuse.</div>`;
+  const meta=`<div class="meta"><b>Metadati osservabili (esempi illustrativi):</b> origine 192.0.2.10 → destinazione 198.51.100.20 · percorso via «Nodo» · tempi di passaggio · dimensione ≈ 1,4 KB per pacchetto${H?'':' · nome del sito richiesto (a seconda del caso): negozio.example'}</div>`;
+  el.innerHTML=`<b>Traffico copiato dall'hacker</b><br>Pacchetti intercettati: <b>${n} di 4</b>`+slots+read+meta;
+ }else if(m==='s4'){
+  const rowH=28,ord=P.ordT;
+  const items=[0,1,2,3].map(k=>{const ci=CAP.indexOf(k),y=lerp(ci,k,ease(ord))*rowH;return `<div class="slot" style="top:${y}px;opacity:${1-P.joinT}"><div class="row"><span class="chip" style="background:${COL[k]}">${k+1}</span><span>${CHUNK[k]}</span></div></div>`}).join('');
+  const joined=`<div style="opacity:${P.joinT}"><div class="row" style="flex-wrap:wrap;gap:0">${[0,1,2,3].map(k=>`<span style="background:color-mix(in srgb,${COL[k]} 25%,transparent);border-bottom:3px solid ${COL[k]};padding:0 2px">${CHUNK[k]}</span>`).join('')}</div></div>`;
+  el.innerHTML=`<b>Ricostruzione dell'hacker</b><br>Pacchetti raccolti: 4 di 4<div class="slots" style="height:${rowH*4}px;margin:6px 0">${items}</div>${P.joinT>.05?joined:''}<div class="meta">${P.joinT>.6?'<b>Ricomposto in ordine:</b> contenuto leggibile (valori mascherati). Possibile perché ha tutti i pacchetti necessari e il contesto adeguato.':P.ordT>.5?'Li rimette in ordine con il numero d\'ordine…':'Li ha raccolti nell\'ordine in cui sono passati dal Nodo (1, 3, 2, 4).'}</div>`;
+ }
+}
+function go(target,ms){return new Promise(res=>{const my=++TW,from={...P},d=ms*K(),t0=performance.now();
+ for(const k in target)if(typeof target[k]!=='number')P[k]=target[k];
+ (function f(now){if(my!==TW)return res(false);const p=d<=0?1:Math.min(1,(now-t0)/d),e=ease(p);for(const k in target)if(typeof target[k]==='number')P[k]=from[k]+(target[k]-from[k])*(k==='tr'?p:e);if(p<1)requestAnimationFrame(f);else res(true)})(t0)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms*K()));
+/* ===== Copioni degli stati (andranno nel JSON). note = descrizione per l'app; cam = nota di regia (solo mockup) ===== */
+const S=o=>({...P0,...o});
+function scenes(path,step,hacker){
+ const H=path==='http';
+ if(step===0){
+  return H?[
+   {k:S({formO:1}),cam:'vista frontale sul modulo, zoom sul computer.',note:'Il modulo di pagamento, compilato con valori mascherati. L\'indirizzo del sito è «http» e segnalato come non sicuro.'},
+   {k:S({formO:1,tessO:.7,tessS:.35,tessX:420,tessY:300,press:1}),cam:'zoom sul pulsante «Conferma»; il tesseratto (i dati) si forma accanto al modulo.',note:'Alla conferma i dati vengono raccolti per essere inviati.'},
+   {k:S({formO:1,formS:1,tessO:1,tessS:1}),cam:'la camera si allontana; il tesseratto ruota al centro.',note:'I dati pronti per l\'invio, senza alcuna protezione: sono in chiaro.'}
+  ]:[
+   {k:S({formO:1}),cam:'vista frontale sul modulo, indirizzo «https» con il lucchetto.',note:'Lo stesso modulo di pagamento, con valori mascherati. L\'indirizzo del sito è «https», con il lucchetto.'},
+   {k:S({formO:1,tessO:.7,tessS:.35,tessX:420,tessY:300,tlsO:1,press:1}),cam:'zoom sul modulo; si vede l\'handshake TLS tra browser e server.',note:'Prima di inviare i dati, browser e server concordano le chiavi (handshake TLS).'},
+   {k:S({formO:1,formS:1,tessO:1,tessS:.6,bsO:1,bsDoor:1}),cam:'vista centrale 3D; la cassaforte si chiude sul tesseratto.',note:'I dati sono racchiusi in una cassaforte chiusa, prima della trasmissione.'}
+  ]}
+ if(step===1){
+  const sMap=(tr,x)=>S({mapO:1,tilt:32,camS:.95,pO:1,tr,pSafe:H?0:1,...x});
+  const a=H?S({formO:1,formS:1,tessO:1,tessS:1}):S({formO:1,formS:1,bsO:1,tessO:1,tessS:.6,bsDoor:1});
+  const b=H?S({formO:1,formS:1,tessO:1,tessS:1,tessEx:1,fanO:.6}):S({formO:1,formS:1,tessO:1,tessS:.6,bsGhost:.35,tessEx:1,fanO:.8,fanSafe:1,fanDoor:1});
+  const fanFull=H?S({formO:1,formS:1,fanO:1}):S({formO:1,formS:1,fanO:1,fanSafe:1});
+  return[
+   {k:a,cam:'vista centrale sul tesseratto'+(H?'.':' chiuso nella cassaforte.'),note:H?'I dati, ancora tutti insieme e in chiaro.':'I dati cifrati, ancora tutti insieme, nella loro cassaforte.'},
+   {k:b,seq:[fanFull],cam:'zoom micro: il tesseratto si frammenta nelle sue 4 parti, che diventano i pacchetti.',note:H?'I dati si dividono in 4 pacchetti numerati, leggibili.':'I dati cifrati si dividono in 4 pacchetti: ognuno ha la propria cassaforte, chiusa.'},
+   {k:sMap(1,{hackO:hacker?1:0}),pre:sMap(0,{hackO:0}),travel:true,
+    after:(!H&&!hacker)?[S({mapO:1,tilt:32,camS:2,camX:960,camY:380,pO:1,tr:1,pSafe:1,pDoor:1}),S({mapO:1,tilt:32,camS:2,camX:960,camY:380,pO:1,tr:1,pSafe:1,pDoor:.15,glow:1})]:null,
+    cam:'la camera si allontana e si inclina; segue i pacchetti fino al server'+((!H&&!hacker)?', poi zoom sul server: le casseforti si aprono.':'.'),
+    note:(hacker?'Un osservatore è in ascolto sul Nodo. ':'')+'I pacchetti attraversano router e nodi e arrivano al server, in ordine di arrivo.'+((!H&&!hacker)?' Il server, partecipante autorizzato alla sessione TLS, apre le casseforti: solo lì.':'')}
+  ]}
+ if(step===2){
+  const base=(tr,x)=>S({mapO:1,tilt:32,camS:1,camX:560,camY:330,pO:1,tr,pSafe:H?0:1,hackO:1,...x});
+  return[
+   {k:base(1,{panelO:0}),cam:'stato alla fine del passaggio 2; poi la trasmissione viene ripetuta.',note:'Un osservatore in ascolto sul Nodo. I pacchetti sono arrivati al server.',panelMode:'s3'},
+   {k:base(TR_MID,{panelO:1,camX:330,camS:1.3}),pre:base(0,{panelO:0}),travel:'mid',cam:'la mappa si stringe per lasciare spazio al pannello; zoom sul Nodo.',note:H?'L\'hacker copia i pacchetti che passano dal Nodo e li legge in chiaro: a metà trasmissione ne ha solo una parte, quindi solo una parte delle informazioni.':'L\'hacker copia i pacchetti che passano dal Nodo, ma le casseforti restano chiuse.',panelMode:'s3'},
+   {k:base(1,{panelO:1}),travel:true,cam:'la camera si allontana; tutti i pacchetti arrivano al server.',note:H?'Ha copiato tutti i 4 pacchetti: il contenuto è leggibile (valori mascherati), insieme ai metadati.':'Ha copiato 4 pacchetti: nessun contenuto leggibile. Restano osservabili alcuni metadati.',panelMode:'s3'}
+  ]}
+ if(H)return[
+  {k:S({mapO:1,tilt:32,camS:1,pO:1,tr:1,hackO:1,panelO:1,ordT:0,joinT:0}),cam:'mappa a sinistra, pannello dell\'hacker a destra (mai sovrapposti).',note:'I pacchetti copiati sono stati raccolti nell\'ordine in cui sono passati dal Nodo.',panelMode:'s4'},
+  {k:S({mapO:1,tilt:32,camS:1,pO:1,tr:1,hackO:1,panelO:1,ordT:1,joinT:0}),cam:'zoom sul pannello; i pacchetti si rimettono in ordine.',note:'Il numero d\'ordine permette di rimetterli in sequenza.',panelMode:'s4'},
+  {k:S({mapO:1,tilt:32,camS:1,pO:1,tr:1,hackO:1,panelO:1,ordT:1,joinT:1}),cam:'i pacchetti si fondono nel contenuto ricomposto.',note:'Il contenuto è leggibile (valori mascherati) solo perché ha tutti i pacchetti necessari.',panelMode:'s4'}
+ ];
+ const srv={mapO:1,tilt:32,camS:2,camX:960,camY:380,pO:1,tr:1,pSafe:1};
+ return[
+  {k:S({...srv,pDoor:1}),cam:'zoom sul server; i pacchetti sono arrivati con le casseforti ancora chiuse.',note:'I pacchetti arrivano al server ancora protetti.'},
+  {k:S({...srv,pDoor:.15,glow:1}),cam:'zoom sul server; le casseforti si aprono, solo qui.',note:'Il server, partecipante autorizzato alla sessione TLS, decifra: le casseforti si aprono.'},
+  {k:S({tessO:1,tessS:1}),cam:'vista frontale; i pacchetti si ricompongono.',note:'I pacchetti si ricompongono: il server ha ricevuto i dati e li elabora.'}
+ ]}
+/* ===== Testi dell'app (JSON in implementazione): nessun riferimento a tesseratto o camera ===== */
+const TXT={http:[
+ ['Inserimento dei dati','Il Prof. Erasmo compila il modulo di pagamento su un sito che usa HTTP, senza TLS. HTTP da solo non cifra il contenuto. Un sito HTTP che raccoglie dati sensibili è oggi rischioso: qui è usato di proposito per mostrare il problema, non è una modalità sicura.'],
+ ['Viaggio dei dati',{n:'Alla conferma i dati si dividono in pacchetti, non cifrati e leggibili. Ogni pacchetto attraversa router e nodi e arriva al server del negozio. Nella realtà i percorsi possono variare e i pacchetti non corrispondono ai campi del modulo. Lo scenario si conclude qui: HTTP non protegge il contenuto durante il viaggio.',h:'Un osservatore è in ascolto su un nodo intermedio. Si sono sbloccati i passaggi 3 e 4: mostrano cosa può vedere.'}],
+ ['Intercettazione','L\'hacker, su un nodo intermedio, ascolta e copia il traffico senza bloccarlo. Con HTTP legge in chiaro il contenuto dei pacchetti che copia: con una parte dei pacchetti ottiene solo una parte delle informazioni. Vede anche i metadati: indirizzi, percorso, tempi e dimensioni.'],
+ ['Ricostruzione','L\'hacker ricompone i pacchetti copiati e il contenuto diventa leggibile (valori mascherati). Serve avere tutti i pacchetti necessari e il contesto adeguato. HTTP senza cifratura può esporre il contenuto a chi riesce a intercettare la comunicazione.']],
+https:[
+ ['Inserimento e cifratura','Stessi dati, ma il sito usa HTTPS: prima della trasmissione i dati vengono protetti con la cifratura TLS (nell\'animazione, una cassaforte che si chiude). All\'inizio della sessione browser e server concordano le chiavi (handshake): chi sta nel mezzo non le possiede. La cassaforte è solo una metafora visiva.'],
+ ['Suddivisione e viaggio',{n:'I dati cifrati si dividono in pacchetti; nella metafora ogni pacchetto viaggia nella propria cassaforte, chiusa per tutto il percorso, fino al server. Lì il server, partecipante autorizzato alla sessione TLS, apre le casseforti: solo il server può farlo. Una cassaforte per pacchetto è una metafora didattica: non descrive come HTTPS tratta i pacchetti IP. Lo scenario si conclude qui.',h:'Un osservatore è in ascolto su un nodo intermedio. Si sono sbloccati i passaggi 3 e 4: mostrano cosa può vedere.'}],
+ ['Intercettazione','Lo stesso hacker, nella stessa posizione, copia i pacchetti, ma le casseforti restano chiuse: il contenuto non è leggibile. Restano osservabili alcuni metadati: indirizzi IP, tempi, dimensioni e, a seconda del caso, il nome del sito. HTTPS non impedisce l\'intercettazione: protegge il contenuto.'],
+ ['Arrivo e decifratura','I pacchetti arrivano al server con le casseforti ancora chiuse. Il server, partecipante autorizzato alla sessione TLS, le apre: solo lì. I pacchetti si ricompongono e il server elabora i dati. Non significa che un server possa decifrare qualunque comunicazione HTTPS.']]};
+const HINT2='Lo scenario si conclude qui. Per vedere cosa osserva chi intercetta, scegli «Hacker in ascolto».';
+/* ===== Logica di barra passaggi: stessa di js/components/StepFlow.js (testato). Regola specifica di questo scenario: passaggi 3 e 4 bloccati finché non si sceglie «Hacker in ascolto» ===== */
+let PATH=null,cur=0,done=new Set(),playing=false,hacker=false,SC=[];
+const ICON={chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>',lk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+const locked=i=>(!hacker&&(i===2||i===3));
+const status=i=>locked(i)?'lock':i===cur?'cur':done.has(i)?'done':(i===0||done.has(i-1))?'open':'lock';
+function relock(){hacker=false;done.delete(2);done.delete(3)}   // regola dello scenario: tornare ai passaggi 1-2 richiude 3 e 4
+function bar(){
+ $('#cnt').textContent=`Passaggio ${cur+1} di 4`;
+ $('#steps').innerHTML=TXT[PATH].map((s,i)=>{const st=status(i),m='Completa prima il passaggio precedente',ic=done.has(i)&&st!=='lock'?ICON.chk:st==='lock'?ICON.lk:'';
+ return `<li><button class="${st}${done.has(i)&&st==='cur'?' done':''}" data-i="${i}" ${st==='cur'?'aria-current="step"':''} ${st==='lock'?`aria-disabled="true" title="${(i>=2&&!hacker)?'Scegli «Hacker in ascolto» nel passaggio 2':m}"`:''}><span class="ic" aria-hidden="true">${ic}</span><span><b>${i+1}</b> ${s[0]}${st==='lock'?`<span class="vh">, bloccato. ${(i>=2&&!hacker)?'Scegli «Hacker in ascolto» nel passaggio 2':m}</span>`:''}</span></button></li>`}).join('');
+ const last=cur===3;$('#go').disabled=playing||!done.has(cur)||last||locked(cur+1);
+ $('#go').title=playing?'Attendi la fine dell\'animazione':(!last&&locked(cur+1))?'Scegli «Hacker in ascolto» nel passaggio 2':'';
+ $('#cmpGo').hidden=!done.has(1);
+ $$('.seg [data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===PATH));
+ $('#inner').hidden=cur!==1;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mode==='h')===hacker));
+ $('#hint').textContent=(cur===1&&done.has(1)&&!hacker&&!playing)?HINT2:'';
+}
+function applyText(){const t=TXT[PATH][cur];$('#xh').textContent=`Passaggio ${cur+1} di 4: ${t[0]}`;$('#xt').textContent=typeof t[1]==='string'?t[1]:t[1][hacker?'h':'n'];$('#url').innerHTML=PATH==='http'?`<span>http://negozio.example/pagamento</span><span class="bdg bad">⚠ Non sicuro</span>`:`<span>https://negozio.example/pagamento</span><span class="bdg good">🔒 Protetta (TLS)</span>`}
+const syncSt=j=>$$('[data-st]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.st===j));
+function show(s){panelMode=s.panelMode||panelMode;$('#cam').textContent=s.cam;$('#scene').setAttribute('aria-label',s.note);$('#btnx').classList.toggle('press',!!s.k.press)}
+async function play(i){
+ cancel();const my=RUN;cur=i;playing=true;SC=scenes(PATH,cur,hacker);applyText();bar();$('#live').textContent=`Passaggio ${i+1} di 4: ${TXT[PATH][i][0]}`;
+ panelMode=SC[0].panelMode||'';P={...SC[0].k};show(SC[0]);syncSt(0);
+ await wait(900);if(my!==RUN)return;
+ for(let j=1;j<3;j++){
+  const s=SC[j];show(s);syncSt(j);
+  if(s.pre)P={...P,...s.pre,mapO:P.mapO,pO:0};
+  let ok;
+  if(s.seq){ok=await go(s.k,1300);if(!ok||my!==RUN)return;ok=await go(s.seq[0],1000)}
+  else ok=await go(s.k,s.travel===true?4200:s.travel==='mid'?1800:1500);
+  if(!ok||my!==RUN)return;
+  if(s.after){await wait(500);for(const k of s.after){if(my!==RUN)return;ok=await go(k,1400);if(!ok||my!==RUN)return;await wait(400)}}
+  await wait(700);if(my!==RUN)return;
+ }
+ playing=false;done.add(i);bar();$('#live').textContent+=' completato';
+}
+function pick(p){PATH=p;cur=0;done=new Set();hacker=false;$('#intro').hidden=true;$('#path').hidden=false;play(0)}
+function toIntro(){cancel();PATH=null;playing=false;$('#path').hidden=true;$('#intro').hidden=false;P={...P0}}
+/* ===== Eventi ===== */
+$$('#intro [data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
+$$('.seg [data-pick]').forEach(b=>b.onclick=()=>{if(b.dataset.pick!==PATH)pick(b.dataset.pick)});
+$('#backBtn').onclick=toIntro;
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-disabled')==='true')return;const i=+b.dataset.i;if(i<=1)relock();play(i)};
+$('#go').onclick=()=>{const i=cur+1;if(i<=1)relock();play(i)};
+$('#rp').onclick=()=>{if(cur<=1)relock();play(cur)};
+$('#rs').onclick=()=>{done=new Set();hacker=false;play(0)};
+$('#cmpGo').onclick=()=>tab('cmp');
+$('#inner').onclick=e=>{const b=e.target.closest('button');if(!b)return;hacker=b.dataset.mode==='h';if(!hacker){done.delete(2);done.delete(3)}play(1)};
+$$('[data-st]').forEach(b=>b.onclick=()=>{cancel();playing=false;const j=+b.dataset.st;SC=scenes(PATH,cur,hacker);const s=SC[j];show(s);go(j===2&&s.after?s.after[s.after.length-1]:s.k,500);syncSt(j);if(j===2)done.add(cur);bar()});
+function tab(t){$$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));['app','cmp','cmpn'].forEach(x=>$('#tab-'+x).hidden=x!==t)}
+$$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('#pop').innerHTML=[0.5,1,2].map(v=>`<button data-v="${v}" aria-pressed="${v===1}">${v}x</button>`).join('');
+$('#gear').onclick=()=>{const h=$('#pop').hidden;$('#pop').hidden=!h;$('#gear').setAttribute('aria-expanded',h)};
+$('#pop').onclick=e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.v;$('#pop').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#gear').setAttribute('aria-label',`Velocità: ${speed}x`)};
+$('#thm').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pop').hidden){$('#pop').hidden=true;$('#gear').setAttribute('aria-expanded','false');$('#gear').focus()}});
+const live=document.createElement('p');live.id='live';live.className='vh';live.setAttribute('role','status');live.setAttribute('aria-live','polite');document.body.appendChild(live);
+paint();tick();
+</script>
+</body>
+</html>

@@ -8,6 +8,8 @@ const llm = require("./llm.spec.js");
 const packet = require("./packet.spec.js");
 const disk = require("./disk.spec.js");
 const ioDevices = require("./io.spec.js");
+const stepFlow = require("./stepFlow.spec.js");
+const http = require("./http.spec.js");
 
 async function main() {
   const summaries = [];
@@ -21,6 +23,8 @@ async function main() {
   summaries.push(await packet.run());
   summaries.push(await disk.run());
   summaries.push(await ioDevices.run());
+  summaries.push(await stepFlow.run());
+  summaries.push(await http.run());
 
   const totalChecks = summaries.reduce((sum, s) => sum + s.total, 0);
   const totalFailed = summaries.reduce((sum, s) => sum + s.failed, 0);

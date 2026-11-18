@@ -31,7 +31,8 @@
       "description": "Come viaggiano i dati: dalla scomposizione in pacchetti all'instradamento fino alla ricostruzione.",
       "icon": "assets/icons/areas/reti.svg",
       "scenarios": [
-        { "id": "viaggio-dei-dati", "title": "Viaggio dei dati", "available": true }
+        { "id": "viaggio-dei-dati", "title": "Viaggio dei dati", "available": true },
+        { "id": "http-vs-https", "title": "HTTP vs HTTPS", "available": true }
       ]
     },
     {

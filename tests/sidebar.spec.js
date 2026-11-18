@@ -159,14 +159,15 @@ async function run() {
       assert.equal(await aiLinks.nth(1).getAttribute("href"), "#/scenario/allucinazioni");
     });
 
-    await suite.test("FISARMONICA ESCLUSIVA: aprire Reti chiude AI; Reti ha 1 voce con il link corretto", async () => {
+    await suite.test("FISARMONICA ESCLUSIVA: aprire Reti chiude AI; Reti ha 2 voci con i link corretti", async () => {
       await page.locator(".sl-sidebar__group-trigger", { hasText: /^\s*Reti\s*$/ }).click();
       assert.deepEqual(await groupStates(page), ["false", "false", "true", "false"]);
       assert.equal(await page.locator("#sl-sidebar-group-ai").isVisible(), false);
       const retiLinks = page.locator("#sl-sidebar-group-reti a.sl-sidebar__link");
-      assert.equal(await retiLinks.count(), 1);
-      assert.deepEqual(trim(await retiLinks.allTextContents()), ["Viaggio dei dati"]);
+      assert.equal(await retiLinks.count(), 2);
+      assert.deepEqual(trim(await retiLinks.allTextContents()), ["Viaggio dei dati", "HTTP vs HTTPS"]);
       assert.equal(await retiLinks.nth(0).getAttribute("href"), "#/scenario/viaggio-dei-dati");
+      assert.equal(await retiLinks.nth(1).getAttribute("href"), "#/scenario/http-vs-https");
       // Rimette AI aperta: i test successivi partono da "AI aperta, le altre chiuse".
       await page.locator(".sl-sidebar__group-trigger", { hasText: /^\s*AI\s*$/ }).click();
       assert.deepEqual(await groupStates(page), ["false", "true", "false", "false"]);

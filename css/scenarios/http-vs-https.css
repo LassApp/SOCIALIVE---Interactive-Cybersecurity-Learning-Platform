@@ -1,0 +1,597 @@
+/**
+ * http-vs-https.css
+ * -----------------------------------------------------------------------
+ * Stile del renderer "http-compare" (scenario HTTP vs HTTPS). Header,
+ * barra dei passaggi, comandi, ingranaggio e riquadri riusano le classi
+ * .sl-disk-compare__* di disk-compare.css (stesso approccio di
+ * io-devices.css): qui solo layout della scena, pannello dell'hacker,
+ * cassaforte e dispositivi.
+ *
+ * COLORI — nessun nuovo accostamento di testo non verificato:
+ *   - testo e superfici: token semantici già verificati (text-primary/
+ *     secondary su bg-surface/canvas, error/success -text su -bg-subtle
+ *     per il badge dell'indirizzo, stessa coppia di Badge);
+ *   - pacchetti: anello colorato (token -500, uso decorativo ≥3:1) con
+ *     numero in text-primary su bg-surface, mai testo bianco sul colore;
+ *   - cassaforte, computer, server e hacker sono OGGETTI FISICI con
+ *     colori fissi uguali nei due temi (come il fondo del MediaViewer):
+ *     il numero sulla porta è #f7f8fa su #5b6272 = 5.75:1 (verificato).
+ *
+ * Il pannello dell'hacker sta in una colonna SEPARATA dalla mappa (mai
+ * sovrapposta): la scena è un flex a due zone e la larghezza della
+ * colonna segue la variabile --panel-width (0..1) animata dal renderer.
+ * "[hidden]" ridichiarato dove la classe impone un proprio display.
+ */
+
+.sl-http-compare {
+  --safe-body: #4a5062;
+  --safe-top: #6b7388;
+  --safe-side: #343946;
+  --safe-inside: #101216;
+  --safe-door: #5b6272;
+  --safe-edge: #2c3038;
+  --safe-metal: #aeb4c0;
+  --safe-label: #f7f8fa;
+  --device-body: #2c3038;
+  --device-screen: #dce3ff;
+}
+
+/* --- Introduzione ----------------------------------------------------------- */
+
+.sl-http-compare__intro {
+  display: grid;
+  gap: var(--sl-space-4);
+}
+
+.sl-http-compare__intro-card,
+.sl-http-compare__card {
+  display: grid;
+  gap: var(--sl-space-3);
+  padding: var(--sl-space-4);
+  background-color: var(--sl-color-bg-surface);
+  border: 1px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-lg);
+  box-shadow: var(--sl-shadow-1);
+}
+
+.sl-http-compare__intro-card .sl-badge {
+  justify-self: start;
+}
+
+.sl-http-compare__picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sl-space-4);
+}
+
+.sl-http-compare__pick {
+  display: grid;
+  gap: var(--sl-space-2);
+  align-content: start;
+  min-height: 120px;
+  padding: var(--sl-space-5);
+  text-align: left;
+  color: var(--sl-color-text-primary);
+  background-color: var(--sl-color-bg-surface);
+  border: 2px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-lg);
+  transition: border-color var(--sl-duration-fast) var(--sl-ease-standard);
+}
+
+.sl-http-compare__pick:hover {
+  border-color: var(--sl-color-primary-600);
+}
+
+.sl-http-compare__pick b {
+  font-size: var(--sl-font-size-lg);
+}
+
+.sl-http-compare__pick span {
+  color: var(--sl-color-text-secondary);
+  font-size: var(--sl-font-size-sm);
+}
+
+/* --- Layout della pagina del percorso --------------------------------------------- */
+
+.sl-http-compare__path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sl-space-4);
+}
+
+.sl-http-compare__path > * {
+  min-width: 0;
+}
+
+.sl-http-compare__path[hidden],
+.sl-http-compare__intro[hidden],
+.sl-http-compare__compare[hidden] {
+  display: none;
+}
+
+.sl-http-compare__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--sl-space-4);
+  align-items: start;
+}
+
+.sl-http-compare__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+}
+
+.sl-http-compare__modes[hidden] {
+  display: none;
+}
+
+.sl-http-compare__hint {
+  min-height: 1.2em;
+  color: var(--sl-color-warning-text);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+}
+
+.sl-http-compare__caption {
+  min-height: 2.6em;
+  color: var(--sl-color-text-secondary);
+  font-size: var(--sl-font-size-sm);
+  line-height: var(--sl-line-height-relaxed);
+}
+
+/* --- Scena: due zone affiancate (mappa | pannello hacker) ---------------------------- */
+
+.sl-http-compare__scene {
+  position: relative;
+  display: flex;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(var(--sl-color-border-subtle), var(--sl-color-bg-canvas) 78%);
+  border: 1px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-md);
+}
+
+.sl-http-compare__view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sl-http-compare__perspective {
+  position: absolute;
+  inset: 0;
+  perspective: 1300px;
+}
+
+.sl-http-compare__map,
+.sl-http-compare__front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sl-http-compare__map {
+  transform-origin: 50% 55%;
+}
+
+.sl-http-compare__side {
+  flex: none;
+  width: calc(var(--panel-width, 0) * 40cqw);
+  overflow: hidden;
+  background-color: var(--sl-color-bg-canvas);
+  border-left: calc(var(--panel-width, 0) * 1px) solid var(--sl-color-border-subtle);
+}
+
+.sl-http-compare__side[hidden] {
+  display: none;
+}
+
+.sl-http-compare__panel {
+  box-sizing: border-box;
+  width: 38cqw;
+  height: 100%;
+  padding: var(--sl-space-3);
+  overflow: auto;
+  color: var(--sl-color-text-primary);
+  font-size: clamp(0.62rem, 1.5cqw, 0.9rem);
+  line-height: 1.35;
+}
+
+/* --- Mappa e dispositivi (SVG, unità del viewBox 1120 × 630) --------------------------- */
+
+.sl-http-compare__link {
+  stroke: var(--sl-color-border-strong);
+  stroke-width: 3;
+  opacity: 0.45;
+}
+
+.sl-http-compare__route {
+  fill: none;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+
+.sl-http-compare__node {
+  fill: var(--sl-color-bg-surface);
+  stroke: var(--sl-color-border-strong);
+  stroke-width: 3;
+}
+
+.sl-http-compare__map-label {
+  fill: var(--sl-color-text-secondary);
+  font-size: 24px;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-http-compare__map-sub {
+  fill: var(--sl-color-text-secondary);
+  font-size: 20px;
+}
+
+.sl-http-compare__device-body {
+  fill: var(--device-body);
+  stroke: var(--safe-metal);
+  stroke-width: 2;
+}
+
+.sl-http-compare__device-screen {
+  fill: var(--device-screen);
+}
+
+.sl-http-compare__device-base {
+  fill: #8a90a0;
+}
+
+.sl-http-compare__device-led {
+  fill: var(--sl-color-success-500);
+}
+
+.sl-http-compare__tap {
+  stroke: var(--sl-color-error-500);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+
+.sl-http-compare__hacker-body {
+  fill: var(--safe-side);
+  stroke: var(--safe-metal);
+  stroke-width: 2;
+}
+
+.sl-http-compare__hacker-head {
+  fill: var(--safe-inside);
+  stroke: var(--safe-metal);
+  stroke-width: 2;
+}
+
+.sl-http-compare__disc {
+  fill: var(--sl-color-bg-surface);
+  stroke-width: 5;
+}
+
+.sl-http-compare__disc-number {
+  fill: var(--sl-color-text-primary);
+  font-size: 26px;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-http-compare__data__edge {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* --- Cassaforte (safeView.js) ---------------------------------------------------------------- */
+
+.sl-safe__body {
+  fill: var(--safe-body);
+  stroke: var(--safe-edge);
+  stroke-width: 2;
+}
+
+.sl-safe__top {
+  fill: var(--safe-top);
+  stroke: var(--safe-edge);
+}
+
+.sl-safe__side {
+  fill: var(--safe-side);
+  stroke: var(--safe-edge);
+}
+
+.sl-safe__inside {
+  fill: var(--safe-inside);
+}
+
+.sl-safe__glow {
+  fill: #f5cb6b;
+}
+
+.sl-safe__door {
+  fill: var(--safe-door);
+  stroke: var(--safe-metal);
+  stroke-width: 2;
+}
+
+.sl-safe__band {
+  fill: var(--safe-metal);
+}
+
+.sl-safe__dial {
+  fill: var(--safe-side);
+  stroke: var(--safe-metal);
+  stroke-width: 2;
+}
+
+.sl-safe__tick {
+  stroke: var(--safe-label);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.sl-safe__handle {
+  fill: var(--safe-metal);
+}
+
+.sl-safe__label {
+  fill: var(--safe-label);
+  font-size: 16px;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+/* --- Modulo di pagamento e handshake (viste frontali, HTML) ----------------------------- */
+
+.sl-http-compare__overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sl-http-compare__overlay {
+  position: absolute;
+  padding: var(--sl-space-3);
+  color: var(--sl-color-text-primary);
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-md);
+  font-size: clamp(0.62rem, 1.55cqw, 0.9rem);
+  line-height: 1.35;
+}
+
+.sl-http-compare__overlay[hidden] {
+  display: none;
+}
+
+.sl-http-compare__form {
+  left: 3%;
+  top: 6%;
+  width: 46%;
+  transform-origin: top left;
+}
+
+.sl-http-compare__tls {
+  left: 52%;
+  top: 6%;
+  width: 44%;
+}
+
+.sl-http-compare__url {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-1) var(--sl-space-2);
+  align-items: center;
+  margin-bottom: var(--sl-space-2);
+  padding: var(--sl-space-1) var(--sl-space-2);
+  background-color: var(--sl-color-bg-elevated);
+  border-radius: var(--sl-radius-sm);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.sl-http-compare__badge {
+  margin-left: auto;
+  padding: 1px var(--sl-space-2);
+  border-radius: var(--sl-radius-full);
+  font-family: var(--sl-font-family-base);
+  font-weight: var(--sl-font-weight-bold);
+  white-space: nowrap;
+}
+
+.sl-http-compare__badge[data-tone="bad"] {
+  background-color: var(--sl-color-error-bg-subtle);
+  color: var(--sl-color-error-text);
+}
+
+.sl-http-compare__badge[data-tone="good"] {
+  background-color: var(--sl-color-success-bg-subtle);
+  color: var(--sl-color-success-text);
+}
+
+.sl-http-compare__field {
+  display: grid;
+  gap: 1px;
+  margin-bottom: var(--sl-space-2);
+}
+
+.sl-http-compare__field span {
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-http-compare__field code {
+  display: block;
+  padding: var(--sl-space-1) var(--sl-space-2);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-sm);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-http-compare__submit {
+  display: inline-block;
+  padding: var(--sl-space-1) var(--sl-space-4);
+  color: var(--sl-color-text-inverse);
+  background-color: var(--sl-color-primary-600);
+  border-radius: var(--sl-radius-full);
+  font-weight: var(--sl-font-weight-bold);
+  transition: transform var(--sl-duration-base) var(--sl-ease-standard);
+}
+
+.sl-http-compare__submit--pressed {
+  transform: scale(0.92);
+  outline: 3px solid var(--sl-color-warning-500);
+}
+
+.sl-http-compare__keys {
+  display: flex;
+  gap: var(--sl-space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--sl-space-1) 0;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-http-compare__keys i {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--sl-color-primary-500);
+}
+
+/* --- Pannello dell'hacker -------------------------------------------------------------------- */
+
+.sl-http-compare__row {
+  display: flex;
+  gap: var(--sl-space-2);
+  align-items: center;
+  margin: var(--sl-space-1) 0;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  word-break: break-all;
+}
+
+.sl-http-compare__chip {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  color: var(--sl-color-text-primary);
+  background-color: var(--sl-color-bg-surface);
+  border: 3px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  font-family: var(--sl-font-family-base);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-http-compare__pending {
+  color: var(--sl-color-text-secondary);
+  font-family: var(--sl-font-family-base);
+  font-style: italic;
+}
+
+.sl-http-compare__meta {
+  margin-top: var(--sl-space-2);
+  padding-top: var(--sl-space-2);
+  border-top: 1px dashed var(--sl-color-border-strong);
+  color: var(--sl-color-text-secondary);
+  font-size: 0.95em;
+}
+
+.sl-http-compare__meta b {
+  color: var(--sl-color-text-primary);
+}
+
+.sl-http-compare__slots {
+  position: relative;
+  margin: var(--sl-space-2) 0;
+}
+
+.sl-http-compare__slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.sl-http-compare__joined {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  word-break: break-all;
+}
+
+.sl-http-compare__joined[hidden] {
+  display: none;
+}
+
+/* --- Confronto finale -------------------------------------------------------------------------- */
+
+.sl-http-compare__table {
+  width: 100%;
+  font-size: var(--sl-font-size-sm);
+}
+
+.sl-http-compare__table th,
+.sl-http-compare__table td {
+  padding: var(--sl-space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--sl-color-border-subtle);
+}
+
+.sl-http-compare__table thead th {
+  background-color: var(--sl-color-bg-elevated);
+}
+
+/* --- Schermi stretti: il pannello dell'hacker passa SOTTO la scena (mai sopra la mappa) ----- */
+
+@media (max-width: 900px) {
+  .sl-http-compare__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .sl-http-compare__picks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sl-http-compare__scene {
+    display: block;
+    aspect-ratio: auto;
+    overflow: visible;
+    container-type: normal;
+    background: none;
+    border: 0;
+  }
+
+  .sl-http-compare__view {
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(var(--sl-color-border-subtle), var(--sl-color-bg-canvas) 78%);
+    border: 1px solid var(--sl-color-border-subtle);
+    border-radius: var(--sl-radius-md);
+  }
+
+  .sl-http-compare__side {
+    width: auto;
+    margin-top: var(--sl-space-3);
+    border: 0;
+  }
+
+  .sl-http-compare__panel {
+    width: auto;
+    height: auto;
+    border: 1.5px solid var(--sl-color-border-strong);
+    border-radius: var(--sl-radius-md);
+    font-size: var(--sl-font-size-xs);
+  }
+
+  .sl-http-compare__overlay {
+    font-size: 0.62rem;
+  }
+}
