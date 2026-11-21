@@ -125,7 +125,7 @@ async function run() {
   await suite.test("modules.json: lo scenario è nell'area Reti, dopo Viaggio dei dati", async () => {
     const modules = JSON.parse(fs.readFileSync(path.join(APP_ROOT, "data/modules.json"), "utf8")).modules;
     const reti = modules.find((m) => m.id === "reti");
-    assert.deepEqual(reti.scenarios.map((s) => s.id), ["viaggio-dei-dati", "http-vs-https"]);
+    assert.deepEqual(reti.scenarios.map((s) => s.id).slice(0, 2), ["viaggio-dei-dati", "http-vs-https"]);
   });
   await suite.test("riuso: nessuna copia della logica di barra passaggi né della proiezione del tesseratto", async () => {
     const read = (f) => fs.readFileSync(path.join(APP_ROOT, f), "utf8");

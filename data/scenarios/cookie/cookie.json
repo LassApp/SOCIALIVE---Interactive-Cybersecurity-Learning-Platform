@@ -1,0 +1,1828 @@
+{
+  "title": "Cookie: come i siti ricordano chi sei",
+  "area": "Reti",
+  "labels": {
+    "stepperAria": "Passaggi dello scenario",
+    "stepCounter": "Passaggio {n} di {total}",
+    "stepLocked": "Completa prima il passaggio precedente",
+    "stepLockedSr": "bloccato",
+    "stepDone": "completato",
+    "settings": "Impostazioni",
+    "speedGroup": "Velocità dell'animazione",
+    "proceedBusy": "Attendi la fine dell'animazione",
+    "info": "Approfondimento",
+    "back": "Scelta del percorso",
+    "backAria": "Torna alla scelta del percorso (azzera lo stato)",
+    "pathGroup": "Scegli il percorso",
+    "symbolicNotice": "Valori simbolici a scopo didattico · nessuna password nei cookie",
+    "recapOpen": "Riepilogo finale",
+    "recapBack": "Scelta del percorso",
+    "recapReveal": "Tocca per vedere la risposta",
+    "stepNumber": "Passaggio {n}: {title}",
+    "stepAnnounce": "Passaggio {n} di {total}: {title}",
+    "chainAria": "Catena del riconoscimento",
+    "sceneAria": "Scena: {caption}",
+    "inspectHint": "Mostra il contenuto del post-it"
+  },
+  "actions": {
+    "next": "Prosegui",
+    "replay": "Rivedi",
+    "restart": "Ricomincia"
+  },
+  "settings": {
+    "defaultSpeed": 1,
+    "speeds": [
+      {
+        "value": 0.5,
+        "label": "0,5×"
+      },
+      {
+        "value": 1,
+        "label": "1×"
+      },
+      {
+        "value": 2,
+        "label": "2×"
+      }
+    ]
+  },
+  "intro": {
+    "title": "Il browser ha una memoria fatta di post-it",
+    "text": "Un cookie è un piccolo post-it digitale che il browser conserva per conto di un sito e può ripresentargli. Scegli quale percorso seguire: sono indipendenti."
+  },
+  "cameras": {
+    "wide": {
+      "cx": 560,
+      "cy": 315,
+      "zoom": 0.95,
+      "rx": 6,
+      "ry": -4
+    },
+    "browser": {
+      "cx": 340,
+      "cy": 230,
+      "zoom": 1.2,
+      "rx": 4,
+      "ry": -3
+    }
+  },
+  "deep": {
+    "title": "Approfondimento",
+    "columns": [
+      {
+        "title": "Cookie di prima parte",
+        "items": [
+          "Associato al sito visitato",
+          "Ricorda lingua, sessione, preferenze",
+          "Serve al funzionamento del sito"
+        ]
+      },
+      {
+        "title": "Cookie di terze parti",
+        "items": [
+          "Associato a un servizio esterno",
+          "Può riconoscere il browser su siti diversi",
+          "Può contribuire alla pubblicità personalizzata"
+        ]
+      }
+    ],
+    "notes": [
+      "I browser moderni possono bloccare o limitare i cookie di terze parti: la simulazione mostra il meccanismo didattico tradizionale, non un comportamento identico su tutti i browser attuali.",
+      "In molti contesti l'uso di cookie non necessari richiede il consenso dell'utente (il banner dei cookie).",
+      "I cookie non vanno confusi con cronologia, cache, password salvate, Local Storage e account utente."
+    ]
+  },
+  "links": [
+    {
+      "id": "L1",
+      "d": "M560 170C690 170 690 90 810 90",
+      "tone": "store",
+      "owner": "store"
+    },
+    {
+      "id": "L3",
+      "d": "M560 220C690 220 690 260 810 260",
+      "tone": "news",
+      "owner": "news"
+    },
+    {
+      "id": "L2",
+      "d": "M560 270C700 280 700 430 810 430",
+      "tone": "ad",
+      "owner": "ad"
+    },
+    {
+      "id": "LS1",
+      "d": "M1060 90C1115 90 1115 430 1060 430",
+      "tone": "ad"
+    },
+    {
+      "id": "LS2",
+      "d": "M1060 260C1100 260 1100 430 1060 430",
+      "tone": "ad"
+    }
+  ],
+  "linkLabel": {
+    "text": "stesso servizio, due siti",
+    "show": "LS1",
+    "x": 1030,
+    "y": 352
+  },
+  "actors": [
+    {
+      "id": "user",
+      "kind": "user",
+      "label": "Utente",
+      "base": {
+        "x": 20,
+        "y": 170
+      }
+    },
+    {
+      "id": "browser",
+      "kind": "browser",
+      "base": {
+        "x": 120,
+        "y": 50
+      }
+    },
+    {
+      "id": "shelf",
+      "kind": "shelf",
+      "title": "Memoria del browser",
+      "hint": "(cookie conservati, uno spazio per sito)",
+      "base": {
+        "x": 120,
+        "y": 410
+      }
+    },
+    {
+      "id": "slotA",
+      "kind": "slot",
+      "label": "negozio-sport.example",
+      "base": {
+        "x": 135,
+        "y": 448,
+        "z": 6
+      }
+    },
+    {
+      "id": "slotB",
+      "kind": "slot",
+      "label": "annunci-esempio.example",
+      "base": {
+        "x": 325,
+        "y": 448,
+        "z": 6
+      }
+    },
+    {
+      "id": "store",
+      "kind": "server",
+      "title": "Negozio online",
+      "tag": "Sito visitato",
+      "tone": "store",
+      "domain": "negozio-sport.example",
+      "base": {
+        "x": 810,
+        "y": 30
+      }
+    },
+    {
+      "id": "news",
+      "kind": "server",
+      "title": "Portale di notizie",
+      "tag": "Altro sito",
+      "tone": "news",
+      "domain": "portale-notizie.example",
+      "base": {
+        "x": 810,
+        "y": 200
+      }
+    },
+    {
+      "id": "ad",
+      "kind": "server",
+      "title": "Servizio pubblicitario",
+      "tag": "Servizio esterno",
+      "tone": "ad",
+      "domain": "annunci-esempio.example",
+      "base": {
+        "x": 810,
+        "y": 370
+      }
+    },
+    {
+      "id": "archive",
+      "kind": "card",
+      "title": "Archivio del sito (sul server)",
+      "hint": "Qui restano i dati. Il cookie ne contiene solo la chiave.",
+      "base": {
+        "x": 810,
+        "y": 170
+      }
+    },
+    {
+      "id": "archrow",
+      "kind": "row",
+      "tone": "store",
+      "code": "ABC123",
+      "text": " → Carrello: 2 prodotti",
+      "base": {
+        "x": 822,
+        "y": 225,
+        "z": 10
+      }
+    },
+    {
+      "id": "profile",
+      "kind": "card",
+      "title": "Archivio del servizio",
+      "height": 110,
+      "base": {
+        "x": 810,
+        "y": 500
+      }
+    },
+    {
+      "id": "profrow",
+      "kind": "row",
+      "tone": "ad",
+      "code": "XYZ789",
+      "text": " → scarpe da trekking · trekking",
+      "base": {
+        "x": 822,
+        "y": 545,
+        "z": 10
+      }
+    },
+    {
+      "id": "own2",
+      "kind": "label",
+      "text": "Servizio esterno ≠ sito visitato",
+      "base": {
+        "x": 315,
+        "y": 592,
+        "z": 6
+      }
+    },
+    {
+      "id": "pis",
+      "kind": "postit",
+      "tone": "session",
+      "head": "Sessione",
+      "icon": "clock",
+      "lines": [
+        "session_id=QRS456",
+        "Scade: alla chiusura"
+      ],
+      "base": {
+        "z": 40
+      }
+    },
+    {
+      "id": "pi1",
+      "kind": "postit",
+      "tone": "site",
+      "head": "Sito visitato",
+      "icon": "home",
+      "lines": [
+        "session_id=ABC123",
+        "Lingua: Italiano",
+        "Scade: tra 30 giorni"
+      ],
+      "base": {
+        "z": 8
+      },
+      "inspect": {
+        "title": "Il post-it del sito",
+        "items": [
+          "session_id=ABC123 — la chiave con cui il sito ti ritrova",
+          "Lingua: Italiano — una preferenza",
+          "Scade: tra 30 giorni — cookie persistente",
+          "Non contiene: password, carrello, dati personali"
+        ]
+      }
+    },
+    {
+      "id": "pi2",
+      "kind": "postit",
+      "tone": "ad",
+      "head": "Servizio esterno",
+      "icon": "megaphone",
+      "lines": [
+        "ad_id=XYZ789",
+        "Visto: scarpe da trekking",
+        "Categoria: trekking",
+        "Scade: tra 90 giorni"
+      ],
+      "base": {
+        "z": 8
+      },
+      "inspect": {
+        "title": "Il post-it del servizio esterno",
+        "items": [
+          "ad_id=XYZ789 — la chiave con cui il servizio riconosce il browser",
+          "Visto: scarpe da trekking · categoria: trekking",
+          "Scade: tra 90 giorni — cookie persistente",
+          "Appartiene al servizio, non al sito visitato"
+        ]
+      }
+    },
+    {
+      "id": "pi1c",
+      "kind": "postit",
+      "tone": "site",
+      "copy": true,
+      "head": "Copia del contenuto",
+      "icon": "home",
+      "lines": [
+        "session_id=ABC123",
+        "Lingua: Italiano",
+        "Scade: tra 30 giorni"
+      ],
+      "base": {
+        "z": 40
+      }
+    },
+    {
+      "id": "pi2c",
+      "kind": "postit",
+      "tone": "ad",
+      "copy": true,
+      "head": "Copia del contenuto",
+      "icon": "megaphone",
+      "lines": [
+        "ad_id=XYZ789",
+        "Visto: scarpe da trekking",
+        "Categoria: trekking",
+        "Scade: tra 90 giorni"
+      ],
+      "base": {
+        "z": 40
+      }
+    },
+    {
+      "id": "rq",
+      "kind": "packet",
+      "label": "richiesta",
+      "base": {
+        "z": 30
+      }
+    },
+    {
+      "id": "rs",
+      "kind": "packet",
+      "label": "risposta",
+      "base": {
+        "z": 30
+      }
+    },
+    {
+      "id": "rq2",
+      "kind": "packet",
+      "label": "richiesta",
+      "base": {
+        "z": 30
+      }
+    },
+    {
+      "id": "rs2",
+      "kind": "packet",
+      "label": "risposta",
+      "base": {
+        "z": 30
+      }
+    },
+    {
+      "id": "tag",
+      "kind": "tag",
+      "base": {
+        "z": 40
+      }
+    }
+  ],
+  "screens": {
+    "login": [
+      {
+        "k": "site",
+        "brand": "NegozioSport",
+        "chips": [
+          "Italiano",
+          "Carrello: 0"
+        ]
+      },
+      {
+        "k": "field",
+        "text": "Email: utente.demo@example.test"
+      },
+      {
+        "k": "field",
+        "text": "Password: ••••••••"
+      },
+      {
+        "k": "button",
+        "text": "Accedi"
+      },
+      {
+        "k": "bars",
+        "n": 2
+      }
+    ],
+    "cart": [
+      {
+        "k": "site",
+        "brand": "NegozioSport",
+        "chips": [
+          "Italiano",
+          "Carrello: 2"
+        ]
+      },
+      {
+        "k": "text",
+        "text": "Benvenuto, utente demo",
+        "bold": true
+      },
+      {
+        "k": "prod",
+        "title": "Zaino 30 L"
+      },
+      {
+        "k": "prod",
+        "title": "Borraccia"
+      },
+      {
+        "k": "note",
+        "text": "Carrello: 2 prodotti (salvati sul server)"
+      }
+    ],
+    "return": [
+      {
+        "k": "site",
+        "brand": "NegozioSport",
+        "chips": [
+          "Italiano",
+          "Carrello: 2"
+        ]
+      },
+      {
+        "k": "text",
+        "text": "Bentornato!",
+        "bold": true
+      },
+      {
+        "k": "prod",
+        "title": "Zaino 30 L"
+      },
+      {
+        "k": "prod",
+        "title": "Borraccia"
+      },
+      {
+        "k": "note",
+        "text": "Lingua già impostata · Accesso mantenuto (solo se previsto dal sito)"
+      }
+    ],
+    "product": [
+      {
+        "k": "site",
+        "brand": "NegozioSport",
+        "chips": [
+          "Italiano",
+          "Carrello: 0"
+        ]
+      },
+      {
+        "k": "prod",
+        "title": "Scarpe da trekking"
+      },
+      {
+        "k": "bars",
+        "n": 2
+      },
+      {
+        "k": "ad",
+        "variant": "none",
+        "label": "Spazio pubblicitario",
+        "title": "Gestito da un servizio esterno"
+      }
+    ],
+    "banner": [
+      {
+        "k": "site",
+        "brand": "NegozioSport",
+        "chips": [
+          "Italiano",
+          "Carrello: 0"
+        ]
+      },
+      {
+        "k": "prod",
+        "title": "Scarpe da trekking"
+      },
+      {
+        "k": "bars",
+        "n": 2
+      },
+      {
+        "k": "ad",
+        "variant": "none",
+        "label": "Spazio pubblicitario",
+        "title": "Gestito da un servizio esterno"
+      },
+      {
+        "k": "banner",
+        "title": "Cookie per la pubblicità personalizzata",
+        "text": "Usiamo cookie non necessari: accetti?",
+        "buttons": [
+          {
+            "text": "Accetta (scelta simulata)"
+          },
+          {
+            "text": "Rifiuta",
+            "secondary": true
+          }
+        ]
+      }
+    ],
+    "ad": [
+      {
+        "k": "site",
+        "brand": "NegozioSport",
+        "chips": [
+          "Italiano",
+          "Carrello: 0"
+        ]
+      },
+      {
+        "k": "prod",
+        "title": "Scarpe da trekking"
+      },
+      {
+        "k": "bars",
+        "n": 2
+      },
+      {
+        "k": "ad",
+        "variant": "generic",
+        "label": "Annuncio · Annunci Esempio",
+        "title": "Offerte della settimana",
+        "text": "Contenuto generico"
+      }
+    ],
+    "news": [
+      {
+        "k": "site",
+        "brand": "Il Giornale Esempio",
+        "chips": []
+      },
+      {
+        "k": "text",
+        "text": "Titolo della notizia del giorno",
+        "bold": true
+      },
+      {
+        "k": "bars",
+        "n": 3
+      },
+      {
+        "k": "ad",
+        "variant": "none",
+        "label": "Spazio pubblicitario",
+        "title": "Gestito da un servizio esterno"
+      },
+      {
+        "k": "bars",
+        "n": 2
+      }
+    ],
+    "news-pers": [
+      {
+        "k": "site",
+        "brand": "Il Giornale Esempio",
+        "chips": []
+      },
+      {
+        "k": "text",
+        "text": "Titolo della notizia del giorno",
+        "bold": true
+      },
+      {
+        "k": "bars",
+        "n": 3
+      },
+      {
+        "k": "ad",
+        "variant": "pers",
+        "label": "Annuncio · Annunci Esempio",
+        "title": "Scarponi e zaini da escursionismo",
+        "text": "Scelto per te"
+      },
+      {
+        "k": "bars",
+        "n": 2
+      }
+    ],
+    "blank": [
+      {
+        "k": "bars",
+        "n": 2
+      }
+    ]
+  },
+  "chain": [
+    {
+      "label": "Browser",
+      "hl": [
+        "browser",
+        "shelf"
+      ]
+    },
+    {
+      "label": "Cookie",
+      "hl": [
+        "pi1"
+      ]
+    },
+    {
+      "label": "Server",
+      "hl": [
+        "store",
+        "archive",
+        "archrow"
+      ]
+    },
+    {
+      "label": "Riconoscimento",
+      "hl": [
+        "browser",
+        "archrow"
+      ]
+    }
+  ],
+  "clock": {
+    "text": "Il tempo passa…"
+  },
+  "paths": [
+    {
+      "id": "first",
+      "name": "Cookie di prima parte",
+      "short": "Prima parte",
+      "description": "Un negozio online ricorda la lingua e il carrello di chi ritorna.",
+      "badge": "Sito visitato",
+      "init": {
+        "screen": "login",
+        "url": "negozio-sport.example/accedi",
+        "camera": "@wide",
+        "visible": [
+          "user",
+          "browser",
+          "shelf",
+          "store",
+          "slotA",
+          "archive"
+        ],
+        "links": []
+      },
+      "steps": [
+        {
+          "stepper": "Il sito crea il post-it",
+          "title": "Il sito crea il post-it",
+          "text": "Dopo l'accesso il server del negozio invia al browser un cookie: un piccolo post-it con un identificativo e una preferenza. Il browser lo conserva per conto del sito. Il carrello (2 prodotti) resta sul server, collegato all'identificativo.",
+          "note": "La password non viene mai scritta nel cookie.",
+          "mid": 4,
+          "states": [
+            "Browser aperto sulla schermata di accesso del negozio; archivio del sito vuoto; memoria del browser vuota.",
+            "Il server ha registrato ABC123 ↔ carrello e il post-it si sta materializzando accanto al server.",
+            "Il post-it è nella memoria del browser, nello spazio del sito negozio-sport.example."
+          ],
+          "frames": [
+            {
+              "dur": 900,
+              "now": {
+                "caption": "L'utente apre il negozio online e accede."
+              },
+              "to": {
+                "camera": "@browser"
+              }
+            },
+            {
+              "dur": 800,
+              "now": {
+                "screen": "cart",
+                "hl": [
+                  "browser"
+                ],
+                "caption": "Dopo l'accesso, nella pagina compaiono 2 prodotti nel carrello."
+              }
+            },
+            {
+              "dur": 1100,
+              "now": {
+                "hl": [],
+                "links": [
+                  "L1"
+                ],
+                "caption": "Il browser invia la richiesta al server del negozio.",
+                "el": {
+                  "rq": {
+                    "pk": [
+                      590,
+                      170
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rq": {
+                    "pk": [
+                      790,
+                      95
+                    ]
+                  }
+                },
+                "camera": {
+                  "cx": 560,
+                  "cy": 200,
+                  "zoom": 0.95,
+                  "rx": 6,
+                  "ry": -4
+                }
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "hl": [
+                  "archive",
+                  "archrow"
+                ],
+                "caption": "Il server registra l'identificativo ABC123 e lo collega al carrello: i dati restano sul server.",
+                "el": {
+                  "rq": {
+                    "op": 0
+                  },
+                  "archrow": {
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "camera": {
+                  "cx": 930,
+                  "cy": 150,
+                  "zoom": 1.3,
+                  "rx": 5,
+                  "ry": -5
+                }
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "hl": [
+                  "pi1"
+                ],
+                "caption": "Il server crea il cookie: un post-it con ABC123 e Lingua: Italiano.",
+                "el": {
+                  "pi1": {
+                    "pi": [
+                      900,
+                      95
+                    ],
+                    "s": 0.2,
+                    "op": 0,
+                    "z": 90
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "pi1": {
+                    "s": 1,
+                    "op": 1
+                  }
+                }
+              }
+            },
+            {
+              "dur": 1500,
+              "now": {
+                "hl": [],
+                "caption": "Il server consegna il cookie al browser, insieme alla risposta.",
+                "el": {
+                  "rs": {
+                    "pk": [
+                      790,
+                      95
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rs": {
+                    "pk": [
+                      590,
+                      170
+                    ]
+                  },
+                  "pi1": {
+                    "pi": [220, 516],
+                    "z": 40
+                  }
+                },
+                "camera": "@wide"
+              }
+            },
+            {
+              "dur": 700,
+              "now": {
+                "links": [],
+                "hl": [
+                  "slotA",
+                  "pi1"
+                ],
+                "caption": "Il browser conserva il post-it per conto del sito: è un cookie persistente.",
+                "el": {
+                  "rs": {
+                    "op": 0
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "pi1": {
+                    "z": 8
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "stepper": "Il browser si chiude",
+          "title": "Il browser si chiude",
+          "text": "Chiudendo il browser il sito scompare, ma il post-it resta nella memoria del browser perché è un cookie persistente: dura fino alla scadenza o alla cancellazione. Un cookie di sessione, di norma, viene invece eliminato alla chiusura.",
+          "note": "Non tutti i cookie sono permanenti: dipende dalla scadenza che il sito indica.",
+          "mid": 4,
+          "states": [
+            "Browser aperto sul negozio, post-it nella memoria del browser.",
+            "Browser chiuso, sito scomparso; accanto al post-it persistente compare, per confronto, un cookie di sessione che sta per essere eliminato.",
+            "È passato del tempo: il post-it persistente è ancora nella memoria del browser."
+          ],
+          "frames": [
+            {
+              "dur": 900,
+              "now": {
+                "hl": [
+                  "browser"
+                ],
+                "caption": "L'utente chiude il browser."
+              },
+              "to": {
+                "el": {
+                  "browser": {
+                    "s": 0.5,
+                    "op": 0,
+                    "ry": 50
+                  }
+                },
+                "camera": {
+                  "cx": 340,
+                  "cy": 260,
+                  "zoom": 1.1,
+                  "rx": 4,
+                  "ry": -3
+                }
+              }
+            },
+            {
+              "dur": 700,
+              "now": {
+                "hl": [],
+                "links": [],
+                "caption": "Il sito scompare: senza finestra aperta non c'è più alcun collegamento con il negozio."
+              },
+              "to": {
+                "el": {
+                  "store": {
+                    "op": 0.3
+                  }
+                }
+              }
+            },
+            {
+              "dur": 700,
+              "now": {
+                "hl": [
+                  "pi1"
+                ],
+                "caption": "Per confronto: un cookie di sessione, di norma, viene eliminato alla chiusura del browser.",
+                "el": {
+                  "pis": {
+                    "pi": [410, 516],
+                    "op": 0
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "pis": {
+                    "op": 1
+                  }
+                }
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "caption": "Il nostro post-it è persistente: resta fino alla scadenza (tra 30 giorni)."
+              },
+              "to": {
+                "el": {
+                  "pis": {
+                    "op": 0,
+                    "pi": [410, 560]
+                  }
+                }
+              }
+            },
+            {
+              "dur": 1500,
+              "now": {
+                "caption": "Il tempo passa…",
+                "clock": 1
+              },
+              "to": {
+                "veil": 0.55,
+                "clockT": 1
+              }
+            },
+            {
+              "dur": 700,
+              "now": {
+                "caption": "Il giorno dopo il post-it è ancora lì.",
+                "clockT": 0
+              },
+              "to": {
+                "veil": 0,
+                "clock": 0
+              }
+            }
+          ]
+        },
+        {
+          "stepper": "Il ritorno",
+          "title": "L'utente ritorna",
+          "text": "Alla riapertura il browser trova un cookie associato a questo sito e lo invia automaticamente con la richiesta. Il server legge l'identificativo, ritrova carrello e preferenze e risponde con la pagina già personalizzata.",
+          "note": "Metafora: il post-it resta nel browser; al sito viaggia una copia del suo contenuto.",
+          "mid": 4,
+          "states": [
+            "Browser riaperto, pagina vuota; il post-it è nella memoria.",
+            "Il browser invia la richiesta con il contenuto del cookie; il server consulta il proprio archivio.",
+            "Pagina in italiano, carrello con 2 prodotti, accesso mantenuto solo se previsto dal sito."
+          ],
+          "frames": [
+            {
+              "dur": 900,
+              "now": {
+                "caption": "L'utente riapre il browser.",
+                "screen": "blank",
+                "url": "",
+                "el": {
+                  "browser": {
+                    "s": 0.5,
+                    "op": 0,
+                    "ry": 50
+                  },
+                  "store": {
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "browser": {
+                    "s": 1,
+                    "op": 1,
+                    "ry": 0
+                  }
+                },
+                "camera": {
+                  "cx": 340,
+                  "cy": 260,
+                  "zoom": 1.1,
+                  "rx": 4,
+                  "ry": -3
+                }
+              }
+            },
+            {
+              "dur": 700,
+              "now": {
+                "url": "negozio-sport.example",
+                "caption": "Visita di nuovo lo stesso sito: negozio-sport.example."
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "hl": [
+                  "slotA",
+                  "pi1"
+                ],
+                "caption": "Il browser controlla la sua memoria: c'è un cookie associato a questo sito."
+              }
+            },
+            {
+              "dur": 1500,
+              "now": {
+                "hl": [
+                  "pi1"
+                ],
+                "links": [
+                  "L1"
+                ],
+                "tag": "Cookie: session_id=ABC123; lingua=it",
+                "caption": "Il browser invia la richiesta e, con essa, il contenuto del cookie.",
+                "el": {
+                  "rq": {
+                    "pk": [
+                      590,
+                      170
+                    ],
+                    "op": 1
+                  },
+                  "tag": {
+                    "x": 470,
+                    "y": 215,
+                    "op": 1
+                  },
+                  "pi1c": {
+                    "pi": [220, 516],
+                    "op": 0.9,
+                    "s": 0.7
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rq": {
+                    "pk": [
+                      790,
+                      95
+                    ]
+                  },
+                  "tag": {
+                    "x": 620,
+                    "y": 140
+                  },
+                  "pi1c": {
+                    "pi": [
+                      770,
+                      150
+                    ],
+                    "s": 0.5
+                  }
+                },
+                "camera": "@wide"
+              }
+            },
+            {
+              "dur": 1100,
+              "now": {
+                "links": [],
+                "hl": [
+                  "archive",
+                  "archrow"
+                ],
+                "caption": "Il server legge ABC123 e ritrova carrello e preferenze nel proprio archivio.",
+                "el": {
+                  "rq": {
+                    "op": 0
+                  },
+                  "tag": {
+                    "op": 0
+                  }
+                }
+              },
+              "to": {
+                "camera": {
+                  "cx": 930,
+                  "cy": 150,
+                  "zoom": 1.3,
+                  "rx": 5,
+                  "ry": -5
+                }
+              }
+            },
+            {
+              "dur": 1400,
+              "now": {
+                "links": [
+                  "L1"
+                ],
+                "hl": [],
+                "caption": "Il server risponde con la pagina già personalizzata.",
+                "el": {
+                  "pi1c": {
+                    "op": 0
+                  },
+                  "rs": {
+                    "pk": [
+                      790,
+                      95
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rs": {
+                    "pk": [
+                      590,
+                      170
+                    ]
+                  }
+                },
+                "camera": "@wide"
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "links": [],
+                "screen": "return",
+                "url": "negozio-sport.example",
+                "hl": [
+                  "browser"
+                ],
+                "caption": "Lingua italiana già impostata, carrello con 2 prodotti, accesso mantenuto solo se previsto dal sito.",
+                "el": {
+                  "rs": {
+                    "op": 0
+                  }
+                }
+              },
+              "to": {
+                "camera": "@browser"
+              }
+            }
+          ]
+        },
+        {
+          "stepper": "Riepilogo",
+          "title": "Riepilogo",
+          "text": "Browser → Cookie → Server → Riconoscimento. Il cookie di prima parte è associato al sito visitato e serve per sessione, preferenze e funzionalità. Seleziona il post-it per vedere cosa contiene davvero.",
+          "note": "Di norma il cookie contiene un identificativo, non tutti i dati e mai le credenziali.",
+          "mid": 1,
+          "chain": true,
+          "states": [
+            "Pagina personalizzata del negozio; camera si allontana.",
+            "Evidenziati in sequenza browser, cookie, server.",
+            "Catena completa; il post-it è selezionabile per leggerne il contenuto."
+          ],
+          "frames": [
+            {
+              "dur": 1000,
+              "now": {
+                "chain": 0,
+                "hl": [
+                  "browser",
+                  "shelf"
+                ],
+                "caption": "Browser: conserva i cookie per conto dei siti."
+              },
+              "to": {
+                "camera": {
+                  "cx": 480,
+                  "cy": 315,
+                  "zoom": 0.9,
+                  "rx": 5,
+                  "ry": -3
+                }
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "chain": 1,
+                "hl": [
+                  "pi1"
+                ],
+                "caption": "Cookie: un identificativo e una preferenza."
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "chain": 2,
+                "hl": [
+                  "store",
+                  "archive",
+                  "archrow"
+                ],
+                "caption": "Server: collega l'identificativo ai dati nel proprio archivio."
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "chain": 3,
+                "hl": [
+                  "browser",
+                  "archrow"
+                ],
+                "caption": "Riconoscimento: il sito capisce che è lo stesso visitatore che ritorna."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "name": "Cookie di terze parti",
+      "short": "Terze parti",
+      "description": "Un servizio pubblicitario riconosce lo stesso browser su siti diversi.",
+      "badge": "Servizio esterno",
+      "init": {
+        "screen": "product",
+        "url": "negozio-sport.example/scarpe-trekking",
+        "camera": "@wide",
+        "visible": [
+          "user",
+          "browser",
+          "shelf",
+          "store",
+          "slotB",
+          "ad",
+          "profile"
+        ],
+        "links": []
+      },
+      "steps": [
+        {
+          "stepper": "Un annuncio incorporato",
+          "title": "Un annuncio incorporato nel sito",
+          "text": "Il negozio mostra le scarpe da trekking e include uno spazio pubblicitario gestito da un servizio esterno. Per riempirlo il browser contatta il servizio, che può associare un identificativo al browser: nasce un cookie di terze parti, legato al servizio e non al negozio.",
+          "note": "Dipende da impostazioni del browser, privacy e consenso: qui è mostrato il caso in cui è consentito.",
+          "mid": 3,
+          "states": [
+            "Pagina prodotto del negozio con uno spazio pubblicitario; memoria del browser vuota.",
+            "Il browser ha contattato il servizio pubblicitario, che ha creato il suo post-it (si sta materializzando).",
+            "Il post-it pubblicitario è nella memoria del browser, in uno spazio distinto da quello del negozio."
+          ],
+          "frames": [
+            {
+              "dur": 900,
+              "now": {
+                "caption": "L'utente guarda le scarpe da trekking su negozio-sport.example. La pagina contiene un annuncio di un altro servizio."
+              },
+              "to": {
+                "camera": "@browser"
+              }
+            },
+            {
+              "dur": 1000,
+              "now": {
+                "screen": "banner",
+                "hl": [
+                  "browser"
+                ],
+                "caption": "Il sito chiede il consenso ai cookie non necessari (qui: scelta simulata «Accetta»)."
+              }
+            },
+            {
+              "dur": 1200,
+              "now": {
+                "screen": "ad",
+                "hl": [],
+                "links": [
+                  "L2"
+                ],
+                "caption": "Per mostrare l'annuncio il browser contatta direttamente il servizio pubblicitario: un'entità diversa dal negozio.",
+                "el": {
+                  "rq": {
+                    "pk": [
+                      590,
+                      270
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rq": {
+                    "pk": [
+                      790,
+                      425
+                    ]
+                  }
+                },
+                "camera": {
+                  "cx": 560,
+                  "cy": 300,
+                  "zoom": 0.95,
+                  "rx": 6,
+                  "ry": -4
+                }
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "hl": [
+                  "profile",
+                  "profrow",
+                  "pi2"
+                ],
+                "caption": "Il servizio assegna un identificativo e annota: scarpe da trekking, categoria trekking.",
+                "el": {
+                  "rq": {
+                    "op": 0
+                  },
+                  "profrow": {
+                    "op": 1
+                  },
+                  "pi2": {
+                    "pi": [
+                      900,
+                      430
+                    ],
+                    "s": 0.2,
+                    "op": 0,
+                    "z": 90
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "pi2": {
+                    "s": 1,
+                    "op": 1
+                  }
+                },
+                "camera": {
+                  "cx": 930,
+                  "cy": 430,
+                  "zoom": 1.25,
+                  "rx": 5,
+                  "ry": -5
+                }
+              }
+            },
+            {
+              "dur": 1500,
+              "now": {
+                "hl": [],
+                "caption": "Il servizio consegna il suo post-it al browser: appartiene al servizio esterno, non al negozio.",
+                "el": {
+                  "rs": {
+                    "pk": [
+                      790,
+                      425
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rs": {
+                    "pk": [
+                      590,
+                      270
+                    ]
+                  },
+                  "pi2": {
+                    "pi": [410, 516],
+                    "z": 40
+                  }
+                },
+                "camera": "@wide"
+              }
+            },
+            {
+              "dur": 800,
+              "now": {
+                "links": [],
+                "hl": [
+                  "slotB",
+                  "pi2"
+                ],
+                "caption": "Nella memoria del browser ora c'è il post-it di un servizio diverso dal sito visitato.",
+                "el": {
+                  "rs": {
+                    "op": 0
+                  },
+                  "own2": {
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "pi2": {
+                    "z": 8
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "stepper": "L'utente lascia il negozio",
+          "title": "L'utente lascia il negozio",
+          "text": "Il browser resta aperto e conserva il post-it del servizio pubblicitario. Il servizio potrà riutilizzare l'identificativo già presente nel browser, se condizioni tecniche e impostazioni lo consentono.",
+          "note": "Il browser non si è chiuso: il cookie del servizio è già lì.",
+          "mid": 1,
+          "states": [
+            "Pagina del negozio aperta; post-it pubblicitario nella memoria.",
+            "Il sito del negozio scompare dalla finestra; il post-it resta evidenziato.",
+            "Browser ancora aperto, diretto verso il portale di notizie."
+          ],
+          "frames": [
+            {
+              "dur": 900,
+              "now": {
+                "hl": [
+                  "pi2",
+                  "slotB"
+                ],
+                "caption": "L'utente lascia il negozio: il post-it pubblicitario resta nella memoria del browser."
+              },
+              "to": {
+                "camera": {
+                  "cx": 340,
+                  "cy": 400,
+                  "zoom": 1.15,
+                  "rx": 4,
+                  "ry": -3
+                }
+              }
+            },
+            {
+              "dur": 1000,
+              "now": {
+                "hl": [
+                  "pi2"
+                ],
+                "caption": "Il sito del negozio scompare dalla finestra."
+              },
+              "to": {
+                "el": {
+                  "browser": {
+                    "ry": -30,
+                    "op": 0.2
+                  },
+                  "store": {
+                    "op": 0.3
+                  }
+                }
+              }
+            },
+            {
+              "dur": 1000,
+              "now": {
+                "screen": "blank",
+                "url": "portale-notizie.example",
+                "caption": "Il browser è ancora aperto: l'utente va verso un altro sito.",
+                "el": {
+                  "news": {
+                    "op": 0
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "browser": {
+                    "ry": 0,
+                    "op": 1
+                  },
+                  "news": {
+                    "op": 1
+                  }
+                },
+                "camera": "@wide"
+              }
+            }
+          ]
+        },
+        {
+          "stepper": "Un altro sito",
+          "title": "Un altro sito, lo stesso servizio",
+          "text": "Il portale di notizie ospita un annuncio dello stesso servizio. Per riempirlo il browser contatta il servizio e gli presenta il cookie che già possiede: il servizio riconosce l'identificativo, recupera ciò che ha associato e mostra un annuncio pertinente.",
+          "note": "Il portale di notizie non riceve il cookie: lo riceve il servizio pubblicitario.",
+          "mid": 3,
+          "states": [
+            "Browser sul portale di notizie, con spazio pubblicitario ancora vuoto.",
+            "Il browser presenta al servizio il suo cookie (la copia viaggia, l'originale resta nella memoria).",
+            "Sul portale compare una pubblicità di escursionismo, conseguenza della navigazione precedente."
+          ],
+          "frames": [
+            {
+              "dur": 900,
+              "now": {
+                "screen": "news",
+                "caption": "L'utente apre il portale di notizie. Nella pagina c'è uno spazio pubblicitario della stessa piattaforma."
+              },
+              "to": {
+                "camera": "@browser"
+              }
+            },
+            {
+              "dur": 1100,
+              "now": {
+                "links": [
+                  "L3"
+                ],
+                "caption": "Il browser chiede la pagina al portale: il portale NON riceve il cookie del servizio pubblicitario.",
+                "el": {
+                  "rq": {
+                    "pk": [
+                      590,
+                      220
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rq": {
+                    "pk": [
+                      790,
+                      255
+                    ]
+                  }
+                },
+                "camera": "@wide"
+              }
+            },
+            {
+              "dur": 1000,
+              "now": {
+                "caption": "Il portale risponde con la pagina.",
+                "el": {
+                  "rq": {
+                    "op": 0
+                  },
+                  "rs": {
+                    "pk": [
+                      790,
+                      255
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rs": {
+                    "pk": [
+                      590,
+                      220
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "dur": 1400,
+              "now": {
+                "links": [
+                  "L2"
+                ],
+                "hl": [
+                  "pi2"
+                ],
+                "tag": "Cookie: ad_id=XYZ789",
+                "caption": "Per lo spazio pubblicitario il browser contatta il servizio e gli presenta il suo cookie, se consentito.",
+                "el": {
+                  "rs": {
+                    "op": 0
+                  },
+                  "rq2": {
+                    "pk": [
+                      590,
+                      270
+                    ],
+                    "op": 1
+                  },
+                  "tag": {
+                    "x": 470,
+                    "y": 315,
+                    "op": 1
+                  },
+                  "pi2c": {
+                    "pi": [410, 516],
+                    "s": 0.7,
+                    "op": 0.9
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rq2": {
+                    "pk": [
+                      790,
+                      425
+                    ]
+                  },
+                  "tag": {
+                    "x": 620,
+                    "y": 360
+                  },
+                  "pi2c": {
+                    "pi": [
+                      770,
+                      410
+                    ],
+                    "s": 0.5
+                  }
+                }
+              }
+            },
+            {
+              "dur": 1100,
+              "now": {
+                "links": [],
+                "hl": [
+                  "profile",
+                  "profrow"
+                ],
+                "caption": "Il servizio riconosce XYZ789 e recupera ciò che ha associato: scarpe da trekking.",
+                "el": {
+                  "rq2": {
+                    "op": 0
+                  },
+                  "tag": {
+                    "op": 0
+                  }
+                }
+              },
+              "to": {
+                "camera": {
+                  "cx": 930,
+                  "cy": 430,
+                  "zoom": 1.25,
+                  "rx": 5,
+                  "ry": -5
+                }
+              }
+            },
+            {
+              "dur": 1400,
+              "now": {
+                "links": [
+                  "L2"
+                ],
+                "hl": [],
+                "caption": "Il servizio risponde con un annuncio pertinente.",
+                "el": {
+                  "pi2c": {
+                    "op": 0
+                  },
+                  "rs2": {
+                    "pk": [
+                      790,
+                      425
+                    ],
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "el": {
+                  "rs2": {
+                    "pk": [
+                      590,
+                      270
+                    ]
+                  }
+                },
+                "camera": "@wide"
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "links": [],
+                "screen": "news-pers",
+                "hl": [
+                  "browser"
+                ],
+                "caption": "Sul portale compare una pubblicità di scarponi e zaini da escursionismo: conseguenza della navigazione precedente.",
+                "el": {
+                  "rs2": {
+                    "op": 0
+                  }
+                }
+              },
+              "to": {
+                "camera": "@browser"
+              }
+            }
+          ]
+        },
+        {
+          "stepper": "Come funziona davvero",
+          "title": "Come funziona davvero",
+          "text": "Il servizio pubblicitario è presente su entrambi i siti e riconosce lo stesso browser grazie al proprio cookie. Non è necessariamente il secondo sito a sapere cosa hai visitato: può essere il servizio che incontra il browser in più posti.",
+          "note": "Non è universale: dipende da browser, impostazioni di privacy, consensi e tecnologie.",
+          "mid": 1,
+          "states": [
+            "Pagina del portale con la pubblicità pertinente.",
+            "Camera ampia: primo sito, secondo sito e servizio collegati.",
+            "Evidenziato il post-it del servizio e il suo archivio: il filo conduttore tra i due siti."
+          ],
+          "frames": [
+            {
+              "dur": 1200,
+              "now": {
+                "links": [
+                  "LS1",
+                  "LS2"
+                ],
+                "hl": [
+                  "store",
+                  "news"
+                ],
+                "caption": "Due siti diversi, un solo servizio in comune.",
+                "el": {
+                  "store": {
+                    "op": 1
+                  }
+                }
+              },
+              "to": {
+                "camera": {
+                  "cx": 700,
+                  "cy": 315,
+                  "zoom": 0.85,
+                  "rx": 5,
+                  "ry": -3
+                }
+              }
+            },
+            {
+              "dur": 1000,
+              "now": {
+                "hl": [
+                  "ad",
+                  "pi2",
+                  "profrow"
+                ],
+                "caption": "Il servizio riconosce il browser in entrambi i posti, attraverso lo stesso post-it."
+              }
+            },
+            {
+              "dur": 900,
+              "now": {
+                "hl": [],
+                "caption": "Non è necessariamente il secondo sito a sapere cosa hai visitato: può essere il servizio in comune."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recap": [
+    {
+      "question": "Cosa rappresenta un cookie?",
+      "answer": "Una piccola informazione che il browser conserva per conto di un sito: come un post-it digitale."
+    },
+    {
+      "question": "Perché il browser lo conserva?",
+      "answer": "Per poterlo ripresentare al sito che lo ha creato nelle richieste successive."
+    },
+    {
+      "question": "Come un sito riconosce chi ritorna?",
+      "answer": "Il browser invia il cookie con la richiesta; il server legge l'identificativo e ritrova i dati."
+    },
+    {
+      "question": "A cosa serve il cookie di prima parte?",
+      "answer": "A sessione, preferenze (come la lingua) e funzionalità (come il carrello) del sito visitato."
+    },
+    {
+      "question": "Come un servizio esterno riconosce un browser su più siti?",
+      "answer": "Il suo cookie è già nel browser e gli viene presentato ogni volta che lo stesso servizio compare in una pagina."
+    },
+    {
+      "question": "Perché la pubblicità può essere personalizzata?",
+      "answer": "Il servizio associa all'identificativo ciò che ha già visto e sceglie annunci pertinenti."
+    },
+    {
+      "question": "Perché i cookie di terze parti possono essere bloccati o limitati?",
+      "answer": "Perché permettono di seguire un browser tra siti diversi: molti browser li limitano e spesso serve il consenso."
+    }
+  ]
+}

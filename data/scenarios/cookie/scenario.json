@@ -1,0 +1,9 @@
+{
+  "id": "cookie",
+  "type": "cookie-journey",
+  "title": "Cookie",
+  "description": "Come i siti ricordano chi sei: cosa sono i cookie, la differenza tra prima parte e terze parti e perché la pubblicità può essere personalizzata.",
+  "dataRefs": {
+    "config": "data/scenarios/cookie/cookie.json"
+  }
+}

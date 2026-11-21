@@ -66,6 +66,7 @@
   <link rel="stylesheet" href="css/scenarios/disk-compare.css" />
   <link rel="stylesheet" href="css/scenarios/io-devices.css" />
   <link rel="stylesheet" href="css/scenarios/http-vs-https.css" />
+  <link rel="stylesheet" href="css/scenarios/cookie.css" />
   <link rel="stylesheet" href="css/layouts/login-page.css" />
   <link rel="stylesheet" href="css/layouts/home-page.css" />
   <link rel="stylesheet" href="css/layouts/scenario-page.css" />
@@ -90,6 +91,7 @@
     import { renderDiskCompare } from "./js/scenarios/renderers/diskCompareRenderer.js";
     import { renderIoDevices } from "./js/scenarios/renderers/ioDevicesRenderer.js";
     import { renderHttpCompare } from "./js/scenarios/renderers/httpCompareRenderer.js";
+    import { renderCookie } from "./js/scenarios/renderers/cookieRenderer.js";
 
     initTheme();
 
@@ -103,6 +105,7 @@
     registerRenderer("disk-compare", renderDiskCompare);
     registerRenderer("io-devices", renderIoDevices);
     registerRenderer("http-compare", renderHttpCompare);
+    registerRenderer("cookie-journey", renderCookie);
 
     registerRoute("#/login", createLoginPageController, { protected: false, title: "Accedi" });
     registerRoute("#/home", createHomePageController, { protected: true, title: "Home" });
