@@ -97,7 +97,7 @@
       "steps": [
         {
           "title": "Input",
-          "text": "Apri l'app di messaggi: si apre una conversazione e sullo schermo compare la tastiera. Lo schermo touch è un dispositivo di input: capisce dove lo tocchi. Tocchiamo Maiuscole e poi C, I, A, O: i quattro tocchi, messi insieme, formano il dato «CIAO»."
+          "text": "Lo schermo touch è un dispositivo di input: capisce dove lo tocchi."
         },
         {
           "title": "Elaborazione",
@@ -105,15 +105,15 @@
         },
         {
           "title": "ASCII decimale",
-          "text": "Il telefono non conosce le lettere: conosce solo i numeri. Una tabella di corrispondenza, come l'ASCII, dà un numero a ogni carattere. Qui CIAO si separa nelle sue quattro lettere e ognuna mostra il proprio numero: C = 67, I = 73, A = 65, O = 79."
+          "text": "Il telefono non conosce le lettere: conosce solo i numeri."
         },
         {
           "title": "Binario a 8 bit",
-          "text": "Anche i numeri vengono scritti con soli due simboli: 0 e 1, chiamati bit. Qui ogni numero usa 8 bit: 67 diventa 01000011. Ogni lettera ha quindi il suo numero e la sua sequenza di 0 e 1, sempre dello stesso colore."
+          "text": "Anche i numeri vengono scritti con soli due simboli: 0 e 1, chiamati bit. Qui ogni numero usa 8 bit: 67 diventa 01000011."
         },
         {
           "title": "Output",
-          "text": "Ora il percorso si inverte: gli 0 e 1 tornano numeri, i numeri tornano lettere e la parola CIAO è di nuovo intera. Lo schermo è un dispositivo di output: mostra il risultato, qui come messaggio nella conversazione. È anche un dispositivo di input: lo stesso schermo che mostra le immagini sente anche i tocchi."
+          "text": "Lo schermo è un dispositivo di output: mostra il risultato, qui come messaggio nella conversazione. È anche un dispositivo di input: lo stesso schermo che mostra le immagini sente anche i tocchi."
         }
       ],
       "captions": {
