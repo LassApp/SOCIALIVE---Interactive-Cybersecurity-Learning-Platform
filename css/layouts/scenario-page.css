@@ -115,3 +115,20 @@
   background-color: var(--sl-color-bg-elevated);
   opacity: 1;
 }
+
+/*
+ * Correzione overflow mobile (portale Evil Twin a 375px): il wrapper
+ * .sl-scenario-viewport (creato da scenarioEngine.js, senza stile proprio)
+ * è l'unico figlio flessibile di .sl-scenario-page__immersive: con
+ * min-width:auto prendeva la larghezza min-content del contenuto (406px) e
+ * allargava la pagina oltre la viewport. min-width:0 + width:100% lo rende
+ * restringibile; display:flex + justify-content:center mantiene il
+ * centraggio orizzontale che prima otteneva dal contenitore (il contenuto
+ * conserva il proprio max-width: Keylogger 400px, portale 420px).
+ */
+.sl-scenario-page__immersive > .sl-scenario-viewport {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}

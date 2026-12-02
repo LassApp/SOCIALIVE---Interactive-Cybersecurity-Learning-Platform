@@ -150,3 +150,15 @@
   font-size: var(--sl-font-size-md);
   text-align: center;
 }
+
+/*
+ * Correzione overflow mobile (375px): .sl-fake-captive-portal è un
+ * contenitore flex e lo stage ne è l'elemento; senza min-width:0 il
+ * min-content del pannello (406px) impediva di restringersi sotto la
+ * larghezza della viewport. Vedi anche scenario-page.css
+ * (.sl-scenario-viewport nella modalità immersiva).
+ */
+.sl-fake-captive-portal__stage {
+  width: 100%;
+  min-width: 0;
+}

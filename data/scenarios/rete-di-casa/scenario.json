@@ -1,0 +1,10 @@
+{
+  "id": "rete-di-casa",
+  "type": "home-network",
+  "title": "La rete di casa",
+  "description": "Come i dispositivi di una rete domestica ottengono la configurazione, comunicano tra loro e raggiungono Internet: ruolo di modem-router, DHCP, switch e NAT, in due contesti (LAN e WAN).",
+  "dataRefs": {
+    "config": "data/scenarios/rete-di-casa/rete-di-casa.json",
+    "network": "data/scenarios/rete-di-casa/network.json"
+  }
+}

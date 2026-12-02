@@ -1,0 +1,755 @@
+{
+  "init": [
+    {
+      "t": "hide",
+      "ids": [
+        "@home"
+      ]
+    },
+    {
+      "t": "cls",
+      "ids": [
+        "@net"
+      ],
+      "add": "is-dim"
+    }
+  ],
+  "steps": [
+    {
+      "stepper": "Rete domestica",
+      "title": "La rete domestica",
+      "text": "Una rete locale (LAN) collega dispositivi vicini e permette loro di comunicare tra loro. Il modem-router di casa riunisce più funzioni: router, switch Ethernet, punto di accesso Wi-Fi e, secondo la tecnologia, modem. Tramite il router la LAN può raggiungere altre reti, come Internet.",
+      "note": "DHCP e NAT sono funzioni del router, non apparecchi separati. I dispositivi si collegano al router via cavo (Ethernet) o via radio (Wi-Fi).",
+      "actions": [
+        {
+          "t": "cam",
+          "to": "home",
+          "ms": 900
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "region:lan",
+            "node:provider"
+          ],
+          "to": 1,
+          "ms": 500
+        },
+        {
+          "t": "wait",
+          "ms": 150
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "link:prv-rt"
+          ],
+          "to": 1,
+          "ms": 400
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "link:prv-rt"
+          ],
+          "add": "lit-wan"
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "panel",
+            "node:router"
+          ],
+          "to": 1,
+          "ms": 500
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "chip:dhcp",
+            "chip:nat"
+          ],
+          "to": 1,
+          "ms": 400
+        },
+        {
+          "t": "badge",
+          "id": "router",
+          "text": "192.168.1.1",
+          "tone": "ok"
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "link:rt-sw",
+            "node:switch"
+          ],
+          "to": 1,
+          "ms": 500
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "link:rt-sw"
+          ],
+          "add": "lit-lan"
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "link:sw-pc",
+            "node:pc",
+            "link:sw-pr",
+            "node:printer"
+          ],
+          "to": 1,
+          "ms": 500
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "link:sw-pc",
+            "link:sw-pr"
+          ],
+          "add": "lit-lan"
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "ap",
+            "link:rt-tv",
+            "node:tv",
+            "link:rt-ph",
+            "node:phone"
+          ],
+          "to": 1,
+          "ms": 500
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "link:rt-tv",
+            "link:rt-ph"
+          ],
+          "add": "lit-wifi"
+        },
+        {
+          "t": "cap",
+          "text": "Provider → modem-router → switch → dispositivi"
+        }
+      ]
+    },
+    {
+      "stepper": "Collegamento",
+      "title": "Il dispositivo si collega",
+      "text": "Il PC si collega allo switch, ma non ha ancora una configurazione IP valida per questa rete.",
+      "note": "Per comunicare su una rete IP servono un indirizzo, un gateway predefinito e un server DNS: possono essere impostati a mano o assegnati in automatico.",
+      "actions": [
+        {
+          "t": "cam",
+          "to": "pcSw",
+          "ms": 1000
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc"
+          ],
+          "add": "is-active is-seek"
+        },
+        {
+          "t": "badge",
+          "id": "pc",
+          "text": "IP non configurato",
+          "tone": "warn"
+        },
+        {
+          "t": "pulse",
+          "links": [
+            "sw-pc"
+          ],
+          "ms": 900
+        },
+        {
+          "t": "detail",
+          "id": "pcstate"
+        },
+        {
+          "t": "cap",
+          "text": "Il PC è collegato, ma senza un indirizzo IP valido non può ancora comunicare."
+        }
+      ]
+    },
+    {
+      "stepper": "DHCP",
+      "title": "DHCP assegna la configurazione",
+      "text": "Il DHCP assegna in automatico la configurazione IP: indirizzo, gateway predefinito e server DNS. Lo scambio è in quattro messaggi: richiesta, proposta, richiesta di assegnazione e conferma. Il server DHCP è una funzione del router.",
+      "note": "La richiesta iniziale è un broadcast, perché il PC non conosce ancora alcun indirizzo: arriva a tutti i dispositivi della rete locale e risponde il server DHCP.",
+      "actions": [
+        {
+          "t": "cam",
+          "to": "dhcpView",
+          "ms": 900
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "chip:dhcp"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "link:sw-pc",
+            "link:rt-sw"
+          ],
+          "add": "lit-dhcp"
+        },
+        {
+          "t": "detail",
+          "id": "dhcp",
+          "n": 1
+        },
+        {
+          "t": "cap",
+          "text": "1 · Richiesta (broadcast) dal PC"
+        },
+        {
+          "t": "msg",
+          "path": [
+            "pc",
+            "switch",
+            "router",
+            "dhcp"
+          ],
+          "label": "1"
+        },
+        {
+          "t": "detail",
+          "id": "dhcp",
+          "n": 2
+        },
+        {
+          "t": "cap",
+          "text": "2 · Proposta del DHCP: 192.168.1.10"
+        },
+        {
+          "t": "msg",
+          "path": [
+            "dhcp",
+            "router",
+            "switch",
+            "pc"
+          ],
+          "label": "2"
+        },
+        {
+          "t": "detail",
+          "id": "dhcp",
+          "n": 3
+        },
+        {
+          "t": "cap",
+          "text": "3 · Richiesta di assegnazione dal PC"
+        },
+        {
+          "t": "msg",
+          "path": [
+            "pc",
+            "switch",
+            "router",
+            "dhcp"
+          ],
+          "label": "3"
+        },
+        {
+          "t": "detail",
+          "id": "dhcp",
+          "n": 4
+        },
+        {
+          "t": "cap",
+          "text": "4 · Conferma: il PC ha ora 192.168.1.10"
+        },
+        {
+          "t": "msg",
+          "path": [
+            "dhcp",
+            "router",
+            "switch",
+            "pc"
+          ],
+          "label": "4"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc"
+          ],
+          "add": null,
+          "remove": "is-seek"
+        },
+        {
+          "t": "badge",
+          "id": "pc",
+          "text": "192.168.1.10",
+          "tone": "ok"
+        },
+        {
+          "t": "badge",
+          "id": "printer",
+          "text": "192.168.1.20",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "tv",
+          "text": "192.168.1.30",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "phone",
+          "text": "192.168.1.40",
+          "tone": "info"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "chip:dhcp"
+          ],
+          "add": null,
+          "remove": "is-active"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "link:sw-pc",
+            "link:rt-sw"
+          ],
+          "add": null,
+          "remove": "lit-dhcp"
+        },
+        {
+          "t": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "stepper": "PC → stampante",
+      "title": "Dal PC alla stampante",
+      "text": "Per raggiungere un dispositivo della stessa rete locale non serve passare dal router né da Internet: lo switch inoltra i dati verso la porta della stampante in base all'indirizzo MAC di destinazione.",
+      "note": "Uno switch Ethernet tradizionale lavora con gli indirizzi MAC: non sceglie in base all'IP come fa un router.",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "cam",
+          "to": "pcSw",
+          "ms": 900
+        },
+        {
+          "t": "tokShow",
+          "at": "pc",
+          "lines": [
+            "Dati da stampare"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "detail",
+          "id": "frame"
+        },
+        {
+          "t": "tokMove",
+          "path": [
+            "pc",
+            "switch"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:switch"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "cam",
+          "to": "swZ",
+          "ms": 700
+        },
+        {
+          "t": "wait",
+          "ms": 350
+        },
+        {
+          "t": "tokMove",
+          "path": [
+            "switch",
+            "printer"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:printer"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "badge",
+          "id": "printer",
+          "text": "Dati ricevuti",
+          "tone": "ok"
+        },
+        {
+          "t": "cap",
+          "text": "Il frame resta nella rete locale: non raggiunge Internet."
+        }
+      ]
+    },
+    {
+      "stepper": "Switch",
+      "title": "Lo switch indirizza il traffico",
+      "text": "Lo switch costruisce una tabella di inoltro che associa ogni indirizzo MAC alla porta da cui lo ha visto arrivare. Se la destinazione è sconosciuta, inoltra il frame a tutte le porte tranne quella d'ingresso e solo il destinatario lo accetta; quando la destinazione è nota, il traffico unicast va solo alla porta giusta.",
+      "note": "Così lo switch evita di inviare il traffico a tutti quando conosce già il destinatario.",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "tokHide"
+        },
+        {
+          "t": "badge",
+          "id": "printer",
+          "text": "192.168.1.20",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "tv",
+          "text": "192.168.1.30",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "phone",
+          "text": "192.168.1.40",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "router",
+          "text": "192.168.1.1",
+          "tone": "ok"
+        },
+        {
+          "t": "cam",
+          "to": "swWide",
+          "ms": 900
+        },
+        {
+          "t": "detail",
+          "id": "mac",
+          "n": 0
+        },
+        {
+          "t": "cap",
+          "text": "Fase A — destinazione sconosciuta"
+        },
+        {
+          "t": "tokShow",
+          "at": "pc",
+          "lines": [
+            "Frame verso la stampante"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "tokMove",
+          "path": [
+            "pc",
+            "switch"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:switch"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "detail",
+          "id": "mac",
+          "n": 1
+        },
+        {
+          "t": "tokHide"
+        },
+        {
+          "t": "pulse",
+          "links": [
+            "sw-pr",
+            "rt-sw"
+          ],
+          "ms": 900
+        },
+        {
+          "t": "pulse",
+          "links": [
+            "rt-tv",
+            "rt-ph"
+          ],
+          "ms": 700
+        },
+        {
+          "t": "badge",
+          "id": "tv",
+          "text": "ignorato",
+          "tone": "no"
+        },
+        {
+          "t": "badge",
+          "id": "phone",
+          "text": "ignorato",
+          "tone": "no"
+        },
+        {
+          "t": "badge",
+          "id": "router",
+          "text": "ignorato",
+          "tone": "no"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:printer"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "badge",
+          "id": "printer",
+          "text": "destinatario",
+          "tone": "ok"
+        },
+        {
+          "t": "msg",
+          "path": [
+            "printer",
+            "switch"
+          ],
+          "label": "↩"
+        },
+        {
+          "t": "detail",
+          "id": "mac",
+          "n": 2
+        },
+        {
+          "t": "cap",
+          "text": "La stampante risponde: lo switch impara il suo MAC (porta 3)"
+        },
+        {
+          "t": "wait",
+          "ms": 700
+        },
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "badge",
+          "id": "printer",
+          "text": "192.168.1.20",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "tv",
+          "text": "192.168.1.30",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "phone",
+          "text": "192.168.1.40",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "router",
+          "text": "192.168.1.1",
+          "tone": "ok"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:tv",
+            "node:phone",
+            "node:router",
+            "link:rt-sw",
+            "link:rt-tv",
+            "link:rt-ph",
+            "chip:dhcp",
+            "chip:nat",
+            "panel"
+          ],
+          "add": "is-dim"
+        },
+        {
+          "t": "cap",
+          "text": "Fase B — tabella popolata: solo la porta della stampante"
+        },
+        {
+          "t": "tokShow",
+          "at": "pc",
+          "lines": [
+            "Frame verso la stampante"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "tokMove",
+          "path": [
+            "pc",
+            "switch"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:switch"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "tokMove",
+          "path": [
+            "switch",
+            "printer"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:printer"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "badge",
+          "id": "printer",
+          "text": "ricevuto",
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "stepper": "Riepilogo",
+      "title": "Riepilogo della rete locale",
+      "text": "Nella rete locale il DHCP configura i dispositivi, lo switch inoltra i frame con i MAC e il router collega la LAN alle altre reti. La comunicazione tra due dispositivi della stessa LAN non richiede necessariamente l'accesso a Internet.",
+      "note": "",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "tokHide"
+        },
+        {
+          "t": "badge",
+          "id": "printer",
+          "text": "192.168.1.20",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "tv",
+          "text": "192.168.1.30",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "phone",
+          "text": "192.168.1.40",
+          "tone": "info"
+        },
+        {
+          "t": "badge",
+          "id": "router",
+          "text": "192.168.1.1",
+          "tone": "ok"
+        },
+        {
+          "t": "badge",
+          "id": "pc",
+          "text": "192.168.1.10",
+          "tone": "ok"
+        },
+        {
+          "t": "cam",
+          "to": "home",
+          "ms": 1000
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc",
+            "node:switch",
+            "node:printer"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:tv",
+            "node:phone",
+            "node:router",
+            "node:provider",
+            "chip:dhcp",
+            "chip:nat",
+            "panel",
+            "link:rt-sw",
+            "link:rt-tv",
+            "link:rt-ph",
+            "link:prv-rt"
+          ],
+          "add": "is-dim"
+        },
+        {
+          "t": "detail",
+          "id": "recapLan"
+        },
+        {
+          "t": "cap",
+          "text": "PC → switch → stampante: traffico locale"
+        }
+      ]
+    }
+  ]
+}

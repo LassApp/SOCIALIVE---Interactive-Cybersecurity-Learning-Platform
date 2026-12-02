@@ -67,6 +67,7 @@
   <link rel="stylesheet" href="css/scenarios/io-devices.css" />
   <link rel="stylesheet" href="css/scenarios/http-vs-https.css" />
   <link rel="stylesheet" href="css/scenarios/cookie.css" />
+  <link rel="stylesheet" href="css/scenarios/home-network.css" />
   <link rel="stylesheet" href="css/layouts/login-page.css" />
   <link rel="stylesheet" href="css/layouts/home-page.css" />
   <link rel="stylesheet" href="css/layouts/scenario-page.css" />
@@ -92,6 +93,7 @@
     import { renderIoDevices } from "./js/scenarios/renderers/ioDevicesRenderer.js";
     import { renderHttpCompare } from "./js/scenarios/renderers/httpCompareRenderer.js";
     import { renderCookie } from "./js/scenarios/renderers/cookieRenderer.js";
+    import { renderHomeNetwork } from "./js/scenarios/renderers/homeNetworkRenderer.js";
 
     initTheme();
 
@@ -106,6 +108,7 @@
     registerRenderer("io-devices", renderIoDevices);
     registerRenderer("http-compare", renderHttpCompare);
     registerRenderer("cookie-journey", renderCookie);
+    registerRenderer("home-network", renderHomeNetwork);
 
     registerRoute("#/login", createLoginPageController, { protected: false, title: "Accedi" });
     registerRoute("#/home", createHomePageController, { protected: true, title: "Home" });

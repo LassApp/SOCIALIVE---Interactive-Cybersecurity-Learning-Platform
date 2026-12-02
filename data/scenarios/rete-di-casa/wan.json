@@ -1,0 +1,488 @@
+{
+  "init": [
+    {
+      "t": "cls",
+      "ids": [
+        "link:prv-rt"
+      ],
+      "add": "lit-wan"
+    },
+    {
+      "t": "cls",
+      "ids": [
+        "link:rt-sw",
+        "link:sw-pc",
+        "link:sw-pr"
+      ],
+      "add": "lit-lan"
+    },
+    {
+      "t": "cls",
+      "ids": [
+        "link:rt-tv",
+        "link:rt-ph"
+      ],
+      "add": "lit-wifi"
+    },
+    {
+      "t": "badge",
+      "id": "pc",
+      "text": "192.168.1.10",
+      "tone": "ok"
+    },
+    {
+      "t": "badge",
+      "id": "printer",
+      "text": "192.168.1.20",
+      "tone": "info"
+    },
+    {
+      "t": "badge",
+      "id": "tv",
+      "text": "192.168.1.30",
+      "tone": "info"
+    },
+    {
+      "t": "badge",
+      "id": "phone",
+      "text": "192.168.1.40",
+      "tone": "info"
+    },
+    {
+      "t": "badge",
+      "id": "router",
+      "text": "192.168.1.1",
+      "tone": "ok"
+    },
+    {
+      "t": "badge",
+      "id": "wanip",
+      "text": "IP pubblico 203.0.113.10",
+      "tone": "info"
+    }
+  ],
+  "steps": [
+    {
+      "stepper": "Verso Internet",
+      "title": "Dalla rete locale a Internet",
+      "text": "Per raggiungere una destinazione fuori dalla propria rete IP, il dispositivo invia il traffico al gateway predefinito, di solito il router di casa. Il router lo inoltra al provider, che è il punto di accesso alla rete esterna, e da lì verso Internet.",
+      "note": "Il provider non è il destinatario finale: è l'ingresso verso la rete esterna.",
+      "actions": [
+        {
+          "t": "cam",
+          "to": "all",
+          "ms": 1100
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc",
+            "node:switch",
+            "node:router",
+            "node:provider",
+            "node:phone",
+            "region:net"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:printer",
+            "node:tv",
+            "chip:dhcp",
+            "chip:nat"
+          ],
+          "add": "is-dim"
+        },
+        {
+          "t": "pulse",
+          "links": [
+            "sw-pc",
+            "rt-sw",
+            "prv-rt"
+          ],
+          "ms": 1000
+        },
+        {
+          "t": "detail",
+          "id": "wan1"
+        },
+        {
+          "t": "cap",
+          "text": "Dispositivo → Router → Provider → Internet"
+        }
+      ]
+    },
+    {
+      "stepper": "Richiesta",
+      "title": "Richiesta verso Internet",
+      "text": "Quando un programma contatta un server, il PC costruisce una richiesta con il proprio indirizzo e la propria porta di origine e con l'indirizzo del server. Poiché il server è fuori dalla rete locale, la invia al router, che fa da gateway.",
+      "note": "La destinazione è di norma un nome di dominio, tradotto dal DNS nell'indirizzo del server: qui il passaggio è implicito. Gli indirizzi sono esempi didattici.",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "cam",
+          "to": "home",
+          "ms": 1000
+        },
+        {
+          "t": "tokShow",
+          "at": "pc",
+          "lines": [
+            "Richiesta",
+            "da 192.168.1.10"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "detail",
+          "id": "req"
+        },
+        {
+          "t": "tokMove",
+          "path": [
+            "pc",
+            "switch",
+            "router"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:router"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "cap",
+          "text": "Il router è il gateway verso l'esterno"
+        }
+      ]
+    },
+    {
+      "stepper": "NAT",
+      "title": "Router e NAT",
+      "text": "Gli indirizzi privati non sono instradabili su Internet, perciò il router li sostituisce con il proprio indirizzo pubblico (NAT). Con la traduzione delle porte più dispositivi condividono un solo IPv4 pubblico e il router registra una voce che gli permette di riconoscere il traffico di ritorno.",
+      "note": "Il NAT è svolto dal router, non dallo switch, ed è distinto dall'instradamento: il NAT traduce gli indirizzi, l'instradamento sceglie il percorso.",
+      "actions": [
+        {
+          "t": "cam",
+          "to": "routerZ",
+          "ms": 1000
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "chip:nat"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "tokLabel",
+          "lines": [
+            "Richiesta",
+            "192.168.1.10:51000"
+          ]
+        },
+        {
+          "t": "detail",
+          "id": "nat",
+          "n": 1
+        },
+        {
+          "t": "cap",
+          "text": "Prima: indirizzo privato e porta"
+        },
+        {
+          "t": "wait",
+          "ms": 1100
+        },
+        {
+          "t": "ring",
+          "id": "chip:nat"
+        },
+        {
+          "t": "tokLabel",
+          "lines": [
+            "Richiesta",
+            "203.0.113.10:40001"
+          ]
+        },
+        {
+          "t": "detail",
+          "id": "nat",
+          "n": 2
+        },
+        {
+          "t": "cap",
+          "text": "Dopo: indirizzo pubblico e porta; voce NAT registrata"
+        },
+        {
+          "t": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "stepper": "WAN",
+      "title": "Il dato attraversa la WAN",
+      "text": "Ogni router lungo il percorso decide solo il passo successivo verso la destinazione: per questo i pacchetti di una stessa comunicazione possono seguire strade diverse e arrivare in ordine diverso. Il server li ricompone nell'ordine corretto.",
+      "note": "Internet non è un solo apparecchio né un unico cavo. Nella realtà è il PC a suddividere i dati prima di inviarli: qui la suddivisione si mostra all'ingresso in Internet, come in «Viaggio dei dati».",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "cam",
+          "to": "net",
+          "ms": 1200
+        },
+        {
+          "t": "tokLabel",
+          "lines": [
+            "Richiesta"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "region:net"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "@tags"
+          ],
+          "to": 1,
+          "ms": 600
+        },
+        {
+          "t": "detail",
+          "id": "wan4"
+        },
+        {
+          "t": "split",
+          "at": "router"
+        },
+        {
+          "t": "cap",
+          "text": "I dati si dividono in 4 pacchetti numerati"
+        },
+        {
+          "t": "pktGo",
+          "dir": "out"
+        },
+        {
+          "t": "merge",
+          "at": "server",
+          "lines": [
+            "Richiesta ricevuta"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:server"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "cap",
+          "text": "Il server ricompone i pacchetti nell'ordine corretto"
+        }
+      ]
+    },
+    {
+      "stepper": "Risposta",
+      "title": "Il server risponde",
+      "text": "Il server risponde all'indirizzo pubblico e alla porta da cui ha ricevuto la richiesta. Il router confronta il traffico in arrivo con la voce NAT: se trova la corrispondenza, traduce di nuovo gli indirizzi e inoltra al dispositivo che ha avviato la comunicazione.",
+      "note": "Il comportamento dipende dal tipo di NAT e dalla configurazione: il traffico in ingresso senza corrispondenza, di norma, non viene inoltrato.",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "fade",
+          "ids": [
+            "@tags"
+          ],
+          "to": 0,
+          "ms": 1
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "region:net"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "tokLabel",
+          "lines": [
+            "Risposta"
+          ]
+        },
+        {
+          "t": "split",
+          "at": "server"
+        },
+        {
+          "t": "cap",
+          "text": "La risposta si divide in 4 pacchetti"
+        },
+        [
+          {
+            "t": "pktGo",
+            "dir": "back"
+          },
+          {
+            "t": "seq",
+            "list": [
+              {
+                "t": "wait",
+                "ms": 2700
+              },
+              {
+                "t": "cam",
+                "to": "routerZ",
+                "ms": 1200
+              }
+            ]
+          }
+        ],
+        {
+          "t": "cls",
+          "ids": [
+            "chip:nat",
+            "node:router"
+          ],
+          "add": "is-active is-hit"
+        },
+        {
+          "t": "detail",
+          "id": "nat",
+          "n": 3
+        },
+        {
+          "t": "cap",
+          "text": "Il router trova la voce NAT corrispondente"
+        }
+      ]
+    },
+    {
+      "stepper": "Consegna",
+      "title": "Il dato raggiunge il dispositivo",
+      "text": "Il router inoltra i pacchetti al PC che ha avviato la comunicazione, e il PC li ricompone. Una comunicazione di rete comporta normalmente uno scambio nei due sensi, richiesta e risposta, anche quando l'utente percepisce una sola azione, come aprire una pagina.",
+      "note": "",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "cam",
+          "to": "home",
+          "ms": 1000
+        },
+        {
+          "t": "pktMove",
+          "path": [
+            "router",
+            "switch",
+            "pc"
+          ]
+        },
+        {
+          "t": "merge",
+          "at": "pc",
+          "lines": [
+            "Risposta ricevuta"
+          ]
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "badge",
+          "id": "pc",
+          "text": "Risposta ricevuta",
+          "tone": "ok"
+        },
+        {
+          "t": "cap",
+          "text": "Richiesta e risposta: comunicazione in entrambe le direzioni"
+        }
+      ]
+    },
+    {
+      "stepper": "Riepilogo",
+      "title": "Riepilogo verso Internet",
+      "text": "Il traffico locale resta nella LAN; per raggiungere un server esterno serve il percorso WAN: router, NAT, provider e Internet. Il router collega le due reti e il NAT permette ai dispositivi privati di usare un indirizzo pubblico condiviso.",
+      "note": "",
+      "actions": [
+        {
+          "t": "clearCls"
+        },
+        {
+          "t": "tokHide"
+        },
+        {
+          "t": "badge",
+          "id": "pc",
+          "text": "192.168.1.10",
+          "tone": "ok"
+        },
+        {
+          "t": "cam",
+          "to": "all",
+          "ms": 1100
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:pc",
+            "node:switch",
+            "node:router",
+            "node:provider",
+            "node:server",
+            "region:net",
+            "chip:nat"
+          ],
+          "add": "is-active"
+        },
+        {
+          "t": "cls",
+          "ids": [
+            "node:printer",
+            "node:tv",
+            "node:phone",
+            "chip:dhcp"
+          ],
+          "add": "is-dim"
+        },
+        {
+          "t": "detail",
+          "id": "recapWan"
+        },
+        {
+          "t": "cap",
+          "text": "LAN: resta in casa · WAN: esce verso Internet"
+        }
+      ]
+    }
+  ]
+}

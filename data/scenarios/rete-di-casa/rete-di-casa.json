@@ -1,0 +1,673 @@
+{
+  "area": "Reti",
+  "title": "La rete di casa: dove viaggiano i dati",
+  "examples": "Indirizzi, porte e MAC sono esempi didattici, in intervalli riservati alla documentazione.",
+  "labels": {
+    "stage": "Mappa della rete di casa: provider, modem-router con DHCP e NAT, switch, PC, stampante, Smart TV, smartphone, e Internet con il server remoto",
+    "stepperAria": "Passaggi dello scenario",
+    "stepCounter": "Passaggio {n} di {total}",
+    "stepLocked": "Completa prima il passaggio precedente",
+    "stepLockedSr": "bloccato",
+    "stepDone": "completato",
+    "settings": "Impostazioni dell'animazione",
+    "speedGroup": "Velocità dell'animazione",
+    "proceedBusy": "Attendi la fine dell'animazione",
+    "next": "Prosegui",
+    "replay": "Rivedi",
+    "restart": "Ricomincia",
+    "info": "Informazioni sulle semplificazioni",
+    "back": "Scelta",
+    "backAria": "Torna alla scelta del contesto",
+    "pathGroup": "Contesto",
+    "legendTitle": "Legenda",
+    "detail": "Dettaglio",
+    "dialogClose": "Chiudi e continua",
+    "dialogWhat": "Che cos'è",
+    "dialogDoes": "Cosa fa",
+    "dialogFacts": "Nella scena",
+    "dialogOpenAria": "Informazioni su {name}",
+    "dialogHint": "Passaggio concluso: seleziona un componente della scena per saperne di più.",
+    "dialogAria": "Informazioni sul componente: {name}",
+    "sceneAria": "{caption}",
+    "stepNumber": "Passaggio {n}: {title}",
+    "stepAnnounce": "Passaggio {n} di {total}: {title}",
+    "infoTitle": "Semplificazioni didattiche",
+    "explanation": "Spiegazione",
+    "stageDesc": "Mappa con, dall'alto: Internet con il server remoto e molti router intermedi; il provider; il modem-router con i moduli DHCP e NAT e il punto di accesso Wi-Fi; lo switch; in basso PC e stampante via cavo, Smart TV e smartphone in Wi-Fi."
+  },
+  "speeds": [
+    {
+      "value": 0.5,
+      "label": "0.5x"
+    },
+    {
+      "value": 1,
+      "label": "1x"
+    },
+    {
+      "value": 2,
+      "label": "2x"
+    }
+  ],
+  "intro": {
+    "title": "Come comunicano i dispositivi di casa?",
+    "text": "Scegli un contesto. Nella rete locale (LAN) i dispositivi ottengono una configurazione e si parlano tra loro; nella WAN i dati escono verso Internet e tornano indietro."
+  },
+  "info": [
+    "Il modem-router domestico riunisce più funzioni: router, switch Ethernet, punto di accesso Wi-Fi e, secondo la tecnologia, modem. DHCP e NAT sono funzioni del router, non apparecchi separati.",
+    "Uno switch Ethernet tradizionale inoltra i frame con gli indirizzi MAC; il router sceglie in base agli indirizzi IP.",
+    "La richiesta DHCP iniziale è un broadcast. Il NAT delle reti domestiche usa di norma anche le porte (NAPT/PAT).",
+    "Il simbolo dei dati è una rappresentazione: nella realtà è il PC a suddividere i dati in pacchetti; qui la suddivisione si mostra all'ingresso in Internet, come in «Viaggio dei dati».",
+    "Il DNS traduce il nome di un sito nell'indirizzo del server: nello scenario il passaggio è implicito.",
+    "Alcuni provider condividono un indirizzo IPv4 pubblico tra più clienti (CGNAT); con IPv6 spesso il NAT non serve."
+  ],
+  "legend": [
+    {
+      "sw": "lan",
+      "text": "Arancione, linea continua: traffico locale su cavo Ethernet"
+    },
+    {
+      "sw": "wan",
+      "text": "Verde, linea continua: da/verso Internet (linea del provider)"
+    },
+    {
+      "sw": "wifi",
+      "text": "Verde, puntinata: collegamento Wi-Fi"
+    },
+    {
+      "sw": "dhcp",
+      "text": "Ciano, tratteggiata: configurazione DHCP"
+    },
+    {
+      "sw": "net",
+      "text": "Viola: provider e nodi di Internet"
+    },
+    {
+      "sw": "white",
+      "text": "Bianco: modem-router (con DHCP e NAT come moduli)"
+    }
+  ],
+  "nodes": {
+    "provider": {
+      "label": "Provider",
+      "sub": "Fornisce la connessione a Internet"
+    },
+    "server": {
+      "label": "Server remoto",
+      "sub": "198.51.100.20"
+    },
+    "router": {
+      "label": "Modem/Router"
+    },
+    "dhcp": {
+      "label": "DHCP"
+    },
+    "nat": {
+      "label": "NAT"
+    },
+    "switch": {
+      "label": "Switch",
+      "sub": "Inoltra i frame con i MAC"
+    },
+    "pc": {
+      "label": "PC",
+      "sub": "Ethernet"
+    },
+    "printer": {
+      "label": "Stampante",
+      "sub": "Ethernet"
+    },
+    "tv": {
+      "label": "Smart TV",
+      "sub": "Wi-Fi"
+    },
+    "phone": {
+      "label": "Smartphone",
+      "sub": "Wi-Fi"
+    }
+  },
+  "tags": {
+    "router": "1 Router domestico",
+    "provider": "2 Provider",
+    "net": "3 Internet: molti nodi",
+    "server": "4 Server remoto"
+  },
+  "ips": {
+    "pc": "192.168.1.10",
+    "printer": "192.168.1.20",
+    "tv": "192.168.1.30",
+    "phone": "192.168.1.40",
+    "router": "192.168.1.1"
+  },
+  "details": {
+    "pcstate": {
+      "type": "table",
+      "title": "Configurazione di rete del PC",
+      "cols": [
+        "Parametro",
+        "Valore"
+      ],
+      "rows": [
+        [
+          "Indirizzo IP",
+          "nessuno"
+        ],
+        [
+          "Gateway predefinito",
+          "nessuno"
+        ],
+        [
+          "Server DNS",
+          "nessuno"
+        ]
+      ],
+      "note": "Senza una configurazione valida il PC non può comunicare sulla rete IP."
+    },
+    "dhcp": {
+      "type": "steps",
+      "title": "Scambio DHCP in quattro tempi",
+      "items": [
+        [
+          "Richiesta",
+          "Il PC chiede una configurazione: il messaggio è un broadcast, arriva a tutti i dispositivi della rete locale."
+        ],
+        [
+          "Proposta",
+          "Il server DHCP del router propone un indirizzo: 192.168.1.10."
+        ],
+        [
+          "Richiesta di assegnazione",
+          "Il PC chiede di usare proprio quell'indirizzo."
+        ],
+        [
+          "Conferma",
+          "Il DHCP conferma e assegna la configurazione."
+        ]
+      ],
+      "after": {
+        "cols": [
+          "Parametro",
+          "Valore assegnato"
+        ],
+        "rows": [
+          [
+            "Indirizzo IP",
+            "192.168.1.10"
+          ],
+          [
+            "Maschera",
+            "255.255.255.0 (/24)"
+          ],
+          [
+            "Gateway predefinito",
+            "192.168.1.1"
+          ],
+          [
+            "Server DNS",
+            "192.168.1.1 (parametro assegnato dal DHCP, esempio)"
+          ]
+        ]
+      }
+    },
+    "frame": {
+      "type": "table",
+      "title": "Frame Ethernet (semplificato)",
+      "cols": [
+        "Campo",
+        "Valore"
+      ],
+      "rows": [
+        [
+          "MAC mittente (PC)",
+          "00-00-5E-00-53-10"
+        ],
+        [
+          "MAC destinatario (stampante)",
+          "00-00-5E-00-53-20"
+        ],
+        [
+          "Contenuto",
+          "dati da stampare"
+        ]
+      ],
+      "note": "Nella stessa rete locale lo switch decide con i MAC. Gli indirizzi IP (192.168.1.10 → 192.168.1.20) restano nel contenuto: allo switch non servono."
+    },
+    "mac": {
+      "type": "table",
+      "reveal": true,
+      "title": "Tabella di inoltro dello switch",
+      "cols": [
+        "Porta",
+        "MAC appreso",
+        "Dispositivo"
+      ],
+      "rows": [
+        [
+          "2",
+          "00-00-5E-00-53-10",
+          "PC"
+        ],
+        [
+          "3",
+          "00-00-5E-00-53-20",
+          "Stampante"
+        ]
+      ],
+      "empty": "Tabella vuota: la destinazione è sconosciuta, il frame va a tutte le porte tranne quella d'ingresso.",
+      "note": "Lo switch impara il MAC del mittente da ogni frame che riceve."
+    },
+    "recapLan": {
+      "type": "table",
+      "title": "Chi fa cosa nella rete locale",
+      "cols": [
+        "Componente",
+        "Funzione"
+      ],
+      "rows": [
+        [
+          "DHCP",
+          "assegna la configurazione IP"
+        ],
+        [
+          "Switch",
+          "inoltra i frame Ethernet verso la porta appropriata"
+        ],
+        [
+          "Router",
+          "collega la rete locale alle altre reti"
+        ],
+        [
+          "Dispositivi finali",
+          "inviano e ricevono dati"
+        ]
+      ],
+      "closing": "La comunicazione locale non richiede necessariamente l'accesso a Internet. Una casa intelligente non è quella con più dispositivi, ma quella in cui ogni connessione trova la strada giusta."
+    },
+    "wan1": {
+      "type": "table",
+      "title": "Quando il traffico esce dalla rete locale",
+      "cols": [
+        "Destinazione",
+        "Dove va il traffico"
+      ],
+      "rows": [
+        [
+          "Nella stessa rete (192.168.1.0/24)",
+          "resta locale: consegna diretta al dispositivo"
+        ],
+        [
+          "Fuori dalla rete locale",
+          "al gateway predefinito (192.168.1.1), cioè il router domestico"
+        ]
+      ],
+      "note": "Il provider è il punto di accesso alla rete esterna, non il destinatario finale."
+    },
+    "req": {
+      "type": "table",
+      "title": "Indirizzi dell'esempio (esempi didattici)",
+      "cols": [
+        "Elemento",
+        "Indirizzo"
+      ],
+      "rows": [
+        [
+          "IP privato del PC",
+          "192.168.1.10"
+        ],
+        [
+          "Gateway (router)",
+          "192.168.1.1"
+        ],
+        [
+          "IP pubblico del router",
+          "203.0.113.10"
+        ],
+        [
+          "Server remoto",
+          "198.51.100.20"
+        ]
+      ],
+      "note": "Di norma l'utente scrive un nome di dominio e il DNS lo traduce nell'indirizzo del server: qui il passaggio è implicito."
+    },
+    "nat": {
+      "type": "nat",
+      "title": "Traduzione NAT (con porte)",
+      "before": [
+        "Prima · IP privato : porta",
+        "192.168.1.10:51000"
+      ],
+      "after": [
+        "Dopo · IP pubblico : porta",
+        "203.0.113.10:40001"
+      ],
+      "cols": [
+        "Interno (privato)",
+        "Esterno (pubblico)",
+        "Server remoto"
+      ],
+      "row": [
+        "192.168.1.10:51000",
+        "203.0.113.10:40001",
+        "198.51.100.20"
+      ],
+      "hit": "La risposta arriva a 203.0.113.10:40001: il router trova la voce e la inoltra a 192.168.1.10:51000.",
+      "note": "Nelle reti domestiche si usa di solito NAT con traduzione delle porte (NAPT/PAT). Il NAT è svolto dal router, non dallo switch. Con CGNAT l'IPv4 pubblico può essere condiviso dal provider; con IPv6 il NAT spesso non serve."
+    },
+    "wan4": {
+      "type": "table",
+      "title": "Chi fa cosa lungo il percorso",
+      "cols": [
+        "Tratto",
+        "Funzione"
+      ],
+      "rows": [
+        [
+          "Router domestico (uscita)",
+          "inoltra i pacchetti verso la rete esterna"
+        ],
+        [
+          "Provider",
+          "punto di accesso a Internet"
+        ],
+        [
+          "Router di Internet",
+          "molti nodi: ciascuno decide il passo successivo; i pacchetti possono seguire strade diverse"
+        ],
+        [
+          "Server remoto",
+          "riceve i pacchetti e li ricompone"
+        ]
+      ],
+      "note": "NAT e instradamento sono funzioni distinte: il NAT traduce gli indirizzi, l'instradamento determina il percorso. Internet non è un solo apparecchio."
+    },
+    "recapWan": {
+      "type": "table",
+      "title": "Chi fa cosa verso Internet",
+      "cols": [
+        "Componente",
+        "Funzione"
+      ],
+      "rows": [
+        [
+          "Router",
+          "inoltra il traffico tra reti diverse"
+        ],
+        [
+          "NAT",
+          "traduce gli indirizzi secondo la configurazione"
+        ],
+        [
+          "Provider Internet",
+          "fornisce la connettività"
+        ],
+        [
+          "Internet",
+          "collega reti e sistemi distribuiti"
+        ],
+        [
+          "Server remoto",
+          "riceve richieste e restituisce risposte"
+        ]
+      ],
+      "closing": "La comunicazione LAN resta nella rete locale; per raggiungere un server esterno serve il percorso WAN. Una casa intelligente non è quella con più dispositivi, ma quella in cui ogni connessione trova la strada giusta."
+    }
+  },
+  "contexts": [
+    {
+      "id": "lan",
+      "badge": "LAN",
+      "short": "LAN — Rete locale",
+      "name": "Rete locale",
+      "description": "Come i dispositivi ottengono la configurazione e comunicano tra loro, senza uscire di casa.",
+      "script": "data/scenarios/rete-di-casa/lan.json"
+    },
+    {
+      "id": "wan",
+      "badge": "WAN",
+      "short": "WAN — Verso Internet",
+      "name": "Verso Internet",
+      "description": "Come una richiesta esce dalla rete di casa, attraversa Internet e la risposta torna al dispositivo giusto.",
+      "script": "data/scenarios/rete-di-casa/wan.json"
+    }
+  ],
+  "components": {
+    "pc": {
+      "title": "PC",
+      "what": "Dispositivo finale: invia e riceve dati. Per comunicare su una rete IP ha bisogno di una configurazione (indirizzo, gateway, DNS); la scheda di rete ha inoltre un indirizzo MAC.",
+      "does": "Prepara i dati da inviare. Nella LAN li affida allo switch; per destinazioni esterne li consegna al router, suo gateway.",
+      "facts": [
+        {
+          "label": "MAC",
+          "value": "00-00-5E-00-53-10"
+        },
+        {
+          "label": "Porta dello switch",
+          "value": "2"
+        },
+        {
+          "label": "Indirizzo IP",
+          "value": "192.168.1.10",
+          "since": {
+            "lan": 2
+          }
+        },
+        {
+          "label": "Gateway predefinito",
+          "value": "192.168.1.1",
+          "since": {
+            "lan": 2
+          }
+        },
+        {
+          "label": "Server DNS",
+          "value": "192.168.1.1 (assegnato dal DHCP)",
+          "since": {
+            "lan": 2
+          }
+        },
+        {
+          "label": "Porta di origine (esempio)",
+          "value": "51000",
+          "ctx": [
+            "wan"
+          ],
+          "since": {
+            "wan": 1
+          }
+        }
+      ]
+    },
+    "printer": {
+      "title": "Stampante",
+      "what": "Dispositivo finale collegato via Ethernet allo switch: riceve i dati da stampare.",
+      "does": "Riceve i frame che lo switch le inoltra e, quando risponde, permette allo switch di imparare il proprio indirizzo MAC.",
+      "facts": [
+        {
+          "label": "MAC",
+          "value": "00-00-5E-00-53-20"
+        },
+        {
+          "label": "Porta dello switch",
+          "value": "3"
+        },
+        {
+          "label": "Indirizzo IP",
+          "value": "192.168.1.20",
+          "since": {
+            "lan": 2
+          }
+        }
+      ]
+    },
+    "tv": {
+      "title": "Smart TV",
+      "what": "Dispositivo finale collegato in Wi-Fi al punto di accesso del modem-router.",
+      "does": "Partecipa alla rete locale come gli altri dispositivi: riceve un indirizzo IP dal DHCP e ignora i frame non destinati al proprio MAC.",
+      "facts": [
+        {
+          "label": "MAC",
+          "value": "00-00-5E-00-53-30"
+        },
+        {
+          "label": "Collegamento",
+          "value": "Wi-Fi"
+        },
+        {
+          "label": "Indirizzo IP",
+          "value": "192.168.1.30",
+          "since": {
+            "lan": 2
+          }
+        }
+      ]
+    },
+    "phone": {
+      "title": "Smartphone",
+      "what": "Dispositivo finale collegato in Wi-Fi al punto di accesso del modem-router.",
+      "does": "Come la Smart TV usa la rete locale e, tramite il router, può raggiungere Internet.",
+      "facts": [
+        {
+          "label": "MAC",
+          "value": "00-00-5E-00-53-40"
+        },
+        {
+          "label": "Collegamento",
+          "value": "Wi-Fi"
+        },
+        {
+          "label": "Indirizzo IP",
+          "value": "192.168.1.40",
+          "since": {
+            "lan": 2
+          }
+        }
+      ]
+    },
+    "switch": {
+      "title": "Switch",
+      "what": "Apparecchio della rete locale che collega i dispositivi via cavo. Nel modem-router domestico è integrato; qui è rappresentato a parte a scopo didattico.",
+      "does": "Inoltra i frame Ethernet verso la porta appropriata usando gli indirizzi MAC (non gli IP) e impara da quale porta arriva ogni MAC.",
+      "facts": [
+        {
+          "label": "Porte",
+          "value": "1 router (e punto di accesso Wi-Fi) · 2 PC · 3 stampante"
+        },
+        {
+          "label": "Tabella di inoltro",
+          "value": "porta 2 → 00-00-5E-00-53-10 (PC) · porta 3 → 00-00-5E-00-53-20 (stampante)",
+          "since": {
+            "lan": 4
+          }
+        }
+      ]
+    },
+    "router": {
+      "title": "Modem/Router",
+      "what": "Apparecchio domestico che riunisce più funzioni: router, switch Ethernet, punto di accesso Wi-Fi e, secondo la tecnologia, modem. DHCP e NAT sono sue funzioni.",
+      "does": "Collega la rete locale alle altre reti e inoltra i pacchetti verso la destinazione; per le destinazioni esterne fa da gateway predefinito.",
+      "facts": [
+        {
+          "label": "IP sulla LAN (gateway)",
+          "value": "192.168.1.1"
+        },
+        {
+          "label": "MAC",
+          "value": "00-00-5E-00-53-01"
+        },
+        {
+          "label": "IP pubblico (esempio)",
+          "value": "203.0.113.10",
+          "ctx": [
+            "wan"
+          ]
+        }
+      ]
+    },
+    "dhcp": {
+      "title": "DHCP",
+      "what": "Funzione del router (non un apparecchio a parte) che assegna automaticamente la configurazione IP ai dispositivi della rete.",
+      "does": "Risponde alle richieste dei dispositivi con indirizzo IP e, normalmente, gateway predefinito e server DNS.",
+      "facts": [
+        {
+          "label": "Rete servita",
+          "value": "192.168.1.0/24"
+        },
+        {
+          "label": "Assegnato al PC",
+          "value": "192.168.1.10",
+          "since": {
+            "lan": 2
+          }
+        },
+        {
+          "label": "Gateway e DNS assegnati",
+          "value": "192.168.1.1",
+          "since": {
+            "lan": 2
+          }
+        }
+      ]
+    },
+    "nat": {
+      "title": "NAT",
+      "what": "Funzione del router che traduce gli indirizzi (e, nelle reti domestiche, anche le porte) tra rete privata e rete pubblica.",
+      "does": "Sostituisce l'indirizzo privato con quello pubblico in uscita e registra una voce per riconoscere il traffico di ritorno.",
+      "facts": [
+        {
+          "label": "IP pubblico condiviso (esempio)",
+          "value": "203.0.113.10",
+          "ctx": [
+            "wan"
+          ]
+        },
+        {
+          "label": "Voce registrata",
+          "value": "192.168.1.10:51000 ↔ 203.0.113.10:40001",
+          "ctx": [
+            "wan"
+          ],
+          "since": {
+            "wan": 2
+          }
+        }
+      ]
+    },
+    "ap": {
+      "title": "Punto di accesso Wi-Fi",
+      "what": "Parte del modem-router che crea la rete senza fili.",
+      "does": "Permette a Smart TV e smartphone di collegarsi alla stessa rete locale dei dispositivi via cavo.",
+      "facts": []
+    },
+    "provider": {
+      "title": "Provider",
+      "what": "Operatore che fornisce la connessione a Internet: è il punto di accesso alla rete esterna, non il destinatario finale del traffico.",
+      "does": "Riceve il traffico dal router di casa e lo immette nella rete Internet.",
+      "facts": [
+        {
+          "label": "IP pubblico assegnato al router (esempio)",
+          "value": "203.0.113.10",
+          "ctx": [
+            "wan"
+          ]
+        }
+      ]
+    },
+    "hop": {
+      "title": "Router di Internet",
+      "what": "Uno dei molti router che compongono Internet: la rete non è un solo apparecchio né un unico cavo.",
+      "does": "Decide solo il passo successivo verso la destinazione: per questo i pacchetti di una stessa comunicazione possono seguire strade diverse.",
+      "facts": []
+    },
+    "server": {
+      "title": "Server remoto",
+      "what": "Computer che riceve richieste e restituisce risposte.",
+      "does": "Riceve i pacchetti, li ricompone nell'ordine corretto e risponde all'indirizzo pubblico e alla porta da cui è arrivata la richiesta.",
+      "facts": [
+        {
+          "label": "Indirizzo (esempio)",
+          "value": "198.51.100.20"
+        }
+      ]
+    }
+  }
+}

@@ -79,7 +79,7 @@ async function run() {
   await suite.test("modules.json: Cookie è nell'area Reti dopo i due scenari esistenti", async () => {
     const modules = JSON.parse(fs.readFileSync(path.join(APP_ROOT, "data/modules.json"), "utf8")).modules;
     const reti = modules.find((m) => m.id === "reti");
-    assert.deepEqual(reti.scenarios.map((s) => s.id), ["viaggio-dei-dati", "http-vs-https", "cookie"]);
+    assert.deepEqual(reti.scenarios.slice(0, 3).map((s) => s.id), ["viaggio-dei-dati", "http-vs-https", "cookie"]);
     assert.equal(reti.scenarios[2].available, true);
   });
   await suite.test("due percorsi da 4 passaggi, ciascuno con 3 stati descritti (iniziale, intermedio, finale)", async () => {

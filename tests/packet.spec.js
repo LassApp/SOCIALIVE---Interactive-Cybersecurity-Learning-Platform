@@ -212,7 +212,7 @@ async function run() {
     assert.equal(area.available, true);
     assert.ok(area.description && area.description.length > 10);
     assert.ok(fs.existsSync(path.join(APP_ROOT, area.icon)), "icona dell'area non trovata");
-    assert.deepEqual(area.scenarios.map((s) => [s.id, s.available]), [["viaggio-dei-dati", true], ["http-vs-https", true], ["cookie", true]]);
+    assert.deepEqual(area.scenarios.map((s) => [s.id, s.available]), [["viaggio-dei-dati", true], ["http-vs-https", true], ["cookie", true], ["rete-di-casa", true]]);
   });
 
   await suite.test("modules.json: l'area 'reti' segue le aree esistenti, che restano al loro posto (le aree successive, es. computer-essentials, vengono dopo)", async () => {

@@ -11,6 +11,7 @@ const ioDevices = require("./io.spec.js");
 const stepFlow = require("./stepFlow.spec.js");
 const http = require("./http.spec.js");
 const cookie = require("./cookie.spec.js");
+const network = require("./network.spec.js");
 
 async function main() {
   const summaries = [];
@@ -27,6 +28,7 @@ async function main() {
   summaries.push(await stepFlow.run());
   summaries.push(await http.run());
   summaries.push(await cookie.run());
+  summaries.push(await network.run());
 
   const totalChecks = summaries.reduce((sum, s) => sum + s.total, 0);
   const totalFailed = summaries.reduce((sum, s) => sum + s.failed, 0);

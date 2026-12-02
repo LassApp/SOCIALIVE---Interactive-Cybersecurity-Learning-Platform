@@ -33,7 +33,8 @@
       "scenarios": [
         { "id": "viaggio-dei-dati", "title": "Viaggio dei dati", "available": true },
         { "id": "http-vs-https", "title": "HTTP vs HTTPS", "available": true },
-        { "id": "cookie", "title": "Cookie", "available": true }
+        { "id": "cookie", "title": "Cookie", "available": true },
+        { "id": "rete-di-casa", "title": "La rete di casa", "available": true }
       ]
     },
     {

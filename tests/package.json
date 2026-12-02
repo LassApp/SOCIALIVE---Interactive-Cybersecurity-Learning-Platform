@@ -17,7 +17,8 @@
     "test:io": "node io.spec.js",
     "test:stepflow": "node stepFlow.spec.js",
     "test:http": "node http.spec.js",
-    "test:cookie": "node cookie.spec.js"
+    "test:cookie": "node cookie.spec.js",
+    "test:network": "node network.spec.js"
   },
   "devDependencies": {
     "playwright": "^1.56.0"
