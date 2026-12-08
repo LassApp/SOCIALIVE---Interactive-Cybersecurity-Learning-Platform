@@ -141,7 +141,7 @@ async function run() {
     const modules = JSON.parse(fs.readFileSync(path.join(APP_ROOT, "data", "modules.json"), "utf8")).modules;
     const area = modules.find((m) => m.id === "computer-essentials");
     assert.ok(area && area.available && area.title === "Computer Essentials");
-    assert.deepEqual(area.scenarios.map((s) => s.id), ["hdd-vs-ssd", "input-output"]);
+    assert.deepEqual(area.scenarios.map((s) => s.id).slice(0, 2), ["hdd-vs-ssd", "input-output"]);
     assert.ok(fs.existsSync(path.join(APP_ROOT, area.icon)), "icona dell'area mancante");
     const scenario = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "scenario.json"), "utf8"));
     assert.equal(scenario.type, "disk-compare");

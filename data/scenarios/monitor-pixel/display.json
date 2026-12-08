@@ -1,0 +1,708 @@
+{
+ "title": "Il monitor: pixel e proporzioni",
+ "area": "Computer Essentials",
+ "refHeight": 90,
+ "speeds": [
+  {
+   "value": 0.5,
+   "label": "0.5x"
+  },
+  {
+   "value": 1,
+   "label": "1x"
+  },
+  {
+   "value": 2,
+   "label": "2x"
+  }
+ ],
+ "labels": {
+  "stepperAria": "Passaggi del percorso",
+  "stepCounter": "Passaggio {n} di {total}",
+  "stepLocked": "Completa prima il passaggio precedente",
+  "stepLockedSr": "bloccato",
+  "stepDone": "completato",
+  "settings": "Impostazioni",
+  "speedGroup": "Velocità dell’animazione",
+  "proceedBusy": "Attendi la fine dell’animazione",
+  "next": "Prosegui",
+  "replay": "Rivedi",
+  "restart": "Ricomincia",
+  "pathGroup": "Percorso",
+  "explanation": "Spiegazione",
+  "scene": "Scena",
+  "stepAnnounce": "Passaggio {n} di {total}: {title}",
+  "stepDone2": "completato",
+  "hint": "Seleziona il dispositivo per approfondire.",
+  "openAria": "{name}: apri le informazioni",
+  "dialogClose": "Chiudi",
+  "dialogWhat": "In breve",
+  "dialogDoes": "Da ricordare",
+  "dialogFacts": "Scheda",
+  "powerOn": "Accendi il monitor",
+  "rotate": "Ruota smartphone",
+  "rotateAria": "Ruota lo smartphone di 90 gradi",
+  "portrait": "Verticale",
+  "landscape": "Orizzontale",
+  "units": "unità",
+  "zoomLabel": "Ingrandimento ×{z}",
+  "unitInch": "1 pollice (1″) = 2,54 cm",
+  "pixelZoomed": "Pixel ingrandito (i tre subpixel):",
+  "resultColor": "Colore risultante:",
+  "tableName": "Nome",
+  "tableRes": "Risoluzione",
+  "tablePixels": "Pixel totali",
+  "outside": "Fuori dall’inquadratura — {list}.",
+  "pixelOne": "1 pixel = 3 subpixel",
+  "gridNote": "Rappresentazione semplificata: nei monitor reali i pixel sono molto più numerosi.",
+  "persona": "170 cm",
+  "heightRef": "altezza {h}",
+  "ratioCaption": "{id} — la larghezza è circa {times} volte l’altezza.",
+  "ratioAria": "Monitor {id} con la spiaggia e segmenti uguali sui lati",
+  "phoneAria": "Smartphone con proporzione 18:9",
+  "phoneName": "Smartphone",
+  "allFormatsAria": "Tutti i formati affiancati con la stessa immagine",
+  "diagAria": "Monitor da 19 pollici con la diagonale tracciata",
+  "unitsAria": "Diagonale divisa in 19 pollici",
+  "growAria": "Monitor che cresce accanto a una persona alta 170 cm",
+  "tabletAria": "Il monitor si trasforma in un tablet da 11 pollici",
+  "phoneSizeAria": "Tablet e smartphone con le rispettive diagonali",
+  "devicesAria": "Monitor, tablet e smartphone affiancati",
+  "sameAria": "Due schermi da 24 pollici con proporzioni diverse",
+  "sameCaption": "{r1}: {w1}″ × {h1}″ (≈ {a1} in²) · {r2}: {w2}″ × {h2}″ (≈ {a2} in²)",
+  "convert": "{n} × {inch} = {cm} cm"
+ },
+ "beach": {
+  "src": "assets/scenarios/monitor-pixel/beach.svg",
+  "width": 210,
+  "height": 90,
+  "alt": "Spiaggia con ombrellone, palla, lettino, mare e una persona in lontananza",
+  "variants": {
+   "master": {
+    "x0": 0,
+    "w": 210
+   },
+   "w169": {
+    "x0": 25,
+    "w": 160
+   },
+   "w43": {
+    "x0": 45,
+    "w": 120
+   },
+   "phone": {
+    "x0": 15,
+    "w": 180
+   }
+  },
+  "elements": [
+   {
+    "id": "palla",
+    "label": "palla",
+    "x": 12
+   },
+   {
+    "id": "ombrellone",
+    "label": "ombrellone",
+    "x": 33
+   },
+   {
+    "id": "lettino",
+    "label": "lettino",
+    "x": 72
+   },
+   {
+    "id": "persona",
+    "label": "persona",
+    "x": 135
+   },
+   {
+    "id": "aquilone",
+    "label": "aquilone",
+    "x": 172
+   },
+   {
+    "id": "barca",
+    "label": "barca",
+    "x": 198
+   }
+  ]
+ },
+ "formats": [
+  {
+   "id": "1:1",
+   "a": 1,
+   "b": 1
+  },
+  {
+   "id": "4:3",
+   "a": 4,
+   "b": 3
+  },
+  {
+   "id": "16:9",
+   "a": 16,
+   "b": 9
+  },
+  {
+   "id": "18:9",
+   "a": 18,
+   "b": 9
+  },
+  {
+   "id": "21:9",
+   "a": 21,
+   "b": 9
+  }
+ ],
+ "resolutions": [
+  {
+   "id": "sd",
+   "name": "SD wide",
+   "w": 854,
+   "h": 480,
+   "definition": "Definizione bassa: pochi dettagli rappresentabili."
+  },
+  {
+   "id": "hd",
+   "name": "HD",
+   "w": 1280,
+   "h": 720,
+   "definition": "Definizione HD: dettagli adeguati a schermi piccoli."
+  },
+  {
+   "id": "fhd",
+   "name": "Full HD",
+   "w": 1920,
+   "h": 1080,
+   "definition": "Definizione Full HD: lo standard più diffuso per monitor e TV."
+  },
+  {
+   "id": "uhd4k",
+   "name": "4K UHD",
+   "w": 3840,
+   "h": 2160,
+   "definition": "Definizione 4K: dettagli fini anche su schermi grandi."
+  },
+  {
+   "id": "uhd8k",
+   "name": "8K UHD",
+   "w": 7680,
+   "h": 4320,
+   "definition": "Definizione 8K: quattro volte i pixel del 4K."
+  }
+ ],
+ "colors": [
+  {
+   "name": "Rosso",
+   "rgb": [
+    255,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Verde",
+   "rgb": [
+    0,
+    255,
+    0
+   ]
+  },
+  {
+   "name": "Blu",
+   "rgb": [
+    0,
+    0,
+    255
+   ]
+  },
+  {
+   "name": "Giallo",
+   "rgb": [
+    255,
+    255,
+    0
+   ]
+  },
+  {
+   "name": "Ciano",
+   "rgb": [
+    0,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Magenta",
+   "rgb": [
+    255,
+    0,
+    255
+   ]
+  },
+  {
+   "name": "Bianco",
+   "rgb": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Nero",
+   "rgb": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sizes": {
+  "reference": {
+   "monitor": [
+    16,
+    9
+   ],
+   "tablet": [
+    10,
+    7
+   ],
+   "smartphone": [
+    9,
+    19.5
+   ]
+  },
+  "growth": [
+   19,
+   24,
+   27,
+   32,
+   100
+  ],
+  "tablet": 11,
+  "phone": 6.1,
+  "same": {
+   "diag": 24,
+   "ratios": [
+    [
+     16,
+     9
+    ],
+    [
+     4,
+     3
+    ]
+   ]
+  },
+  "personCm": 170,
+  "inchCm": 2.54
+ },
+ "pixelation": {
+  "focus": [
+   0.29,
+   0.8
+  ],
+  "maxZoom": 30,
+  "full": {
+   "id": "hd"
+  },
+  "hi": {
+   "id": "uhd4k"
+  },
+  "referenceRes": "fhd",
+  "grid": {
+   "cols": 48,
+   "rows": 27,
+   "focus": [
+    30,
+    13
+   ]
+  },
+  "zoomPixel": 9,
+  "zoomSubpixel": 34,
+  "native": {
+   "w": 480,
+   "h": 270
+  },
+  "revealMs": 2400,
+  "zoomMs": 7000
+ },
+ "paths": [
+  {
+   "id": "ratio",
+   "name": "Proporzioni dello schermo",
+   "steps": [
+    {
+     "kind": "ratio",
+     "title": "Proporzione 1:1",
+     "short": "Proporzione 1:1",
+     "format": "1:1",
+     "text": "Nel formato 1:1 larghezza e altezza sono uguali: per ogni unità di larghezza c’è un’unità di altezza. Il rapporto tra i lati dello schermo si chiama proporzione (aspect ratio)."
+    },
+    {
+     "kind": "ratio",
+     "title": "Proporzione 4:3",
+     "short": "Proporzione 4:3",
+     "format": "4:3",
+     "from": "1:1",
+     "text": "Nel formato 4:3 ogni 4 unità di larghezza ci sono 3 unità di altezza: la larghezza è circa 1,33 volte l’altezza. Era il formato dei vecchi monitor e televisori."
+    },
+    {
+     "kind": "ratio",
+     "title": "Proporzione 16:9",
+     "short": "Proporzione 16:9",
+     "format": "16:9",
+     "from": "4:3",
+     "text": "Il formato 16:9 indica che per ogni 16 unità di larghezza ci sono 9 unità di altezza. È il formato panoramico più diffuso nei televisori e nei monitor moderni. Quando immagine e schermo hanno proporzioni diverse, l’immagine viene ritagliata oppure compaiono bande nere: non viene mai deformata.",
+     "compare": [
+      {
+       "label": "Immagine 16:9",
+       "image": "w169",
+       "monitors": [
+        "4:3",
+        "16:9"
+       ],
+       "caption": "Un’immagine 16:9 occupa tutto lo schermo 16:9. Sullo schermo 4:3 viene ingrandita per riempirlo e i lati vengono tagliati."
+      },
+      {
+       "label": "Immagine 4:3",
+       "image": "w43",
+       "monitors": [
+        "4:3",
+        "16:9"
+       ],
+       "caption": "Un’immagine 4:3 occupa tutto lo schermo 4:3. Sullo schermo 16:9 resta intera, con due bande nere ai lati."
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "title": "18:9 e rotazione",
+     "short": "18:9 e rotazione",
+     "format": "18:9",
+     "text": "Il formato 18:9 equivale a 2:1: il lato lungo è il doppio di quello corto. Ruotando lo smartphone cambia l’orientamento dello schermo, non le sue dimensioni fisiche: 18:9 e 9:18 sono lo stesso rapporto visto in orientamenti opposti. In verticale la stessa immagine resta intera e compaiono bande nere sopra e sotto."
+    },
+    {
+     "kind": "ratio",
+     "title": "Proporzione 21:9",
+     "short": "Proporzione 21:9",
+     "format": "21:9",
+     "from": "16:9",
+     "text": "Il formato 21:9 è ancora più panoramico del 16:9: offre più ampiezza orizzontale, utile per il cinema e per tenere più finestre affiancate. Anche tra due formati panoramici l’immagine può non adattarsi perfettamente.",
+     "compare": [
+      {
+       "label": "Immagine 16:9",
+       "image": "w169",
+       "monitors": [
+        "16:9",
+        "21:9"
+       ],
+       "caption": "Un’immagine 16:9 occupa tutto lo schermo 16:9. Sullo schermo 21:9 resta intera, con due bande nere ai lati."
+      },
+      {
+       "label": "Immagine 21:9",
+       "image": "master",
+       "monitors": [
+        "16:9",
+        "21:9"
+       ],
+       "caption": "Un’immagine 21:9 occupa tutto lo schermo 21:9. Sullo schermo 16:9 i lati vengono tagliati."
+      }
+     ]
+    },
+    {
+     "kind": "allFormats",
+     "title": "Conclusione",
+     "short": "Conclusione",
+     "text": "Le proporzioni indicano il rapporto tra larghezza e altezza dello schermo. Non indicano quanto sia grande fisicamente il monitor né da quanti pixel sia composto: formato, risoluzione e dimensione in pollici sono tre caratteristiche distinte.",
+     "caption": "1:1 · 4:3 · 16:9 · 18:9 · 21:9 — stessa altezza di riferimento."
+    }
+   ]
+  },
+  {
+   "id": "pixel",
+   "name": "Pixel e immagine",
+   "steps": [
+    {
+     "kind": "power",
+     "title": "Accensione",
+     "short": "Accensione",
+     "text": "Un monitor mostra le immagini accendendo moltissimi piccoli punti luminosi. Quando sono tutti accesi, si fondono e formano l’immagine."
+    },
+    {
+     "kind": "gridZoom",
+     "title": "Zoom sulla griglia",
+     "short": "Zoom sulla griglia",
+     "text": "L’immagine è una griglia di pixel. Il pixel è la più piccola unità dell’immagine digitale: ognuno ha una posizione (colonna e riga) e un colore."
+    },
+    {
+     "kind": "subpixel",
+     "title": "Dentro il pixel",
+     "short": "Dentro il pixel",
+     "text": "Ogni pixel è formato da tre subpixel: rosso (R), verde (G) e blu (B). Non sono tre pixel diversi: contribuiscono insieme al colore di un solo pixel. In molti schermi sono disposti a strisce; altri usano disposizioni diverse."
+    },
+    {
+     "kind": "rgb",
+     "title": "RGB e colori",
+     "short": "RGB e colori",
+     "text": "Variando l’intensità dei tre subpixel (da 0 a 255) si ottengono tutti i colori ({colorCount}). È la sintesi additiva: si combinano luci, non pigmenti. Con tutti i subpixel al massimo si ottiene il bianco, con tutti spenti il nero."
+    },
+    {
+     "kind": "reconstruct",
+     "title": "Ricostruzione",
+     "short": "Ricostruzione",
+     "text": "Allontanandoci dal singolo pixel torniamo alla griglia e poi alla scena: l’immagine nasce dalla combinazione di moltissimi pixel."
+    },
+    {
+     "kind": "resolutions",
+     "title": "Risoluzione",
+     "short": "Risoluzione",
+     "text": "La risoluzione indica quanti pixel compongono l’immagine: prima quelli in orizzontale, poi quelli in verticale. Questi monitor sono tutti 16:9: cambia il numero di pixel, non la forma. La risoluzione non indica la dimensione fisica dello schermo."
+    },
+    {
+     "kind": "pixelation",
+     "title": "Pixelation 720p vs 4K",
+     "short": "Pixelation 720p vs 4K",
+     "text": "A parità di dimensione, un’immagine con più pixel conserva il dettaglio più a lungo. Ingrandendo, la 720p mostra i quadratini dei pixel per prima; anche la 4K, ingrandita abbastanza, mostra i propri pixel: una risoluzione maggiore non elimina i pixel, ne aumenta il numero."
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "name": "I pollici",
+   "steps": [
+    {
+     "kind": "diagIntro",
+     "title": "Che cosa sono i pollici",
+     "short": "Che cosa sono i pollici",
+     "text": "Le dimensioni di uno schermo si misurano in pollici (inch), lungo la diagonale dell’area luminosa, da un angolo all’altro. Un pollice equivale a 2,54 centimetri."
+    },
+    {
+     "kind": "diagUnits",
+     "title": "Monitor da 19″",
+     "short": "Monitor da 19″",
+     "text": "Per convertire basta moltiplicare: 19 pollici × 2,54 = 48,26 cm. La diagonale di un monitor da 19″ misura circa 48 cm."
+    },
+    {
+     "kind": "grow",
+     "title": "Monitor da 32″",
+     "short": "Monitor da 32″",
+     "text": "A parità di proporzioni, più grande è la diagonale, più grande è lo schermo: 32″ = 81,28 cm. Anche i televisori da 40″, 55″, 75″, 100″ e oltre usano la stessa unità: 100″ = 254 cm."
+    },
+    {
+     "kind": "toTablet",
+     "title": "Dal monitor al tablet",
+     "short": "Dal monitor al tablet",
+     "text": "Anche un tablet si misura in pollici: questo ha una diagonale di 11″ (27,94 cm). Cambia il tipo di dispositivo, non il modo di misurare."
+    },
+    {
+     "kind": "toPhone",
+     "title": "Dal tablet allo smartphone",
+     "short": "Dal tablet allo smartphone",
+     "text": "Gli smartphone usano la stessa unità: uno da 6,1″ ha una diagonale di 15,494 cm (circa 15,5 cm). Nei telefoni è il valore nominale del display."
+    },
+    {
+     "kind": "sameDiag",
+     "title": "Conclusione",
+     "short": "Conclusione",
+     "text": "I pollici misurano la diagonale fisica dello schermo, non la risoluzione né le proporzioni. Due schermi con la stessa diagonale ma proporzioni diverse hanno larghezza, altezza e superficie differenti."
+    }
+   ]
+  }
+ ],
+ "info": {
+  "ratio": {
+   "does": "Il formato non indica né la risoluzione né la dimensione in pollici: schermi di grandezza e pixel diversi possono avere lo stesso formato.",
+   "title": "Formato {id}",
+   "items": {
+    "1:1": {
+     "what": "Il formato 1:1 ha larghezza e altezza uguali.",
+     "facts": [
+      [
+       "Aspect ratio",
+       "1:1 (rapporto 1)"
+      ],
+      [
+       "Form factor",
+       "Quadrato"
+      ],
+      [
+       "Proporzioni",
+       "Per ogni unità di larghezza c’è un’unità di altezza"
+      ],
+      [
+       "Utilizzo",
+       "Strumentazione, orologi e fotocamere, immagini per i social"
+      ],
+      [
+       "Caratteristiche",
+       "Nessuna direzione prevalente: adatto a contenuti simmetrici"
+      ]
+     ]
+    },
+    "4:3": {
+     "what": "Il formato 4:3 è poco più largo che alto: 4 parti di larghezza ogni 3 di altezza.",
+     "facts": [
+      [
+       "Aspect ratio",
+       "4:3 (circa 1,33)"
+      ],
+      [
+       "Form factor",
+       "Rettangolo poco allungato"
+      ],
+      [
+       "Proporzioni",
+       "La larghezza è circa 1,33 volte l’altezza"
+      ],
+      [
+       "Utilizzo",
+       "Vecchi monitor e televisori, tablet, proiettori"
+      ],
+      [
+       "Caratteristiche",
+       "Più altezza utile: comodo per documenti e pagine web"
+      ]
+     ]
+    },
+    "16:9": {
+     "what": "Il formato 16:9 ha 16 parti di larghezza ogni 9 di altezza.",
+     "facts": [
+      [
+       "Aspect ratio",
+       "16:9 (circa 1,78)"
+      ],
+      [
+       "Form factor",
+       "Rettangolo panoramico"
+      ],
+      [
+       "Proporzioni",
+       "La larghezza è circa 1,78 volte l’altezza"
+      ],
+      [
+       "Utilizzo",
+       "Televisori, monitor, computer portatili, video online"
+      ],
+      [
+       "Caratteristiche",
+       "Buon compromesso tra film e lavoro; i video HD, Full HD e 4K lo riempiono senza bande"
+      ]
+     ]
+    },
+    "18:9": {
+     "what": "Il formato 18:9 equivale a 2:1: il lato lungo è il doppio del corto.",
+     "facts": [
+      [
+       "Aspect ratio",
+       "18:9 (= 2:1); in verticale 9:18"
+      ],
+      [
+       "Form factor",
+       "Rettangolo molto allungato"
+      ],
+      [
+       "Proporzioni",
+       "Il lato lungo misura il doppio del lato corto"
+      ],
+      [
+       "Utilizzo",
+       "Smartphone moderni"
+      ],
+      [
+       "Caratteristiche",
+       "Comodo da impugnare e adatto a due app affiancate; i video 16:9 mostrano bande ai lati"
+      ]
+     ]
+    },
+    "21:9": {
+     "what": "Il formato 21:9 è più panoramico del 16:9.",
+     "facts": [
+      [
+       "Aspect ratio",
+       "21:9 (circa 2,33)"
+      ],
+      [
+       "Form factor",
+       "Rettangolo ultra-panoramico (ultrawide)"
+      ],
+      [
+       "Proporzioni",
+       "La larghezza è circa 2,33 volte l’altezza"
+      ],
+      [
+       "Utilizzo",
+       "Monitor ultrawide, cinema, lavoro con più finestre"
+      ],
+      [
+       "Caratteristiche",
+       "Più ampiezza orizzontale; «21:9» è un nome commerciale: molti schermi sono vicini a 64:27"
+      ]
+     ]
+    }
+   }
+  },
+  "resolution": {
+   "title": "{name} · {w} × {h}",
+   "what": "La risoluzione indica quanti pixel compongono l’immagine: {w} in larghezza e {h} in altezza. Il pixel è l’elemento più piccolo dell’immagine digitale.",
+   "does": "Più pixel permettono più dettaglio, ma la qualità visiva dipende anche dalla dimensione dello schermo, dalla densità dei pixel e dalla qualità del pannello.",
+   "ppiSizes": [
+    24,
+    32
+   ],
+   "facts": [
+    [
+     "Risoluzione",
+     "{w} × {h}"
+    ],
+    [
+     "Pixel totali",
+     "{w} × {h} = {pixels}"
+    ],
+    [
+     "Definizione",
+     "{definition}"
+    ],
+    [
+     "Densità (PPI)",
+     "su {d1}″: {ppi1} PPI · su {d2}″: {ppi2} PPI"
+    ],
+    [
+     "Esempio pratico",
+     "{example}"
+    ]
+   ],
+   "exampleBase": "Il 4K ha {times4k} volte i pixel del Full HD",
+   "example": "{times} volte i pixel del Full HD"
+  },
+  "size": {
+   "title": "{kindTitle} da {diag}″",
+   "what": "La dimensione di uno schermo è la lunghezza della sua diagonale, misurata in pollici (inch).",
+   "does": "I pollici non indicano direttamente la risoluzione né il formato: due schermi da 24″ possono avere pixel e proporzioni diversi.",
+   "kinds": {
+    "monitor": "Monitor",
+    "tablet": "Tablet",
+    "smartphone": "Smartphone"
+   },
+   "facts": [
+    [
+     "Dimensione",
+     "Diagonale di {diag}″"
+    ],
+    [
+     "Unità di misura",
+     "Pollice (inch): 1″ = 2,54 cm"
+    ],
+    [
+     "Conversione",
+     "{diag} × 2,54 = {cm} cm"
+    ],
+    [
+     "Esempio pratico",
+     "Un {kind} da {diag} pollici ha una diagonale di {cm} cm"
+    ]
+   ]
+  }
+ }
+}

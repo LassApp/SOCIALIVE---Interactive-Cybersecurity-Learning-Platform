@@ -1,0 +1,9 @@
+{
+  "id": "monitor-pixel",
+  "type": "display-pixels",
+  "title": "Il monitor: pixel e proporzioni",
+  "description": "Come si descrive uno schermo: proporzioni (aspect ratio), pixel e risoluzione, dimensione in pollici. Tre percorsi indipendenti con la stessa immagine di riferimento.",
+  "dataRefs": {
+    "config": "data/scenarios/monitor-pixel/display.json"
+  }
+}

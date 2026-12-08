@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 90" width="210" height="90">
+<!-- Spiaggia master panoramica 21:9 (210x90), illustrazione originale. Elementi chiave collocati a x diverse
+     (palla 12, ombrellone 33, lettino 72, persona 135, aquilone 172, barca 198) perche i ritagli 16:9 e 4:3 ne facciano sparire alcuni. -->
+<defs><linearGradient id="sl-dp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ee"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient></defs>
+<rect width="210" height="52" fill="url(#sl-dp-sky)"/><circle cx="105" cy="14" r="7" fill="#ffd54a"/>
+<rect y="50" width="210" height="18" fill="#1f8fc9"/>
+<path d="M0 56q10-3 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" stroke="#bfe6fa" fill="none"/>
+<rect y="66" width="210" height="24" fill="#f0d9a0"/>
+<circle cx="12" cy="78" r="5.5" fill="#fff" stroke="#c62828" stroke-width="1.2"/><path d="M12 72.5v11M6.5 78h11" stroke="#c62828" stroke-width="1.2"/>
+<path d="M33 82V58" stroke="#5d4037" stroke-width="1.5"/><path d="M19 62a14 11 0 0 1 28 0z" fill="#e53935"/><path d="M26 62a7 11 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M58 80h28l6-8M62 80v6M84 80v6" stroke="#37474f" stroke-width="1.6" fill="none"/><path d="M60 78l24-2 8-8-4-2-8 6-22 1z" fill="#fff" stroke="#37474f" stroke-width=".8"/>
+<circle cx="135" cy="57" r="1.8" fill="#4e342e"/><rect x="133.6" y="59" width="2.8" height="6" rx="1" fill="#6a1b9a"/>
+<path d="M172 8l6 9-6 9-6-9z" fill="#ff7043"/><path d="M172 26q-3 6 1 10t-1 10" stroke="#555" fill="none" stroke-width=".7"/>
+<path d="M190 60h16l-4 4h-8z" fill="#5d4037"/><path d="M198 58V46l8 12z" fill="#fff" stroke="#999" stroke-width=".5"/>
+</svg>

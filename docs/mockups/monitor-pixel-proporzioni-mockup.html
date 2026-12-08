@@ -1,0 +1,2911 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup — Il monitor: pixel e proporzioni</title>
+<script>document.documentElement.setAttribute("data-theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<style>/**
+ * reset.css
+ * -----------------------------------------------------------------------
+ * Reset moderno e minimale. Deliberatamente agnostico rispetto al design
+ * system: nessuna custom property --sl-* qui dentro. Le scelte
+ * specifiche di SOCIALIVE (colori, focus ring, utility) vivono in
+ * global.css, un livello sopra.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Rimosso lo stile lista di default: i componenti che presentano
+   contenuto realmente enumerativo (fuori dal design system, es. testo
+   generato dallo scenario) devono reintrodurre list-style esplicitamente. */
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/**
+ * colors.css
+ * -----------------------------------------------------------------------
+ * PALETTE PRIMITIVA (theme-agnostic).
+ *
+ * Nota architetturale: il documento di Fase 1 elenca "colors.css" tra i
+ * token "comuni ai due temi", ma i colori semantici (bg, text, border...)
+ * per definizione CAMBIANO tra Light e Dark. Per risolvere la tensione
+ * senza duplicare valori, questo file contiene SOLO i colori primitivi
+ * (la tinta grezza, es. "che blu è il blu di brand"), mentre
+ * css/themes/theme-light.css e theme-dark.css mappano questi primitivi
+ * sui token *semantici* (--sl-color-bg-surface, --sl-color-text-primary...)
+ * usati realmente dai componenti.
+ *
+ * Nessun componente deve MAI referenziare direttamente un --sl-palette-*.
+ * I componenti usano esclusivamente i token semantici definiti nei theme.
+ *
+ * Ogni combinazione qui sotto è stata verificata per contrasto WCAG AA
+ * (vedi commenti nei file theme-light.css / theme-dark.css per i risultati).
+ */
+
+:root {
+  /* Grigi neutri — sfondi, testo, bordi */
+  --sl-palette-gray-0: #ffffff;
+  --sl-palette-gray-50: #f7f8fa;
+  --sl-palette-gray-100: #eef0f3;
+  --sl-palette-gray-200: #e2e5ea;
+  --sl-palette-gray-300: #cbd0d8;
+  --sl-palette-gray-400: #a6acb8;
+  --sl-palette-gray-500: #7a8190;
+  --sl-palette-gray-600: #5b6272;
+  --sl-palette-gray-700: #434957;
+  --sl-palette-gray-800: #2c3038;
+  --sl-palette-gray-900: #1a1c21;
+  --sl-palette-gray-950: #101216;
+
+  /* Brand primario */
+  --sl-palette-primary-50: #eef1ff;
+  --sl-palette-primary-100: #dce3ff;
+  --sl-palette-primary-200: #b9c7ff;
+  --sl-palette-primary-300: #8fa3ff;
+  --sl-palette-primary-400: #6b85ff;
+  --sl-palette-primary-500: #4f6bff;
+  --sl-palette-primary-600: #3951e0;
+  --sl-palette-primary-700: #2c3eb8;
+  --sl-palette-primary-800: #232f8c;
+  --sl-palette-primary-900: #1c2569;
+
+  /* Stati semantici: successo, avviso, errore, informazione.
+     Scala a 5 passi (50/300/500/700/900) per coprire sia l'uso
+     "soft" (tinta chiara + testo scuro) sia l'uso su sfondo scuro
+     (tinta scura + testo chiaro), entrambi verificati AA. */
+  --sl-palette-success-50: #eafbf0;
+  --sl-palette-success-300: #7fe3b4;
+  --sl-palette-success-500: #1fa971;
+  --sl-palette-success-700: #0f6b44;
+  --sl-palette-success-900: #123024;
+
+  /* Nota: il valore -500 originario (#e3a008) non raggiungeva il rapporto
+     3:1 nemmeno per uso decorativo/icona (2.26:1, verificato con script di
+     controllo contrasto). Sostituito con una tonalità più scura a parità
+     di intento cromatico (ambra). */
+  --sl-palette-warning-50: #fff7e6;
+  --sl-palette-warning-300: #f5cb6b;
+  --sl-palette-warning-500: #b8760a;
+  --sl-palette-warning-700: #7a5206;
+  --sl-palette-warning-900: #332404;
+
+  --sl-palette-error-50: #fdeeee;
+  --sl-palette-error-300: #f3a39c;
+  --sl-palette-error-500: #e1483d;
+  --sl-palette-error-700: #8e2e27;
+  --sl-palette-error-900: #341613;
+
+  --sl-palette-info-50: #eaf6ff;
+  --sl-palette-info-300: #8ad1f5;
+  --sl-palette-info-500: #1e9de3;
+  --sl-palette-info-700: #12628f;
+  --sl-palette-info-900: #0f2c3d;
+}
+
+/**
+ * spacing.css
+ * -----------------------------------------------------------------------
+ * Grid di spaziatura a 4px. Valori in px (non rem) perché qui l'obiettivo
+ * è l'allineamento pixel-perfect alla grid, non la scalabilità col
+ * font-size dell'utente (quella è demandata a typography.css, dove i
+ * valori sono in rem per rispetto dell'accessibilità / zoom testo).
+ */
+
+:root {
+  --sl-space-0: 0px;
+  --sl-space-1: 4px;
+  --sl-space-2: 8px;
+  --sl-space-3: 12px;
+  --sl-space-4: 16px;
+  --sl-space-5: 20px;
+  --sl-space-6: 24px;
+  --sl-space-7: 28px;
+  --sl-space-8: 32px;
+  --sl-space-9: 36px;
+  --sl-space-10: 40px;
+  --sl-space-11: 44px;
+  --sl-space-12: 48px;
+}
+
+/**
+ * typography.css
+ * -----------------------------------------------------------------------
+ * Font di sistema (zero download, massimo realismo e performance).
+ * Dimensioni in rem: rispettano le preferenze di zoom/font-size del
+ * browser dell'utente (requisito di accessibilità, WCAG 1.4.4 / 1.4.10).
+ */
+
+:root {
+  --sl-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Scala modulare, rapporto ~1.2, arrotondata a valori puliti */
+  --sl-font-size-xs: 0.75rem; /* 12px */
+  --sl-font-size-sm: 0.875rem; /* 14px */
+  --sl-font-size-base: 1rem; /* 16px */
+  --sl-font-size-md: 1.125rem; /* 18px */
+  --sl-font-size-lg: 1.25rem; /* 20px */
+  --sl-font-size-xl: 1.5rem; /* 24px */
+  --sl-font-size-2xl: 1.75rem; /* 28px */
+  --sl-font-size-3xl: 2rem; /* 32px */
+
+  --sl-font-weight-regular: 400;
+  --sl-font-weight-medium: 500;
+  --sl-font-weight-semibold: 600;
+  --sl-font-weight-bold: 700;
+
+  --sl-line-height-tight: 1.2;
+  --sl-line-height-base: 1.5;
+  --sl-line-height-relaxed: 1.65;
+}
+
+/**
+ * radius.css
+ * -----------------------------------------------------------------------
+ * Raggi di bordo condivisi. --sl-radius-full è pensato per avatar/pill.
+ */
+
+:root {
+  --sl-radius-sm: 6px;
+  --sl-radius-md: 10px;
+  --sl-radius-lg: 16px;
+  --sl-radius-full: 9999px;
+}
+
+/**
+ * shadows.css
+ * -----------------------------------------------------------------------
+ * Tre livelli di elevazione. Volutamente sobri (nessun glow, nessun
+ * effetto "futuristico"): l'obiettivo è credibilità da prodotto reale.
+ *
+ * Nota per il tema Dark: un'ombra nera è poco percepibile su sfondo
+ * scuro. Per questo, nel tema Dark l'elevazione è comunicata
+ * PRINCIPALMENTE tramite superfici via via più chiare
+ * (--sl-color-bg-surface → --sl-color-bg-elevated, vedi theme-dark.css)
+ * e queste ombre restano un rinforzo secondario, non l'unico segnale.
+ */
+
+:root {
+  --sl-shadow-1: 0 1px 2px rgba(16, 18, 20, 0.06), 0 1px 3px rgba(16, 18, 20, 0.08);
+  --sl-shadow-2: 0 2px 4px rgba(16, 18, 20, 0.06), 0 4px 10px rgba(16, 18, 20, 0.1);
+  --sl-shadow-3: 0 4px 10px rgba(16, 18, 20, 0.08), 0 12px 32px rgba(16, 18, 20, 0.16);
+}
+
+/**
+ * motion.css
+ * -----------------------------------------------------------------------
+ * Durate ed easing condivisi. La riduzione per chi richiede
+ * prefers-reduced-motion è centralizzata QUI (unica fonte di verità:
+ * chi consuma --sl-duration-* ottiene automaticamente animazioni
+ * quasi istantanee, senza dover gestire la media query altrove).
+ *
+ * Un secondo livello di sicurezza, più aggressivo, è comunque presente
+ * in css/base/global.css per i pochi casi che non passano da questi
+ * token (difesa in profondità, non duplicazione: vedi commento lì).
+ */
+
+:root {
+  --sl-duration-fast: 120ms;
+  --sl-duration-base: 200ms;
+  --sl-duration-slow: 320ms;
+  --sl-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sl-duration-fast: 0ms;
+    --sl-duration-base: 0ms;
+    --sl-duration-slow: 0ms;
+  }
+}
+
+/**
+ * theme-light.css
+ * -----------------------------------------------------------------------
+ * Token SEMANTICI del tema chiaro. Ogni componente usa esclusivamente
+ * questi nomi (mai i --sl-palette-* direttamente).
+ *
+ * Convenzione per il brand (--sl-color-primary-500 / -600), fissata dopo
+ * verifica di contrasto reale (vedi script di controllo eseguito in fase
+ * di progettazione):
+ *   - primary-500 → uso decorativo/icone/controlli UI (soglia 3:1, es.
+ *     icona attiva, spunta di una checkbox, anello di focus adiacente).
+ *     Testo piccolo su questo colore NON garantisce 4.5:1: da evitare.
+ *   - primary-600 → testo/link su sfondo pagina E riempimenti solidi
+ *     (bottoni primari) con testo bianco/inverso: garantisce 6.1:1,
+ *     valido in entrambi i contesti.
+ *
+ * Stessa logica per i colori di stato: la variante "-500" resta per
+ * icone/accenti (verificata ≥3:1 su bg-surface), mentre per badge/toast
+ * con testo si usa la coppia bg-subtle + text (verificata ≥6:1).
+ */
+
+[data-theme="light"] {
+  /* Sfondi */
+  --sl-color-bg-canvas: var(--sl-palette-gray-50);
+  --sl-color-bg-surface: var(--sl-palette-gray-0);
+  --sl-color-bg-elevated: var(--sl-palette-gray-0);
+  --sl-color-bg-hover: rgba(26, 28, 33, 0.04);
+  --sl-color-bg-active: rgba(26, 28, 33, 0.08);
+
+  /* Testo — text-primary/-surface: 17.05:1, text-secondary: 6.11:1 */
+  --sl-color-text-primary: var(--sl-palette-gray-900);
+  --sl-color-text-secondary: var(--sl-palette-gray-600);
+  --sl-color-text-inverse: var(--sl-palette-gray-50);
+
+  /* Bordi — subtle è puramente decorativo (non l'unico segnale di
+     confine, es. una card ha anche sfondo/ombra propri); strong è
+     usato per confini funzionali (input, ecc.) ed è verificato 3.91:1 */
+  --sl-color-border-subtle: var(--sl-palette-gray-200);
+  --sl-color-border-strong: var(--sl-palette-gray-500);
+
+  /* Brand */
+  --sl-color-primary-500: var(--sl-palette-primary-500);
+  --sl-color-primary-600: var(--sl-palette-primary-600);
+
+  /* Colore di brand per TESTO (wordmark, link): distinto da primary-600.
+     In Light coincidono (6.13:1, vedi sopra), ma NON vanno confusi come
+     interscambiabili — in Dark theme-dark.css li separa (bug trovato e
+     corretto in Fase 2 / Step 5, vedi commento lì). Introdotto qui per
+     coerenza di significato tra i due file tema, anche se in Light il
+     valore è lo stesso di primary-600. */
+  --sl-color-primary-text: var(--sl-color-primary-600);
+
+  /* Stati semantici */
+  --sl-color-success-500: var(--sl-palette-success-500);
+  --sl-color-success-bg-subtle: var(--sl-palette-success-50);
+  --sl-color-success-text: var(--sl-palette-success-700);
+
+  --sl-color-warning-500: var(--sl-palette-warning-500);
+  --sl-color-warning-bg-subtle: var(--sl-palette-warning-50);
+  --sl-color-warning-text: var(--sl-palette-warning-700);
+
+  --sl-color-error-500: var(--sl-palette-error-500);
+  --sl-color-error-bg-subtle: var(--sl-palette-error-50);
+  --sl-color-error-text: var(--sl-palette-error-700);
+
+  --sl-color-info-500: var(--sl-palette-info-500);
+  --sl-color-info-bg-subtle: var(--sl-palette-info-50);
+  --sl-color-info-text: var(--sl-palette-info-700);
+
+  /* Overlay dietro le modali */
+  --sl-color-overlay: rgba(16, 18, 20, 0.5);
+
+  /* Focus ring — 6.13:1 su surface, 5.77:1 su canvas */
+  --sl-color-focus-ring: var(--sl-palette-primary-600);
+
+  /* Media Viewer (Fase 7) — FISSI in entrambi i temi, non un valore che
+     si inverte con data-theme: un visualizzatore immersivo di foto è per
+     convenzione sempre scuro, in Light come in Dark (stesso comportamento
+     di Instagram/Facebook/X) — stesso principio già seguito da
+     --sl-color-text-inverse (valore fisso duplicato nei due file tema,
+     non un'eccezione nuova introdotta qui).
+     --sl-color-media-focus-ring usa il primitivo -300 anche in Light:
+     verificato numericamente 7.90:1 su gray-950, contro 3.06:1 che darebbe
+     invece primary-600 (il focus ring che Light usa ovunque altrove) sullo
+     stesso sfondo — margine troppo sottile su un fondo fisso scuro per
+     essere lasciato al valore teme-per-tema.
+     --sl-color-media-bg-hover/-active: overlay bianco translucido per il
+     feedback di hover/active dei bottoni icona (chiusura, navigazione) —
+     stessa natura puramente decorativa di --sl-color-bg-hover/-active
+     esistenti (mai stati soggetti a verifica di contrasto numerica, sono
+     rinforzi di stato non testuali). */
+  --sl-color-media-backdrop: var(--sl-palette-gray-950);
+  --sl-color-media-focus-ring: var(--sl-palette-primary-300);
+  --sl-color-media-bg-hover: rgba(247, 248, 250, 0.12);
+  --sl-color-media-bg-active: rgba(247, 248, 250, 0.2);
+}
+
+/**
+ * theme-dark.css
+ * -----------------------------------------------------------------------
+ * Token SEMANTICI del tema scuro. Stessi nomi di theme-light.css: nessun
+ * componente deve mai sapere quale tema è attivo, cambia solo il valore
+ * risolto dalla custom property.
+ *
+ * Scelte diverse dal Light, motivate:
+ *   - bg-elevated più chiaro di bg-surface (invece che uguale + ombra
+ *     come in Light): su sfondo scuro l'ombra nera è poco percepibile,
+ *     quindi l'elevazione è comunicata soprattutto con la luminosità
+ *     della superficie (pattern standard nei sistemi dark, es. Material).
+ *   - primary-500 punta al primitivo -400 (più chiaro) invece di -500:
+ *     usato come colore decorativo/icona su sfondo scuro, -400 resta
+ *     ben leggibile (5.21:1) mentre -500 sarebbe più spento.
+ *   - primary-600 resta IDENTICO al Light (stesso primitivo -600): è il
+ *     colore di riempimento dei bottoni solidi, un blocco autosufficiente
+ *     il cui contrasto con il testo bianco (6.13:1) non dipende dal tema
+ *     della pagina; tenerlo fisso garantisce inoltre continuità di brand.
+ */
+
+[data-theme="dark"] {
+  /* Sfondi */
+  --sl-color-bg-canvas: var(--sl-palette-gray-950);
+  --sl-color-bg-surface: var(--sl-palette-gray-900);
+  --sl-color-bg-elevated: var(--sl-palette-gray-800);
+  --sl-color-bg-hover: rgba(247, 248, 250, 0.06);
+  --sl-color-bg-active: rgba(247, 248, 250, 0.1);
+
+  /* Testo — text-primary/-surface: 16.04:1, text-secondary: 7.48:1.
+     text-inverse è FISSO su gray-50 in entrambi i temi (non un flip
+     "opposto al tema" come gli altri token di questo blocco): è usato
+     esclusivamente per testo sopra riempimenti a colore fisso
+     (primary-600 nel Button primario, nel fallback di Avatar), che non
+     cambiano con il tema. Il valore precedente (gray-900) dava 2.78:1
+     su primary-600 in Dark — sotto la soglia AA 4.5:1 per testo normale.
+     Bug trovato e corretto in Fase 2 Step 3 durante la verifica dei
+     nuovi accostamenti per ThemeSwitch/Input. Ora: 5.77:1 in entrambi
+     i temi (invariato in Light, corretto in Dark). */
+  --sl-color-text-primary: var(--sl-palette-gray-50);
+  --sl-color-text-secondary: var(--sl-palette-gray-400);
+  --sl-color-text-inverse: var(--sl-palette-gray-50);
+
+  /* Bordi — strong verificato 4.36:1 su bg-surface */
+  --sl-color-border-subtle: var(--sl-palette-gray-800);
+  --sl-color-border-strong: var(--sl-palette-gray-500);
+
+  /* Brand */
+  --sl-color-primary-500: var(--sl-palette-primary-400);
+  --sl-color-primary-600: var(--sl-palette-primary-600);
+
+  /* BUG TROVATO E CORRETTO in Fase 2 / Step 5, durante la verifica
+     numerica per lo stato "attivo" di Sidebar: il commento originario di
+     questo file diceva che primary-600 "resta identico al Light" ed è
+     sicuro per bottoni pieni con testo bianco (6.13:1) — VERO, ma questo
+     NON implica che primary-600 sia leggibile come TESTO PIENO su sfondo
+     scuro (un uso diverso: colore-di-sfondo-con-testo-bianco-sopra contro
+     colore-di-testo-su-sfondo-scuro sono due pairing distinti anche
+     quando il valore esadecimale è identico). Verificato numericamente:
+     primary-600 come testo su bg-surface Dark è 2.78:1 — ben sotto la
+     soglia AA 4.5:1, e sotto perfino la soglia 3:1 per elementi non
+     testuali. L'errore si era già insinuato nel brand mark di AppHeader
+     (app-header.css), corretto in questo stesso step.
+     Fix: nuovo token --sl-color-primary-text, distinto da primary-600,
+     che punta a primary-500 in Dark (qui = primitivo -400, già
+     verificato 5.21:1 per uso "decorativo/icona" — il margine è in
+     realtà ampio abbastanza da coprire anche il testo pieno, soglia
+     4.5:1). primary-600 resta riservato SOLO ai riempimenti solidi con
+     testo bianco sopra (Button, Avatar fallback, thumb ThemeSwitch):
+     mai più usato come colore di testo diretto su sfondo. */
+  --sl-color-primary-text: var(--sl-color-primary-500);
+
+  /* Stati semantici */
+  --sl-color-success-500: var(--sl-palette-success-500);
+  --sl-color-success-bg-subtle: var(--sl-palette-success-900);
+  --sl-color-success-text: var(--sl-palette-success-300);
+
+  --sl-color-warning-500: var(--sl-palette-warning-500);
+  --sl-color-warning-bg-subtle: var(--sl-palette-warning-900);
+  --sl-color-warning-text: var(--sl-palette-warning-300);
+
+  --sl-color-error-500: var(--sl-palette-error-500);
+  --sl-color-error-bg-subtle: var(--sl-palette-error-900);
+  --sl-color-error-text: var(--sl-palette-error-300);
+
+  --sl-color-info-500: var(--sl-palette-info-500);
+  --sl-color-info-bg-subtle: var(--sl-palette-info-900);
+  --sl-color-info-text: var(--sl-palette-info-300);
+
+  /* Overlay — leggermente più opaco: lo sfondo è già scuro, serve più
+     scurimento per distinguere il layer della modale */
+  --sl-color-overlay: rgba(0, 0, 0, 0.7);
+
+  /* Focus ring — primitivo dedicato (-300), non alias di primary-500/600:
+     serve il massimo contrasto possibile su sfondo scuro (7.18–7.90:1) */
+  --sl-color-focus-ring: var(--sl-palette-primary-300);
+
+  /* Media Viewer (Fase 7) — stessi valori FISSI di theme-light.css (vedi
+     commento lì per il rationale completo): un backdrop immersivo scuro
+     non dipende dal tema dell'app. In Dark coincidono già con
+     focus-ring/valori esistenti, ma restano token dedicati (non alias)
+     per lo stesso motivo per cui --sl-color-primary-text non è un alias
+     "a volte" di primary-600: un componente non deve mai dover sapere se
+     il proprio token coincide per caso con un altro in un tema specifico. */
+  --sl-color-media-backdrop: var(--sl-palette-gray-950);
+  --sl-color-media-focus-ring: var(--sl-palette-primary-300);
+  --sl-color-media-bg-hover: rgba(247, 248, 250, 0.12);
+  --sl-color-media-bg-active: rgba(247, 248, 250, 0.2);
+}
+
+/**
+ * global.css
+ * -----------------------------------------------------------------------
+ * Baseline visiva di SOCIALIVE applicata sopra il reset. Usa solo token
+ * (--sl-*), mai valori hardcoded: qualunque cambiamento del design
+ * system si propaga automaticamente da qui.
+ */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--sl-font-family-base);
+  font-size: var(--sl-font-size-base);
+  line-height: var(--sl-line-height-base);
+  color: var(--sl-color-text-primary);
+  background-color: var(--sl-color-bg-canvas);
+  /* Transizione leggera solo su questa proprietà, per un cambio tema
+     percepito come morbido invece che a scatto. Non generalizzato con
+     un "transition: all" per non introdurre costi di repaint su
+     proprietà che non cambiano mai con il tema. */
+  transition: background-color var(--sl-duration-base) var(--sl-ease-standard),
+    color var(--sl-duration-base) var(--sl-ease-standard);
+}
+
+/* Focus visibile solo da tastiera (:focus-visible), non al click da
+   mouse — requisito esplicito WCAG 2.4.7 del piano di Fase 1. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--sl-radius-sm);
+}
+
+::selection {
+  background-color: var(--sl-color-primary-500);
+  color: var(--sl-color-text-inverse);
+}
+
+/* Utility per contenuti destinati solo agli screen reader
+   (es. label di icon-button, skip-link). Va nel livello globale perché
+   è trasversale a moltissimi componenti futuri, non specifica di uno. */
+.sl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Rete di sicurezza per prefers-reduced-motion.
+ * I token --sl-duration-* in motion.css sono già azzerati per chi lo
+ * richiede: questa regola è un secondo livello di difesa per eventuali
+ * animazioni che in futuro venissero scritte senza passare dai token
+ * (es. un @keyframes con durata hardcoded). Non è duplicazione della
+ * logica: è protezione contro il caso in cui la disciplina di progetto
+ * (§ regole) venga violata da un componente scritto in una fase futura.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Transizione tra pagine (Fase 9): applicata da router.js a qualunque
+ * elemento radice gli venga passato in init() — vive qui e non nel CSS
+ * di un componente perché è un concern generico del router, non di una
+ * pagina specifica (stesso principio già seguito dalla rete di
+ * sicurezza reduced-motion qui sopra). Solo opacity: nessun nuovo colore
+ * introdotto, nessuna verifica di contrasto necessaria. Rispetta
+ * prefers-reduced-motion senza bisogno di codice dedicato:
+ * --sl-duration-base è già azzerato dal token (motion.css) per chi lo
+ * richiede, e la rete di sicurezza qui sopra lo garantirebbe comunque.
+ */
+.sl-route-transition {
+  transition: opacity var(--sl-duration-base) var(--sl-ease-standard);
+}
+
+.sl-route-transition--hidden {
+  opacity: 0;
+}
+
+/*
+ * Fade-in immagini al caricamento (Fase 9, intervento 🟢 #11 —
+ * DICHIARATO in quella fase ma non applicato al codice: implementato
+ * realmente solo ora, in Fase 10, dopo che l'audit finale ha eseguito
+ * per la prima volta la suite Playwright persistita e trovato 2
+ * controlli falliti su un'assunzione mai scritta — vedi handover di
+ * Fase 10 per il dettaglio). Vive qui, non nel CSS di PostCard/
+ * profile-timeline, per lo stesso motivo già documentato sopra per
+ * .sl-route-transition: è un concern trasversale a QUALUNQUE immagine
+ * futura del progetto, applicato via classe da js/utils/imageFadeIn.js,
+ * non da un componente specifico.
+ *
+ * Nessun rischio di layout shift aggiunto: le due immagini che oggi la
+ * usano (PostCard, aspect-ratio già riservato dall'intervento #2 della
+ * stessa fase; copertina del profilo, altezza fissa in
+ * profile-timeline.css) hanno già lo spazio riservato PRIMA che questa
+ * transizione entri in gioco — qui si anima solo l'opacità, mai
+ * dimensioni/posizione.
+ *
+ * --sl-duration-slow (320ms, non -base): una rivelazione di contenuto
+ * percepibile beneficia di un ritmo leggermente più lento delle
+ * transizioni di interfaccia (overlay, route change), che restano su
+ * -base altrove nel progetto — stessa distinzione semantica già
+ * esistente nei token di motion.css, qui usata per la prima volta.
+ * Rispetta prefers-reduced-motion senza codice dedicato: la rete di
+ * sicurezza generale qui sopra azzera comunque animation/transition-
+ * duration per chi lo richiede.
+ */
+.sl-fade-in-image {
+  opacity: 0;
+  transition: opacity var(--sl-duration-slow) var(--sl-ease-standard);
+}
+
+.sl-fade-in-image--loaded {
+  opacity: 1;
+}
+
+/**
+ * button.css
+ * -----------------------------------------------------------------------
+ * Gli stati interattivi delle varianti "trasparenti" (secondary/ghost/
+ * icon) usano --sl-color-bg-hover / --sl-color-bg-active, già definiti
+ * nei file tema. La variante primary, che ha un riempimento pieno, usa
+ * invece filter: brightness(): evita di introdurre nuovi token colore
+ * solo per uno scurimento/schiarimento dell'8%, e non richiede al
+ * componente di leggere un --sl-palette-* (riservato ai file tema).
+ *
+ * Il focus visibile NON è ridefinito qui: :focus-visible è già gestito
+ * globalmente in css/base/global.css per qualunque elemento, bottoni
+ * compresi.
+ */
+
+.sl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sl-space-2);
+  padding: var(--sl-space-3) var(--sl-space-5);
+  border-radius: var(--sl-radius-full);
+  font-family: inherit;
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  line-height: var(--sl-line-height-tight);
+  white-space: nowrap;
+  transition: background-color var(--sl-duration-fast) var(--sl-ease-standard),
+    filter var(--sl-duration-fast) var(--sl-ease-standard),
+    border-color var(--sl-duration-fast) var(--sl-ease-standard);
+}
+
+.sl-button__icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.sl-button__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* Primary — riempimento pieno, testo inverso (verificato 6.13:1) */
+.sl-button--primary {
+  background-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+.sl-button--primary:hover {
+  filter: brightness(1.08);
+}
+.sl-button--primary:active {
+  filter: brightness(0.92);
+}
+
+/* Secondary — contornato, sulla superficie */
+.sl-button--secondary {
+  background-color: var(--sl-color-bg-surface);
+  color: var(--sl-color-text-primary);
+  border: 1px solid var(--sl-color-border-strong);
+}
+.sl-button--secondary:hover {
+  background-color: var(--sl-color-bg-hover);
+}
+.sl-button--secondary:active {
+  background-color: var(--sl-color-bg-active);
+}
+
+/* Ghost — nessun riempimento a riposo */
+.sl-button--ghost {
+  background-color: transparent;
+  color: var(--sl-color-text-primary);
+}
+.sl-button--ghost:hover {
+  background-color: var(--sl-color-bg-hover);
+}
+.sl-button--ghost:active {
+  background-color: var(--sl-color-bg-active);
+}
+
+/* Icon — solo icona, forma quadrata con angoli pieni (cerchio) */
+.sl-button--icon {
+  padding: var(--sl-space-2);
+  min-width: var(--sl-space-10);
+  min-height: var(--sl-space-10);
+  background-color: transparent;
+  color: var(--sl-color-text-primary);
+}
+.sl-button--icon:hover {
+  background-color: var(--sl-color-bg-hover);
+}
+.sl-button--icon:active {
+  background-color: var(--sl-color-bg-active);
+}
+
+.sl-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* BUG REALE CORRETTO (profilo Oversharing, "Chi può commentare"): stesso
+   pattern già trovato e corretto più volte altrove nel progetto
+   (post-card.css, timeline.css, media-viewer.css, profile-timeline.css)
+   — .sl-button imposta "display: inline-flex" fin dalla regola base,
+   quindi una dichiarazione d'autore batte sempre lo stile UA di
+   [hidden], indipendentemente dalla specificità. Nessun consumer
+   precedente aveva mai nascosto un Button col solo attributo nativo
+   "hidden" (i casi precedenti nascondevano sempre un contenitore
+   attorno al bottone, mai il bottone stesso) — corretto qui, alla
+   radice, perché riguarda Button.js in generale, non un solo consumer. */
+.sl-button[hidden] {
+  display: none;
+}
+
+/**
+ * disk-compare.css
+ * -----------------------------------------------------------------------
+ * Stile del renderer "disk-compare" (scenario "HDD vs SSD", area Computer
+ * Essentials). Possiede il layout della pagina, la barra dei passaggi, la
+ * griglia logica dei cluster e la scena 3D (.sl-disk-scene*); superfici,
+ * pulsanti e badge sono i componenti esistenti (Card, Button, Badge).
+ *
+ * LAYOUT (da 1100px, LIM e desktop): riga 1 = animazione | griglia dei
+ * cluster; riga 2 = legenda dei file | spiegazione con i comandi
+ * Procedi / Ripristina / Ricomincia. Sotto i 1100px diventa una colonna
+ * nell'ordine animazione, griglia, legenda, spiegazione e comandi: con la
+ * Sidebar da 240px, a 768-1024px la colonna della griglia scenderebbe
+ * sotto i 250px e i 12 settori da 2×2 cluster non entrerebbero senza
+ * rimpicciolire i cluster oltre la leggibilità (verificato dai test). Nessuna larghezza fissa oltre
+ * a quelle intrinseche della scena (300px).
+ *
+ * COLORI — token già verificati del Design System per interfaccia, testo
+ * e bordi (text-primary/-secondary su bg-surface, border-strong 3.91:1
+ * Light / 4.36:1 Dark, primary-600 + text-inverse 6.13:1). Nuovi
+ * accostamenti verificati numericamente per questo scenario (luminanza
+ * relativa WCAG):
+ *   - numeri sui file: bianco su blu #2f5fd0 5.72:1, su rosso #c9372e
+ *     5.16:1, su verde #1b7a49 5.35:1 (il verde iniziale #1f8a52 dava
+ *     4.36:1 e fu scurito); #1a1c21 su giallo #e8b800 9.16:1; sulle trame
+ *     più scure: rosso/accento 7.29:1, verde/accento 9.96:1, giallo con
+ *     linee #bf9500 6.10:1 (le linee sono sottili: il numero resta
+ *     leggibile). Il colore NON è l'unico segnale: ogni file ha anche
+ *     trama e numero d'ordine; i cluster liberi sono tratteggiati.
+ *   - le superfici della scena (piatto metallico, scheda) sono fisse nei
+ *     due temi: sono oggetti fisici, non superfici dell'interfaccia.
+ *
+ * ANIMAZIONI — durate scalate dalla variabile --k (velocità e movimento
+ * ridotto, scritta dal renderer sulla radice). La rete di sicurezza
+ * prefers-reduced-motion di global.css azzera comunque transizioni e
+ * animazioni; la rotazione del piatto è fermata anche da qui.
+ *
+ * Regola "[hidden]" ridichiarata dove la classe impone un proprio
+ * display (stesso bug pattern già corretto più volte nel progetto).
+ */
+
+.sl-disk-compare {
+  --k: 1;
+  max-width: 1120px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sl-space-5);
+}
+
+.sl-disk-compare [hidden],
+.sl-disk-compare .sl-button[hidden] {
+  display: none;
+}
+
+/* --- Intestazione e impostazioni --------------------------------------- */
+
+.sl-disk-compare__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sl-space-4);
+}
+
+.sl-disk-compare__title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__title {
+  font-size: var(--sl-font-size-2xl);
+  font-weight: var(--sl-font-weight-bold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__toolbar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sl-disk-compare__toolbar-buttons {
+  display: flex;
+  gap: var(--sl-space-1);
+}
+
+.sl-disk-compare__toolbar-buttons .sl-button__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.sl-button.sl-disk-compare__settings-trigger,
+.sl-button.sl-disk-compare__info-trigger {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.sl-disk-compare__settings-panel {
+  position: absolute;
+  top: calc(100% + var(--sl-space-2));
+  right: 0;
+  z-index: 5;
+  min-width: 260px;
+  padding: var(--sl-space-4);
+  background-color: var(--sl-color-bg-elevated);
+  border: 1px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-lg);
+  box-shadow: var(--sl-shadow-2);
+}
+
+.sl-disk-compare__speed-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.sl-disk-compare__speed-legend {
+  padding: 0;
+  margin-bottom: var(--sl-space-3);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__speed-options {
+  display: flex;
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__speed-chip {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.sl-disk-compare__speed-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sl-disk-compare__speed-label {
+  min-width: 64px;
+  padding: var(--sl-space-2) var(--sl-space-4);
+  border: 1px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  background-color: var(--sl-color-bg-surface);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  color: var(--sl-color-text-primary);
+  text-align: center;
+  transition: background-color var(--sl-duration-fast) var(--sl-ease-standard);
+}
+
+.sl-disk-compare__speed-chip:hover .sl-disk-compare__speed-label {
+  background-color: var(--sl-color-bg-hover);
+}
+
+.sl-disk-compare__speed-input:checked + .sl-disk-compare__speed-label {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+
+.sl-disk-compare__speed-input:focus-visible + .sl-disk-compare__speed-label {
+  outline: 2px solid var(--sl-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.sl-disk-compare__info {
+  padding: var(--sl-space-4);
+  background-color: var(--sl-color-info-bg-subtle);
+  color: var(--sl-color-info-text);
+  border-radius: var(--sl-radius-md);
+  font-size: var(--sl-font-size-sm);
+  line-height: var(--sl-line-height-relaxed);
+}
+
+/* --- Selettore scenario ---------------------------------------------------- */
+
+.sl-disk-compare__selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+}
+
+.sl-button.sl-disk-compare__scenario-button {
+  min-height: 44px;
+}
+
+.sl-button.sl-disk-compare__scenario-button[aria-pressed="true"] {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+
+/* --- Barra dei passaggi ------------------------------------------------------ */
+
+.sl-disk-compare__stepper {
+  padding: var(--sl-space-4);
+  background-color: var(--sl-color-bg-surface);
+  border: 1px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-lg);
+}
+
+.sl-disk-compare__counter {
+  margin-bottom: var(--sl-space-2);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+}
+
+/* position: relative sul contenitore E sul passaggio: il testo ".sl-visually-hidden"
+   dei passaggi bloccati/completati è position:absolute e, senza un antenato
+   posizionato, finirebbe ancorato alla pagina allargandone lo scorrimento
+   orizzontale (bug trovato dai test a 375/768/1024px). */
+.sl-disk-compare__steps {
+  position: relative;
+  display: flex;
+  gap: var(--sl-space-2);
+  overflow-x: auto;
+  padding-bottom: var(--sl-space-2);
+  scroll-snap-type: x proximity;
+}
+
+.sl-disk-compare__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-2);
+  min-width: 132px;
+  min-height: 56px;
+  padding: var(--sl-space-2) var(--sl-space-3);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-md);
+  color: var(--sl-color-text-primary);
+  font-size: var(--sl-font-size-sm);
+  text-align: left;
+  scroll-snap-align: start;
+}
+
+.sl-disk-compare__step:hover:not([aria-disabled="true"]) {
+  background-color: var(--sl-color-bg-hover);
+}
+
+.sl-disk-compare__step b {
+  margin-right: var(--sl-space-1);
+}
+
+/* Corrente: pieno e in grassetto. Raggiunto: spunta in cerchio. Bloccato:
+   bordo tratteggiato + lucchetto + testo "bloccato" per gli screen reader. */
+.sl-disk-compare__step--current {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-disk-compare__step--current:hover {
+  background-color: var(--sl-color-primary-600);
+}
+
+.sl-disk-compare__step--locked {
+  border-style: dashed;
+  color: var(--sl-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.sl-disk-compare__step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--sl-radius-full);
+}
+
+.sl-disk-compare__step-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sl-disk-compare__step--done .sl-disk-compare__step-icon {
+  background-color: var(--sl-color-success-text);
+  border-color: var(--sl-color-success-text);
+  color: var(--sl-color-bg-surface);
+}
+
+/* --- Palcoscenico ------------------------------------------------------------- */
+
+.sl-disk-compare__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "scene grid"
+    "files explain";
+  gap: var(--sl-space-4);
+  align-items: start;
+}
+
+.sl-disk-compare__panel--scene { grid-area: scene; }
+.sl-disk-compare__panel--grid { grid-area: grid; }
+.sl-disk-compare__panel--files { grid-area: files; }
+.sl-disk-compare__panel--explain { grid-area: explain; }
+
+.sl-disk-compare__panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .sl-disk-compare__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "scene" "grid" "files" "explain";
+  }
+}
+
+.sl-disk-compare__card-title {
+  margin-bottom: var(--sl-space-3);
+  font-size: var(--sl-font-size-md);
+  font-weight: var(--sl-font-weight-semibold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+  margin-bottom: var(--sl-space-2);
+}
+
+.sl-disk-compare__mode {
+  padding: var(--sl-space-1) var(--sl-space-3);
+  border: 1.5px dashed var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__mode.is-on {
+  border-style: solid;
+  border-color: var(--sl-color-primary-600);
+  background-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-disk-compare__mode-text {
+  min-height: 1.4em;
+  margin-bottom: var(--sl-space-2);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__caption {
+  min-height: 1.4em;
+  margin-top: var(--sl-space-2);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+  text-align: center;
+}
+
+.sl-disk-compare__caption--left {
+  display: block;
+  margin: 0;
+  text-align: left;
+}
+
+.sl-disk-compare__hint {
+  margin-top: var(--sl-space-1);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+  text-align: center;
+}
+
+/* Scena cliccabile solo a passaggio concluso (is-ready): zoom manuale. */
+.sl-disk-compare__scene {
+  border-radius: var(--sl-radius-md);
+  cursor: default;
+}
+
+.sl-disk-compare__scene.is-ready {
+  cursor: zoom-in;
+}
+
+.sl-disk-compare[data-zoomed="true"] .sl-disk-compare__scene.is-ready {
+  cursor: zoom-out;
+}
+
+/* --- Griglia logica ------------------------------------------------------------- */
+
+.sl-disk-compare__gridwrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sl-space-1) var(--sl-space-2);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__col-labels {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sl-space-2);
+  text-align: center;
+}
+
+.sl-disk-compare__row-labels {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__row-labels span {
+  display: flex;
+  align-items: center;
+}
+
+.sl-disk-compare__cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__sector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px;
+  padding: var(--sl-space-1);
+  border: 1.5px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-sm);
+}
+
+.sl-disk-compare__sector.is-current {
+  border-color: var(--sl-color-primary-600);
+  outline: 2px solid var(--sl-color-primary-600);
+}
+
+.sl-disk-compare__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--sl-font-size-xs);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-disk-compare__cell--free {
+  border: 2px dashed var(--sl-color-border-strong);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__cell.is-selected {
+  outline: 3px solid var(--sl-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.sl-disk-compare__cells--mini {
+  gap: 3px;
+}
+
+.sl-disk-compare__cells--mini .sl-disk-compare__sector {
+  padding: 2px;
+  gap: 1px;
+  border-width: 1px;
+}
+
+.sl-disk-compare__cells--mini .sl-disk-compare__cell {
+  aspect-ratio: 1;
+  border-width: 1px;
+  font-size: 0;
+}
+
+.sl-disk-compare__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sl-space-4);
+  margin-top: var(--sl-space-3);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: var(--sl-space-1);
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+.sl-disk-compare__swatch--big {
+  width: 26px;
+  height: 26px;
+  margin-right: 0;
+  flex: none;
+  border-radius: 6px;
+}
+
+.sl-disk-compare__swatch--free {
+  border: 2px dashed var(--sl-color-border-strong);
+}
+
+.sl-disk-compare__note {
+  margin-top: var(--sl-space-2);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sl-space-2);
+}
+
+.sl-disk-compare__strip .sl-disk-compare__tile {
+  width: 40px;
+  aspect-ratio: 1;
+  font-size: var(--sl-font-size-sm);
+}
+
+.sl-disk-compare__strip.is-joined {
+  gap: 0;
+}
+
+.sl-disk-compare__strip.is-joined .sl-disk-compare__tile {
+  border-radius: 0;
+}
+
+.sl-disk-compare__rebuilt {
+  margin-left: var(--sl-space-3);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-bold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__strip[hidden],
+.sl-disk-compare__note[hidden] {
+  display: none;
+}
+
+/* --- Legenda dei file, spiegazione e comandi -------------------------------------- */
+
+.sl-disk-compare__files {
+  display: grid;
+  gap: var(--sl-space-3);
+}
+
+.sl-disk-compare__files li {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-3);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__fragmented {
+  font-weight: var(--sl-font-weight-bold);
+  color: var(--sl-color-success-text);
+}
+
+.sl-disk-compare__text {
+  min-height: 6.5em;
+  font-size: var(--sl-font-size-md);
+  line-height: var(--sl-line-height-relaxed);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+  margin-top: var(--sl-space-3);
+}
+
+.sl-disk-compare__actions .sl-button {
+  min-height: 48px;
+}
+
+/* --- Confronto finale --------------------------------------------------------------- */
+
+.sl-disk-compare__compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sl-space-3);
+}
+
+.sl-disk-compare__compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sl-space-4);
+}
+
+@media (max-width: 719px) {
+  .sl-disk-compare__compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sl-disk-compare__compare-grid .sl-card {
+  display: grid;
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 7px;
+  background-color: var(--sl-color-border-subtle);
+}
+
+.sl-disk-compare__bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-color: var(--sl-color-primary-600);
+}
+
+.sl-disk-compare__time {
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__table {
+  width: 100%;
+  font-size: var(--sl-font-size-sm);
+}
+
+.sl-disk-compare__table th,
+.sl-disk-compare__table td {
+  padding: var(--sl-space-2);
+  border-bottom: 1px solid var(--sl-color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+  color: var(--sl-color-text-primary);
+}
+
+/* --- Scena 3D ---------------------------------------------------------------------------- */
+
+.sl-disk-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  overflow: hidden;
+  perspective: 900px;
+  border-radius: var(--sl-radius-md);
+  background: radial-gradient(var(--sl-color-border-subtle), transparent 72%);
+}
+
+.sl-disk-scene--sm {
+  height: 230px;
+}
+
+.sl-disk-scene__cam {
+  transform-style: preserve-3d;
+  transition: transform calc(1s * var(--k, 1)) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.sl-disk-scene__cam--fast {
+  transition-duration: calc(0.5s * var(--k, 1));
+}
+
+.sl-disk-scene__cam.is-instant {
+  transition: none;
+}
+
+.sl-disk-scene__plate {
+  position: relative;
+  flex: none;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+}
+
+.sl-disk-scene__plate svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sl-disk-scene__rim {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background-color: #2c3038;
+}
+
+.sl-disk-scene__sector {
+  cursor: inherit;
+}
+
+.sl-disk-scene__spin {
+  pointer-events: none;
+  transform-origin: 130px 130px;
+  animation: sl-disk-spin calc(2.4s * var(--k, 1)) linear infinite;
+}
+
+@keyframes sl-disk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sl-disk-scene__arm,
+.sl-disk-scene__tip {
+  pointer-events: none;
+  transition: transform calc(0.7s * var(--k, 1)) ease;
+}
+
+.sl-disk-scene__lens {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.sl-disk-scene__lens.is-on {
+  opacity: 1;
+}
+
+.sl-disk-scene__lens-box {
+  stroke: #3951e0;
+  stroke-dasharray: 3 2;
+}
+
+.sl-disk-scene__lens-cell {
+  stroke: #555555;
+  stroke-width: 0.6;
+}
+
+.sl-disk-scene__lens-cell.is-free {
+  stroke-dasharray: 2 1.5;
+}
+
+.sl-disk-scene__lens-cell.is-hl {
+  stroke: #3951e0;
+  stroke-width: 2;
+}
+
+.sl-disk-scene__flash-cell {
+  stroke: #d5d9e0;
+  stroke-width: 0.5;
+}
+
+.sl-disk-scene__flash-cell.is-free {
+  stroke-dasharray: 2 1.5;
+}
+
+.sl-disk-scene__flash-cell.is-hl {
+  stroke: #7fe3ff;
+  stroke-width: 2;
+}
+
+.sl-disk-scene__trace {
+  fill: none;
+  stroke: #d9b84a;
+  stroke-width: 1.6;
+  opacity: 0.5;
+}
+
+.sl-disk-scene__trace.is-on {
+  stroke: #7fe3ff;
+  stroke-dasharray: 5 4;
+  opacity: 1;
+  animation: sl-disk-flow calc(0.5s * var(--k, 1)) linear infinite;
+}
+
+@keyframes sl-disk-flow {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+.sl-disk-scene__lens-note {
+  position: absolute;
+  top: var(--sl-space-2);
+  left: var(--sl-space-2);
+  right: var(--sl-space-2);
+  padding: var(--sl-space-1) var(--sl-space-2);
+  border: 1px dashed var(--sl-color-primary-600);
+  border-radius: var(--sl-radius-sm);
+  background-color: var(--sl-color-bg-surface);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-primary);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.sl-disk-scene__lens-note.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-disk-scene__spin,
+  .sl-disk-scene__trace.is-on {
+    animation: none;
+  }
+}
+
+/**
+ * home-network.css
+ * -----------------------------------------------------------------------
+ * Stile del renderer "home-network" (scenario "La rete di casa"). Header,
+ * selettore, barra dei passaggi e pannelli sono quelli già condivisi
+ * (disk-compare.css, classi sl-disk-compare__*): qui solo la scena 4D, la
+ * scheda di dettaglio frontale, la legenda e la finestra di dialogo del
+ * componente.
+ *
+ * STAGE SCURO PROPRIO (palette della slide di riferimento, leggibile in
+ * Light e Dark): contrasti verificati numericamente su #12162a → #0b0e1a:
+ * testo #e8ecf8 ≥ 15:1, testo secondario #a9b3cc ≥ 9:1, linee/icone
+ * #ff9f43 #3ddc97 #4dd0e1 #a78bfa #f5f7ff ≥ 7:1; i 4 colori del tesseratto
+ * (token --sl-color-*-500, già usati altrove) ≥ 4,16:1 su questo sfondo.
+ * La codifica cromatica NON è l'unico segnale: etichette, icone di forma
+ * diversa e stili di linea (continuo = cavo, puntinato = Wi-Fi,
+ * tratteggiato = DHCP) — vedi legenda.
+ *
+ * Stati dinamici (is-active, is-dim, lit-*, is-hit, is-selected,
+ * is-clickable) SEMPRE scoped sotto .sl-home-network: nessuna regola
+ * globale (es. .is-dim) che possa toccare altri scenari.
+ *
+ * Mobile: griglie con colonna minmax(0,1fr) e min-width:0 sui figli (nessun
+ * min-content che allarghi la pagina); stage con proporzioni verticali sotto
+ * la larghezza reale di 560px (la mappa ha un secondo layout, vedi scena).
+ * Movimento ridotto: durate azzerate dalla rete di sicurezza di global.css;
+ * le animazioni locali sono comunque disattivate qui.
+ */
+
+.sl-home-network { min-width: 0; }
+.sl-home-network__path, .sl-home-network__intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sl-space-5); }
+.sl-home-network__path[hidden], .sl-home-network__intro[hidden] { display: none; }
+.sl-home-network__path > *, .sl-home-network__intro > * { min-width: 0; }
+.sl-home-network__main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--sl-space-4); align-items: start; }
+@media (max-width: 1099px) { .sl-home-network__main { grid-template-columns: minmax(0, 1fr); } }
+.sl-home-network__col { display: grid; gap: var(--sl-space-4); min-width: 0; }
+.sl-home-network__col > * { min-width: 0; }
+.sl-home-network .sl-disk-compare__selector { flex-wrap: wrap; }
+.sl-home-network .sl-disk-compare__steps { overflow-x: auto; position: relative; }
+.sl-home-network .sl-disk-compare__step { position: relative; }
+.sl-home-network .sl-disk-compare__panel { overflow-wrap: break-word; }
+
+.sl-home-network__picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sl-space-4); }
+.sl-home-network__pick { display: grid; gap: 6px; text-align: left; padding: var(--sl-space-5); min-height: 44px; background: var(--sl-color-bg-surface); border: 1.5px solid var(--sl-color-border-strong); border-radius: var(--sl-radius-lg); }
+.sl-home-network__pick:hover { background: var(--sl-color-bg-hover); }
+.sl-home-network__pick i { font-style: normal; font-weight: var(--sl-font-weight-bold); font-size: var(--sl-font-size-xs); letter-spacing: 0.06em; color: var(--sl-color-primary-text); }
+.sl-home-network__pick b { font-size: var(--sl-font-size-lg); }
+.sl-home-network__pick span { color: var(--sl-color-text-secondary); font-size: var(--sl-font-size-sm); }
+.sl-home-network__note { margin-top: 8px; color: var(--sl-color-text-secondary); font-size: var(--sl-font-size-sm); line-height: 1.5; }
+.sl-home-network__cap { min-height: 2.6em; margin-top: 8px; font-size: var(--sl-font-size-sm); color: var(--sl-color-text-secondary); text-align: center; }
+.sl-home-network__hint { margin-top: 4px; text-align: center; font-size: var(--sl-font-size-sm); font-weight: var(--sl-font-weight-semibold); color: var(--sl-color-primary-text); }
+.sl-home-network__hint[hidden] { display: none; }
+.sl-home-network__actions { display: flex; gap: var(--sl-space-2); flex-wrap: wrap; margin-top: var(--sl-space-4); }
+.sl-home-network__actions .sl-button { min-height: 48px; }
+
+/* ===== stage 4D ===== */
+.sl-home-network__stage { position: relative; aspect-ratio: 1000 / 640; overflow: hidden; border-radius: var(--sl-radius-lg); perspective: 1500px; perspective-origin: 50% 50%;
+  background: radial-gradient(120% 90% at 50% 20%, #12162a, #0b0e1a); --k: 1; }
+.sl-home-network__stage--narrow { aspect-ratio: 600 / 700; }
+.sl-home-network__cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+.sl-home-network__bg { position: absolute; left: -30%; top: -10%; width: 160%; height: 130%; transform: translateZ(-110px); opacity: 0.55; pointer-events: none;
+  background-image: radial-gradient(circle, #2a3158 1.4px, transparent 1.6px); background-size: 34px 34px; }
+.sl-home-network__svg { position: absolute; left: 0; top: 0; overflow: visible; max-width: none; }
+.sl-home-network__svg text { font-family: var(--sl-font-family-base); }
+.sl-home-network__lbl { fill: #e8ecf8; font-size: 22px; font-weight: 700; text-anchor: middle; }
+.sl-home-network__sub { fill: #a9b3cc; font-size: 17px; text-anchor: middle; }
+.sl-home-network__panel-title { fill: #f5f7ff; font-size: 20px; font-weight: 700; }
+.sl-home-network__svg [data-anchor="start"] { text-anchor: start; }
+.sl-home-network__svg [data-anchor="end"] { text-anchor: end; }
+.sl-home-network__stage--narrow .sl-home-network__sub { display: none; }
+.sl-home-network__bd { font-size: 19px; font-weight: 700; text-anchor: middle; fill: #a9b3cc; }
+.sl-home-network__bd--ok { fill: #7fe3b4; } .sl-home-network__bd--warn { fill: #f5cb6b; } .sl-home-network__bd--info { fill: #4dd0e1; } .sl-home-network__bd--no { fill: #f3a39c; }
+.sl-home-network__region { fill: rgba(167, 139, 250, 0.05); stroke: #a78bfa; stroke-width: 2; stroke-dasharray: 10 8; opacity: 0.55; transition: opacity calc(0.5s * var(--k)); }
+.sl-home-network__region--lan { fill: rgba(255, 159, 67, 0.03); stroke: #ff9f43; }
+.sl-home-network .is-active > .sl-home-network__region { opacity: 1; }
+.sl-home-network__zone { fill: #a78bfa; font-size: 19px; font-weight: 700; letter-spacing: 0.08em; }
+.sl-home-network__zone--lan { fill: #ff9f43; }
+.sl-home-network__tag rect { fill: #0b0e1a; stroke: #e8ecf8; stroke-width: 1.5; }
+.sl-home-network__tag text { fill: #e8ecf8; font-size: 17px; font-weight: 700; text-anchor: middle; }
+.sl-home-network__link { fill: none; stroke: #6b7499; stroke-width: 3; stroke-linecap: round; transition: stroke calc(0.4s * var(--k)), opacity calc(0.4s * var(--k)); }
+.sl-home-network__link--net { stroke: #7a6bb5; stroke-width: 2; }
+.sl-home-network__link--wifi { stroke-dasharray: 2 9; }
+.sl-home-network .lit-lan { stroke: #ff9f43; stroke-width: 4.5; }
+.sl-home-network .lit-wan { stroke: #3ddc97; stroke-width: 5; }
+.sl-home-network .lit-wifi { stroke: #3ddc97; stroke-width: 5; stroke-dasharray: 2 9; }
+.sl-home-network .lit-dhcp { stroke: #4dd0e1; stroke-width: 4; stroke-dasharray: 10 8; }
+.sl-home-network .is-flash { animation: sl-home-network-flash calc(0.9s * var(--k)) ease; }
+@keyframes sl-home-network-flash { 0% { stroke: #fff; stroke-width: 9; } 100% { } }
+.sl-home-network__node { transition: opacity calc(0.4s * var(--k)), filter calc(0.4s * var(--k)); }
+.sl-home-network__disc { fill: #171c33; stroke-width: 3; transition: stroke-width calc(0.3s * var(--k)); }
+.sl-home-network__node--violet .sl-home-network__disc { stroke: #a78bfa; } .sl-home-network__node--white .sl-home-network__disc { stroke: #f5f7ff; }
+.sl-home-network__node--orange .sl-home-network__disc { stroke: #ff9f43; } .sl-home-network__node--green .sl-home-network__disc { stroke: #3ddc97; }
+.sl-home-network__ico { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sl-home-network__ico--wifi { stroke: #3ddc97; stroke-width: 2; }
+.sl-home-network__ap-dot { fill: #3ddc97; }
+.sl-home-network__node--violet .sl-home-network__ico { stroke: #a78bfa; } .sl-home-network__node--white .sl-home-network__ico { stroke: #f5f7ff; }
+.sl-home-network__node--orange .sl-home-network__ico { stroke: #ff9f43; } .sl-home-network__node--green .sl-home-network__ico { stroke: #3ddc97; }
+.sl-home-network .is-active.sl-home-network__node { filter: drop-shadow(0 0 10px rgba(245, 247, 255, 0.55)); }
+.sl-home-network .is-active.sl-home-network__node .sl-home-network__disc { stroke-width: 5; }
+.sl-home-network .is-active.sl-home-network__node--orange { filter: drop-shadow(0 0 10px #ff9f43); }
+.sl-home-network .is-active.sl-home-network__node--green { filter: drop-shadow(0 0 10px #3ddc97); }
+.sl-home-network .is-active.sl-home-network__node--violet { filter: drop-shadow(0 0 10px #a78bfa); }
+.sl-home-network .is-seek .sl-home-network__disc { stroke-dasharray: 7 6; }
+.sl-home-network .is-dim { opacity: 0.3 !important; }
+.sl-home-network__panel { fill: rgba(245, 247, 255, 0.04); stroke: #f5f7ff; stroke-width: 2.5; transition: opacity calc(0.4s * var(--k)); }
+.sl-home-network__intern { stroke: #8d96b8; stroke-width: 2; stroke-dasharray: 6 6; }
+.sl-home-network__chip { transition: opacity calc(0.4s * var(--k)), filter calc(0.4s * var(--k)); }
+.sl-home-network__chip rect { stroke-width: 2.5; }
+.sl-home-network__chip--cyan rect { fill: #10303a; stroke: #4dd0e1; } .sl-home-network__chip--green rect { fill: #10301f; stroke: #3ddc97; }
+.sl-home-network__chip text { font-size: 20px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.sl-home-network__chip--cyan text { fill: #4dd0e1; } .sl-home-network__chip--green text { fill: #3ddc97; }
+.sl-home-network .is-active.sl-home-network__chip, .sl-home-network .is-hit.sl-home-network__chip { filter: drop-shadow(0 0 10px currentColor); }
+.sl-home-network .is-active.sl-home-network__chip--cyan { color: #4dd0e1; } .sl-home-network .is-active.sl-home-network__chip--green, .sl-home-network .is-hit.sl-home-network__chip--green { color: #3ddc97; }
+.sl-home-network .is-active.sl-home-network__chip rect, .sl-home-network .is-hit.sl-home-network__chip rect { fill: #1d4a58; }
+.sl-home-network .is-active.sl-home-network__chip--green rect, .sl-home-network .is-hit.sl-home-network__chip--green rect { fill: #1b5a3a; }
+.sl-home-network__hop circle { fill: #171c33; stroke: #a78bfa; stroke-width: 2.5; }
+.sl-home-network__trail { fill: none; stroke-width: 4; stroke-linecap: round; opacity: 0.9; }
+.sl-home-network__pkt circle { fill: #151a30; stroke-width: 3.4; }
+.sl-home-network__pkt text { fill: #f5f7ff; font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.sl-home-network__tok { fill: none; stroke-width: 3.6; stroke-linecap: round; }
+.sl-home-network__tok__edge { fill: none; stroke-width: 3.6; stroke-linecap: round; }
+.sl-home-network__tokl { fill: #f5f7ff; font-size: 19px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #0b0e1a; stroke-width: 5px; }
+.sl-home-network__msg circle { fill: #4dd0e1; stroke: #0b0e1a; stroke-width: 2; }
+.sl-home-network__msg text { fill: #0b0e1a; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.sl-home-network__ripple { fill: none; stroke: #fff; stroke-width: 3; animation: sl-home-network-ripple calc(0.9s * var(--k)) ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes sl-home-network-ripple { from { opacity: 0.9; transform: scale(0.4); } to { opacity: 0; transform: scale(2.2); } }
+
+/* componenti cliccabili a passaggio concluso */
+.sl-home-network .is-clickable { cursor: pointer; }
+.sl-home-network .is-clickable:hover .sl-home-network__disc, .sl-home-network .is-clickable:focus-visible .sl-home-network__disc { stroke-width: 5.5; stroke: #fff; }
+.sl-home-network .is-clickable.sl-home-network__chip:hover rect, .sl-home-network .is-clickable.sl-home-network__chip:focus-visible rect { stroke: #fff; }
+.sl-home-network .is-clickable:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.sl-home-network .is-selected.sl-home-network__node { filter: drop-shadow(0 0 14px #fff); }
+.sl-home-network .is-selected .sl-home-network__disc { stroke: #fff; stroke-width: 6; }
+
+/* finestra di dialogo del componente, SOPRA la scena */
+.sl-home-network__dialog { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: var(--sl-space-3); background: rgba(8, 10, 20, 0.55); }
+.sl-home-network__dialog[hidden] { display: none; }
+.sl-home-network__dialog-panel { width: min(100%, 420px); max-height: 100%; min-height: 0; display: flex; flex-direction: column; gap: var(--sl-space-3); padding: var(--sl-space-4); overflow: hidden; background: var(--sl-color-bg-elevated); color: var(--sl-color-text-primary); border: 1px solid var(--sl-color-border-strong); border-radius: var(--sl-radius-lg); box-shadow: var(--sl-shadow-3); }
+.sl-home-network__dialog-title { font-size: var(--sl-font-size-lg); font-family: Georgia, "Times New Roman", serif; }
+.sl-home-network__dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 6px; font-size: var(--sl-font-size-sm); line-height: 1.55; }
+.sl-home-network__dialog-body h4 { margin-top: 4px; font-size: var(--sl-font-size-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sl-color-text-secondary); }
+.sl-home-network__dialog-body dl { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 4px 12px; }
+.sl-home-network__dialog-body dt { color: var(--sl-color-text-secondary); }
+.sl-home-network__dialog-body dd { margin: 0; font-weight: var(--sl-font-weight-semibold); overflow-wrap: anywhere; }
+.sl-home-network__dialog-panel .sl-button { flex: none; width: 100%; min-height: 48px; justify-content: center; }
+@media (max-width: 420px) { .sl-home-network__dialog-body dl { grid-template-columns: minmax(0, 1fr); } }
+
+/* legenda */
+.sl-home-network__legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px 16px; margin-top: var(--sl-space-3); font-size: var(--sl-font-size-xs); color: var(--sl-color-text-secondary); }
+.sl-home-network__legend li { display: flex; align-items: center; gap: 8px; }
+.sl-home-network__swatch { flex: none; width: 46px; height: 12px; border-radius: 6px; background: #0b0e1a; position: relative; }
+.sl-home-network__swatch::after { content: ""; position: absolute; left: 4px; right: 4px; top: 4px; height: 4px; border-top: 4px solid var(--sw, #fff); border-radius: 2px; }
+.sl-home-network__swatch--lan { --sw: #ff9f43; } .sl-home-network__swatch--wan { --sw: #3ddc97; } .sl-home-network__swatch--net { --sw: #a78bfa; } .sl-home-network__swatch--white { --sw: #f5f7ff; }
+.sl-home-network__swatch--wifi { --sw: #3ddc97; } .sl-home-network__swatch--wifi::after { border-top-style: dotted; }
+.sl-home-network__swatch--dhcp { --sw: #4dd0e1; } .sl-home-network__swatch--dhcp::after { border-top-style: dashed; }
+
+/* scheda di dettaglio frontale */
+.sl-home-network__detail table { width: 100%; border-collapse: collapse; font-size: var(--sl-font-size-sm); margin-top: 6px; }
+.sl-home-network__detail th, .sl-home-network__detail td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--sl-color-border-subtle); vertical-align: top; overflow-wrap: break-word; }
+.sl-home-network__mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--sl-font-size-xs); }
+.sl-home-network__detail ol { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.sl-home-network__detail ol li { display: flex; gap: 10px; padding: 8px; border: 1.5px solid var(--sl-color-border-subtle); border-radius: 10px; opacity: 0.55; }
+.sl-home-network__detail ol li.is-on { opacity: 1; border-color: var(--sl-color-primary-600); background: var(--sl-color-bg-hover); }
+.sl-home-network__detail .is-new td, .sl-home-network__detail .is-new th { background: var(--sl-color-success-bg-subtle); }
+.sl-home-network__detail .is-hit td { background: var(--sl-color-success-bg-subtle); font-weight: var(--sl-font-weight-bold); }
+.sl-home-network__ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; text-align: center; margin: 6px 0; }
+.sl-home-network__ba div { padding: 8px; border-radius: 10px; border: 1.5px solid var(--sl-color-border-strong); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--sl-font-size-xs); overflow-wrap: anywhere; }
+.sl-home-network__ba small { display: block; font-family: var(--sl-font-family-base); color: var(--sl-color-text-secondary); margin-bottom: 2px; }
+.sl-home-network__closing { margin-top: 10px; font-style: italic; font-family: Georgia, "Times New Roman", serif; line-height: 1.5; }
+@media (max-width: 420px) { .sl-home-network__ba { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sl-home-network .is-flash, .sl-home-network__ripple { animation: none; } }
+
+:root{--mm-bez:#2a2f3a;--mm-back:#161a22;--mm-scr:#cfd6e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{padding:var(--sl-space-4);background:var(--sl-color-bg-canvas);overflow-x:clip}
+.mm{--k:1}
+.mm-top{display:flex;gap:var(--sl-space-3);align-items:center;flex-wrap:wrap;font-size:var(--sl-font-size-sm);color:var(--sl-color-text-secondary)}
+.mm-top .sl-button{min-height:44px}
+.mm-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--sl-space-4);align-items:start}
+@media(max-width:820px){.mm-stage{grid-template-columns:minmax(0,1fr)}}
+.mm-panel{background:var(--sl-color-bg-surface);border:1px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-lg);padding:var(--sl-space-4);min-width:0;display:flex;flex-direction:column;gap:var(--sl-space-3)}
+.mm-panel h2{font-size:var(--sl-font-size-md)}
+.mm-panel p{line-height:1.55;font-size:var(--sl-font-size-sm)}
+.mm-scroll{overflow-x:auto}.mm-wide{min-width:560px}
+.mm-persp{perspective:900px}.mm-cam{position:relative;transform-style:preserve-3d}
+.mm-front,.mm-back,.mm-svg{display:block;width:100%;height:auto}.mm-back{position:absolute;inset:0}
+.mm-scene{min-height:200px}.mm-cap{text-align:center;font-size:var(--sl-font-size-sm);color:var(--sl-color-text-secondary);min-height:2.6em;margin-top:var(--sl-space-2)}
+.mm-ctl{display:flex;gap:var(--sl-space-2);flex-wrap:wrap;align-items:center;min-height:44px}
+.mm-ctl .sl-button{min-height:44px}
+.pulse{animation:mmp calc(1.2s*var(--k)) ease-in-out infinite}@keyframes mmp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--sl-color-primary-500) 35%,transparent)}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;outline:3px solid var(--sl-color-primary-500)}}
+svg text{font-family:inherit;fill:var(--sl-color-text-primary)}
+.st{font-size:5px;text-anchor:middle}.lb{font-size:7px;text-anchor:middle;font-weight:700}.sm{font-size:5.5px;text-anchor:middle}.big{font-size:14px;text-anchor:middle;font-weight:700;fill:#1a1c21}
+.sg{stroke:var(--sl-color-bg-surface);stroke-width:.4}.s0{fill:var(--sl-color-primary-600)}.s1{fill:var(--sl-color-warning-500)}
+.ref{stroke:var(--sl-color-text-secondary);stroke-dasharray:3 3;stroke-width:.5;fill:none}
+.cut{stroke:#c62828;stroke-width:1;stroke-dasharray:3 2;animation:mmp2 calc(1s*var(--k)) linear infinite}@keyframes mmp2{to{stroke-dashoffset:-5}}
+.mon{position:relative;width:min(100%,480px);margin:0 auto;border:6px solid var(--mm-bez);border-radius:8px;background:#0b0e14;aspect-ratio:16/9;overflow:hidden;box-shadow:0 14px 24px rgba(0,0,0,.28)}
+.mon canvas,.mon .zw{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zw{transition:none}.zw canvas{image-rendering:pixelated}
+.gridov{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.55) 1px,transparent 1px);background-size:calc(100%/48) calc(100%/27);opacity:0}
+.hl{position:absolute;width:calc(100%/48);height:calc(100%/27);outline:.6px solid #ffd54a;background:rgba(255,213,74,.25)}
+.pwr{position:absolute;right:8px;bottom:8px;z-index:2}
+.px3{width:min(100%,360px);margin:0 auto;display:block}
+.rgb{display:grid;grid-template-columns:auto 1fr auto;gap:var(--sl-space-2) var(--sl-space-3);align-items:center}
+.rgb label{font-weight:700;min-width:5.5em}.rgb input{width:100%;min-height:32px}.rgb output{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:var(--sl-font-size-xs);padding:4px 10px;border:1.5px solid var(--sl-color-border-strong);border-radius:99px}
+.chip.on{background:var(--sl-color-primary-600);color:var(--sl-color-text-inverse);border-color:var(--sl-color-primary-600);font-weight:700}
+.sw{width:100%;height:56px;border-radius:var(--sl-radius-md);border:1px solid var(--sl-color-border-strong)}
+.row5{display:flex;gap:10px;min-width:640px}.row5>div{flex:1;text-align:center;font-size:var(--sl-font-size-xs)}
+.row5 canvas{width:100%;aspect-ratio:16/9;display:block;border:3px solid var(--mm-bez);border-radius:4px;image-rendering:pixelated}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.two canvas{width:100%;aspect-ratio:16/9;display:block;border:4px solid var(--mm-bez);border-radius:6px;background:#000}
+table.mm-t{width:100%;border-collapse:collapse;font-size:var(--sl-font-size-xs);margin-top:8px}.mm-t th,.mm-t td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--sl-color-border-subtle)}
+details.mm-notes{background:var(--sl-color-bg-surface);border:1px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-lg);padding:var(--sl-space-3) var(--sl-space-4);margin-top:var(--sl-space-4)}
+details.mm-notes summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.mm-notes h3{font-size:var(--sl-font-size-sm);margin:12px 0 4px}.mm-notes ul{list-style:disc;padding-left:20px;font-size:var(--sl-font-size-sm);line-height:1.55}
+.new{font-size:10px;background:var(--sl-color-success-bg-subtle);color:var(--sl-color-success-text);padding:2px 8px;border-radius:99px;font-weight:700;margin-left:6px}
+.cat{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cat>div{border:1px solid var(--sl-color-border-strong);border-radius:var(--sl-radius-md);padding:8px 12px;font-size:var(--sl-font-size-sm);min-width:150px}
+[data-theme=dark]{--mm-bez:#a3abbd;--mm-back:#707a8f}
+.mm-rel{position:relative}
+.mm-hot{cursor:pointer;outline:none}.mm-hot:hover,.mm-hot:focus-visible{filter:drop-shadow(0 0 5px var(--sl-color-primary-500))}
+.mon.mm-hot:hover,.mon.mm-hot:focus-visible{outline:3px solid var(--sl-color-primary-500);filter:none}
+.mm-busy .mm-hot{cursor:default;pointer-events:none}.mm-busy .mm-hot:hover{filter:none}
+.mm-hint{text-align:center;font-size:var(--sl-font-size-sm);font-weight:600;color:var(--sl-color-primary-text);min-height:1.4em}
+button.chip{font:inherit;color:inherit;background:none;cursor:pointer;min-height:44px;padding:0 14px}button.chip:disabled{opacity:.5;cursor:not-allowed}
+.big{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const __M={};
+const m_dom = (function(){
+/**
+ * dom.js
+ * -----------------------------------------------------------------------
+ * Helper minimale per la creazione di nodi DOM nei componenti factory.
+ * Senza questo helper, ogni componente ripeterebbe la stessa sequenza
+ * createElement + classList.add + setAttribute (violazione DRY, come da
+ * regola esplicita di progetto). Ogni componente in js/components/
+ * dipende da questo file, non il contrario.
+ */
+
+/**
+ * @param {string} tag
+ * @param {{ classNames?: string|string[], attrs?: Record<string, string|boolean>, dataset?: Record<string,string>, text?: string }} [options]
+ * @param {Node[]} [children]
+ */
+function createElement(tag, options = {}, children = []) {
+  const el = document.createElement(tag);
+  const { classNames, attrs, dataset, text } = options;
+
+  if (classNames) {
+    (Array.isArray(classNames) ? classNames : [classNames])
+      .filter(Boolean)
+      .forEach((cls) => el.classList.add(cls));
+  }
+
+  if (attrs) {
+    Object.entries(attrs).forEach(([key, value]) => {
+      if (value === false || value === null || value === undefined) return;
+      el.setAttribute(key, value === true ? "" : value);
+    });
+  }
+
+  if (dataset) {
+    Object.entries(dataset).forEach(([key, value]) => {
+      el.dataset[key] = value;
+    });
+  }
+
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+
+  children.filter(Boolean).forEach((child) => el.appendChild(child));
+
+  return el;
+}
+
+/** Rimuove tutti i figli di un nodo senza passare da innerHTML. */
+function clearChildren(el) {
+  while (el.firstChild) {
+    el.removeChild(el.firstChild);
+  }
+}
+
+return {createElement, clearChildren};
+})();
+const m_svg = (function(){
+/**
+ * svg.js
+ * -----------------------------------------------------------------------
+ * Costruttore condiviso di un nodo SVG con il namespace corretto
+ * (createElementNS, non createElement: gli elementi SVG richiedono il
+ * proprio namespace per essere renderizzati come tali —
+ * document.createElement produrrebbe un elemento HTML anonimo, non un
+ * vero nodo SVG, e il browser non lo disegnerebbe). Estratto in Fase 9
+ * perché la stessa identica funzione viveva duplicata in tre componenti
+ * (Loader.js, PostCard.js, MediaViewer.js) — stesso principio DRY già
+ * seguito per focusTrap.js (Fase 2), dateFormat.js (Fase 6) e
+ * fallbackMessage.js (Fase 9, stesso step).
+ *
+ * Resta un'utility minima, non un builder di icone: costruisce UN nodo
+ * SVG con i propri attributi, non un albero. Ogni componente continua a
+ * comporre i propri nodi con appendChild espliciti, esattamente come
+ * faceva prima — questo intervento elimina la duplicazione della
+ * funzione, non introduce una nuova astrazione più ampia (es. un
+ * parametro "children" come quello di createElement in dom.js): sarebbe
+ * un secondo intervento distinto (ridurre il boilerplate ai call site),
+ * da valutare separatamente se un giorno servisse davvero (YAGNI).
+ *
+ * Prerequisito ancora assente per l'icon sprite (assets/icons/icons.svg,
+ * debito tecnico noto da Fase 2): quando lo sprite esisterà, le funzioni
+ * che oggi chiamano svgNode per costruire icone verranno sostituite con
+ * <use href="#icon-...">, e questo file potrà restringersi o sparire —
+ * nel frattempo riduce da tre a un solo punto la funzione da mantenere.
+ *
+ * @param {string} tag es. "svg", "path", "circle", "rect", "line"
+ * @param {Record<string, string>} attrs attributi impostati via setAttribute
+ * @returns {SVGElement}
+ */
+function svgNode(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+  return el;
+}
+
+return {svgNode};
+})();
+const m_settingsIcon = (function(){
+const {svgNode} = m_svg;
+/**
+ * settingsIcon.js
+ * -----------------------------------------------------------------------
+ * Icona "ingranaggio a corona" per i bottoni Impostazioni, condivisa da
+ * Oversharing (profileTimelineRenderer.js, dove nacque) e dallo scenario
+ * "Viaggio dei dati" (packetJourneyRenderer.js). Nessuna dipendenza dallo
+ * sprite (assets/icons/icons.svg), ancora assente (debito tecnico noto).
+ *
+ * UN SOLO TRACCIATO PIENO CON FORO — la corona di 8 denti trapezoidali e il
+ * foro centrale sono un unico <path> con fill-rule "evenodd". È la forma
+ * giusta per il contesto in cui l'icona vive: button.css imposta
+ * fill:currentColor sugli svg dei bottoni, quindi un ingranaggio disegnato
+ * "a contorno" (anello + denti separati, la versione precedente) si
+ * riempiva e si leggeva come un sole. Un solido con il foro invece si
+ * legge come ingranaggio, con qualunque riempimento. Gli spigoli sono
+ * arrotondati da un tratto dello stesso colore (stroke-linejoin round),
+ * quindi i raggi sono ridotti di mezzo spessore.
+ *
+ * Il tracciato si calcola una volta al caricamento del modulo: i parametri
+ * (denti, raggi, larghezze angolari) sono leggibili e ritoccabili qui,
+ * invece di un `d` di decine di coordinate scritte a mano.
+ *
+ * @returns {SVGElement}
+ */
+
+
+
+const CENTER = 12;
+const TEETH = 8;
+const TIP_RADIUS = 10.4;
+const ROOT_RADIUS = 7.9;
+const TIP_HALF_ANGLE = 9; // gradi, metà larghezza del dente in punta
+const ROOT_HALF_ANGLE = 14.5; // gradi, metà larghezza del dente alla base
+const HOLE_RADIUS = 3.3;
+
+function point(radius, degrees) {
+  const rad = (degrees * Math.PI) / 180;
+  return `${(CENTER + radius * Math.cos(rad)).toFixed(2)} ${(CENTER + radius * Math.sin(rad)).toFixed(2)}`;
+}
+
+function buildGearPath() {
+  const step = 360 / TEETH;
+  let d = "";
+  for (let i = 0; i < TEETH; i += 1) {
+    const angle = i * step - 90; // il primo dente guarda in alto
+    d += `${i === 0 ? "M" : "L"}${point(ROOT_RADIUS, angle - ROOT_HALF_ANGLE)}`;
+    d += `L${point(TIP_RADIUS, angle - TIP_HALF_ANGLE)}L${point(TIP_RADIUS, angle + TIP_HALF_ANGLE)}`;
+    d += `L${point(ROOT_RADIUS, angle + ROOT_HALF_ANGLE)}`;
+    // arco lungo il cerchio di base fino all'inizio del dente successivo
+    d += `A${ROOT_RADIUS} ${ROOT_RADIUS} 0 0 1 ${point(ROOT_RADIUS, angle + step - ROOT_HALF_ANGLE)}`;
+  }
+  d += "Z";
+  // foro centrale: due semicerchi, "evenodd" lo scava
+  d += `M${CENTER + HOLE_RADIUS} ${CENTER}`;
+  d += `A${HOLE_RADIUS} ${HOLE_RADIUS} 0 1 0 ${CENTER - HOLE_RADIUS} ${CENTER}`;
+  d += `A${HOLE_RADIUS} ${HOLE_RADIUS} 0 1 0 ${CENTER + HOLE_RADIUS} ${CENTER}Z`;
+  return d;
+}
+
+const GEAR_PATH = buildGearPath();
+
+function buildSettingsIcon() {
+  const svg = svgNode("svg", { viewBox: "0 0 24 24" });
+  svg.appendChild(
+    svgNode("path", {
+      d: GEAR_PATH,
+      "fill-rule": "evenodd",
+      fill: "currentColor",
+      stroke: "currentColor",
+      "stroke-width": "1",
+      "stroke-linejoin": "round",
+    })
+  );
+  return svg;
+}
+
+return {buildSettingsIcon};
+})();
+const m_stateIcons = (function(){
+const {svgNode} = m_svg;
+/**
+ * stateIcons.js
+ * -----------------------------------------------------------------------
+ * Icone dei controlli di scenario condivise da HDD vs SSD
+ * (diskCompareRenderer.js, dove nacquero come funzioni locali) e da
+ * "Dispositivi di input e output" (ioDevicesRenderer.js) — estratte al
+ * secondo consumo reale, stesso principio di svg.js e settingsIcon.js.
+ * Nessuno sprite (assets/icons/icons.svg ancora assente, debito noto).
+ *
+ *   buildInfoIcon()        cerchio con "i" (bottone Informazioni)
+ *   buildStateIcon(kind)   "done" = spunta, altro = lucchetto (barra dei
+ *                          passaggi: stato non affidato al solo colore)
+ */
+
+
+
+function buildInfoIcon() {
+  const svg = svgNode("svg", { viewBox: "0 0 24 24", fill: "none" });
+  svg.appendChild(svgNode("circle", { cx: "12", cy: "12", r: "9", stroke: "currentColor", "stroke-width": "1.6", fill: "none" }));
+  svg.appendChild(svgNode("path", { d: "M12 11v6M12 7.5v.5", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", fill: "none" }));
+  return svg;
+}
+
+function buildStateIcon(kind) {
+  const svg = svgNode("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true" });
+  const attrs = { stroke: "currentColor", "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" };
+  if (kind === "done") {
+    svg.appendChild(svgNode("path", { ...attrs, d: "M5 12l5 5 9-10", "stroke-width": "3" }));
+  } else {
+    svg.appendChild(svgNode("rect", { ...attrs, x: "5", y: "11", width: "14", height: "9", rx: "2", "stroke-width": "2.4" }));
+    svg.appendChild(svgNode("path", { ...attrs, d: "M8 11V8a4 4 0 0 1 8 0v3", "stroke-width": "2.4" }));
+  }
+  return svg;
+}
+
+return {buildInfoIcon, buildStateIcon};
+})();
+const m_Button = (function(){
+const {createElement} = m_dom;
+/**
+ * Button.js
+ * -----------------------------------------------------------------------
+ * Azione cliccabile. Varianti: primary, secondary, ghost, icon.
+ *
+ * Emette "sl:click" (invece di lasciare che i consumer ascoltino il
+ * "click" nativo) per due motivi: uniformità del vocabolario di eventi
+ * usato in tutto il Design System (§3 naming, "sl:nome-evento"), e per
+ * poter allegare un detail strutturato (qui: la variante) senza che il
+ * consumer debba leggerlo dal DOM.
+ *
+ * Interfaccia: create(props) → { element, update(props), destroy() }
+ *
+ * Estensioni Fase 2 / Step 6 (per le azioni di PostCard — like/commenta/
+ * condividi, icona+contatore su variante "ghost"):
+ *   - prop "pressed" {boolean} opzionale: quando definita, riflette il
+ *     pattern ARIA "toggle button" (aria-pressed="true|false"). Quando
+ *     omessa (default, tutti i consumer esistenti), l'attributo non
+ *     viene nemmeno scritto: zero cambi di comportamento per Modal/
+ *     style-guide, che non la passano. Il COLORE dello stato "premuto"
+ *     non è opinione di Button (che resta generico, riusabile per
+ *     qualunque toggle futuro, non solo "mi piace") — è responsabilità
+ *     del consumer tramite una propria classe modificatrice aggiunta
+ *     sull'elemento restituito, stesso pattern già usato da AppHeader
+ *     su Input (".sl-app-header__search-field").
+ *   - "ariaLabel" ora si applica a QUALUNQUE variante, non solo "icon":
+ *     serve quando la label VISIBILE (es. un contatore numerico, "128")
+ *     non è di per sé un nome accessibile sufficiente ("128, pulsante"
+ *     non comunica l'azione). Prima di questa estensione ariaLabel era
+ *     ignorata fuori dalla variante icon — nessun consumer esistente la
+ *     passava in quel caso, quindi l'aggiunta è additiva.
+ */
+
+
+
+const VARIANTS = ["primary", "secondary", "ghost", "icon"];
+
+function resolveVariant(variant) {
+  return VARIANTS.includes(variant) ? variant : "primary";
+}
+
+function render(el, props) {
+  const { label, variant, disabled, icon, ariaLabel, pressed } = props;
+  const safeVariant = resolveVariant(variant);
+
+  // BUG TROVATO in Fase 2 / Step 6 (Playwright, durante il test di
+  // PostCard): "el.className = ..." sovrascriveva l'INTERO attributo
+  // class ad ogni render, cancellando qualunque classe aggiunta
+  // dall'esterno sull'elemento restituito (pattern già usato altrove,
+  // es. AppHeader su Input: ".sl-app-header__search-field") non appena
+  // il consumer richiamava update(). Mai emerso prima perché nessun
+  // consumer esistente (Modal: closeButton/cancelButton/confirmButton)
+  // aggiungeva classi extra E chiamava update() sulla stessa istanza.
+  // Fix: gestire SOLO le classi di cui Button è proprietario (base +
+  // variante) con classList.add/remove, lasciando intatta qualunque
+  // altra classe presente sull'elemento.
+  el.classList.add("sl-button");
+  VARIANTS.forEach((v) => el.classList.remove(`sl-button--${v}`));
+  el.classList.add(`sl-button--${safeVariant}`);
+
+  el.disabled = Boolean(disabled);
+  el.setAttribute("aria-disabled", String(Boolean(disabled)));
+
+  if (typeof pressed === "boolean") {
+    el.setAttribute("aria-pressed", String(pressed));
+  } else {
+    el.removeAttribute("aria-pressed");
+  }
+
+  while (el.firstChild) el.removeChild(el.firstChild);
+  el.removeAttribute("aria-label");
+
+  if (icon) {
+    const iconWrapper = createElement("span", {
+      classNames: "sl-button__icon",
+      attrs: { "aria-hidden": "true" },
+    });
+    iconWrapper.appendChild(icon.cloneNode(true));
+    el.appendChild(iconWrapper);
+  }
+
+  if (safeVariant === "icon") {
+    // Bottone icona-solo: nessuna label visibile, nome accessibile obbligatorio.
+    const accessibleName = ariaLabel || label;
+    if (accessibleName) el.setAttribute("aria-label", accessibleName);
+  } else if (label) {
+    el.appendChild(createElement("span", { classNames: "sl-button__label", text: label }));
+    // Variante con label visibile: ariaLabel resta opzionale e, se
+    // presente, SOVRASCRIVE il nome accessibile che il browser
+    // deriverebbe altrimenti dal testo visibile (vedi rationale sopra).
+    if (ariaLabel) el.setAttribute("aria-label", ariaLabel);
+  }
+}
+
+function create(props = {}) {
+  const element = createElement("button", { attrs: { type: props.type || "button" } });
+  render(element, props);
+
+  element.addEventListener("click", () => {
+    if (element.disabled) return;
+    element.dispatchEvent(
+      new CustomEvent("sl:click", {
+        bubbles: true,
+        detail: { variant: resolveVariant(props.variant) },
+      })
+    );
+  });
+
+  function update(nextProps) {
+    props = { ...props, ...nextProps };
+    render(element, props);
+  }
+
+  function destroy() {
+    element.remove();
+  }
+
+  return { element, update, destroy };
+}
+
+return {create};
+})();
+const m_homeNetworkDialog = (function(){
+const {createElement, clearChildren} = m_dom;
+const {create: createButton} = m_Button;
+/**
+ * homeNetworkDialog.js
+ * -----------------------------------------------------------------------
+ * Finestra di dialogo SOPRA LA SCENA con la scheda di un componente:
+ * "Che cos'è", "Cosa fa" e i dati della scena (indirizzi IP, MAC, tabella
+ * di inoltro, voce NAT...) disponibili al passaggio concluso. Un tasto
+ * "Chiudi e continua" la chiude: poi si può scegliere un altro componente
+ * o proseguire con i passaggi.
+ *
+ * Non è un Modal.js (che copre l'intera pagina con overlay e focus trap):
+ * qui si copre solo lo stage e si lasciano usabili la barra dei passaggi
+ * e i controlli — stessa distinzione di funzione già motivata per
+ * ProfileMenu e MediaViewer. Per questo role="dialog" con
+ * aria-modal="false".
+ *
+ * Accessibilità: nome (aria-labelledby sul titolo), focus spostato sul
+ * tasto di chiusura all'apertura e RIPORTATO sul componente scelto alla
+ * chiusura, Esc chiude, clic sullo sfondo chiude, il contenuto scorre se
+ * lo stage è basso (mobile). Il listener di Esc è su document SOLO finché è aperta. Il tasto di chiusura riusa Button.
+ *
+ * Interfaccia: createComponentDialog({ labels }) →
+ *   { element, open({ component, facts, returnFocus, onClose }), close(), isOpen(), destroy() }
+ */
+
+
+
+
+let counter = 0;
+
+function createComponentDialog({ labels }) {
+  counter += 1;
+  const titleId = `sl-home-network-dialog-${counter}`;
+  const closeButton = createButton({ variant: "primary", label: labels.dialogClose });
+  const title = createElement("h3", { classNames: "sl-home-network__dialog-title", attrs: { id: titleId } });
+  const body = createElement("div", { classNames: "sl-home-network__dialog-body" });
+  const panel = createElement(
+    "div",
+    { classNames: "sl-home-network__dialog-panel", attrs: { role: "dialog", "aria-modal": "false", "aria-labelledby": titleId, tabindex: "-1" } },
+    [title, body, closeButton.element]
+  );
+  const element = createElement("div", { classNames: "sl-home-network__dialog" }, [panel]);
+  element.hidden = true;
+
+  let current = null;
+
+  function close() {
+    if (!current) return;
+    const { returnFocus, onClose } = current;
+    current = null;
+    document.removeEventListener("keydown", handleKeydown);
+    element.hidden = true;
+    clearChildren(body);
+    if (returnFocus && typeof returnFocus.focus === "function") returnFocus.focus({ preventScroll: true });
+    if (onClose) onClose();
+  }
+
+  function open({ component, facts, returnFocus, onClose }) {
+    if (current) close();
+    current = { returnFocus, onClose };
+    title.textContent = component.title;
+    clearChildren(body);
+    body.appendChild(createElement("h4", { text: labels.dialogWhat }));
+    body.appendChild(createElement("p", { text: component.what }));
+    body.appendChild(createElement("h4", { text: labels.dialogDoes }));
+    body.appendChild(createElement("p", { text: component.does }));
+    if (facts.length > 0) {
+      body.appendChild(createElement("h4", { text: labels.dialogFacts }));
+      body.appendChild(
+        createElement(
+          "dl",
+          {},
+          facts.flatMap((f) => [createElement("dt", { text: f.label }), createElement("dd", { text: f.value, classNames: /\d{2}-\d{2}-|\d+\.\d+\.\d+\.\d+|^\d+$/.test(f.value) ? "sl-home-network__mono" : "" })])
+        )
+      );
+    }
+    element.hidden = false;
+    document.addEventListener("keydown", handleKeydown);
+    body.scrollTop = 0;
+    closeButton.element.focus({ preventScroll: true });
+  }
+
+  function handleKeydown(event) {
+    if (event.key === "Escape" && current) close();
+  }
+  function handleBackdrop(event) {
+    if (event.target === element) close();
+  }
+  closeButton.element.addEventListener("sl:click", close);
+  element.addEventListener("click", handleBackdrop);
+
+  return {
+    element,
+    open,
+    close,
+    isOpen: () => current !== null,
+    destroy() {
+      closeButton.element.removeEventListener("sl:click", close);
+      document.removeEventListener("keydown", handleKeydown);
+      element.removeEventListener("click", handleBackdrop);
+      closeButton.destroy();
+      element.remove();
+    },
+  };
+}
+
+return {createComponentDialog};
+})();
+const m_StepFlow = (function(){
+const {createElement, clearChildren} = m_dom;
+const {create: createButton} = m_Button;
+const {buildSettingsIcon} = m_settingsIcon;
+const {buildStateIcon} = m_stateIcons;
+/**
+ * StepFlow.js
+ * -----------------------------------------------------------------------
+ * Logica condivisa degli scenari "a passaggi": barra dei passaggi con
+ * sblocco progressivo, comandi Prosegui / Rivedi / Ricomincia e ingranaggio
+ * della velocità (0.5x / 1x / 2x). Estratta da diskCompareRenderer.js e
+ * ioDevicesRenderer.js, che oggi la ripetono quasi identica (~100 righe
+ * ciascuno): questo è il terzo consumatore reale, il momento giusto per
+ * estrarla (regola di progetto: si estrae al secondo/terzo uso reale).
+ *
+ * NESSUNA MIGRAZIONE degli scenari esistenti: HDD vs SSD e Dispositivi di
+ * input e output continuano a usare il proprio codice, invariato e
+ * funzionante. Il componente produce lo STESSO markup e le STESSE classi
+ * `sl-disk-compare__*` (prefisso configurabile con `classPrefix`), così il
+ * CSS esistente vale senza duplicare una riga. Migrarli in futuro sarà
+ * una sostituzione meccanica, da fare uno scenario per volta con la
+ * relativa suite di test.
+ *
+ * REGOLE DI BASE (identiche a quelle già in uso):
+ *   - all'avvio è raggiungibile solo il passaggio 1;
+ *   - un passaggio si sblocca quando il precedente è COMPLETATO
+ *     naturalmente (complete()); interromperlo (interrupt(), un altro
+ *     passaggio, Rivedi, Ricomincia) non lo completa mai;
+ *   - i passaggi già completati restano selezionabili;
+ *   - Rivedi riproduce il passaggio corrente senza cancellare lo storico;
+ *   - Prosegui è disabilitato durante l'animazione, se il passaggio
+ *     corrente non è completato, se è l'ultimo o se il successivo è
+ *     bloccato;
+ *   - Ricomincia azzera lo storico (il consumatore chiama reset()).
+ *
+ * BLOCCHI IMPOSTI DAL CONSUMATORE (`lockedSteps`): un elenco di indici che
+ * restano bloccati qualunque sia lo storico. Le regole specifiche di un
+ * singolo scenario (es. "i passaggi 3 e 4 si sbloccano solo scegliendo una
+ * modalità") vivono nel renderer di quello scenario e arrivano qui come
+ * semplice dato: il componente non le conosce. clearDone(indici) permette
+ * al consumatore di dimenticare il completamento di passaggi richiusi.
+ *
+ * Il componente NON esegue animazioni: il consumatore avvia la propria
+ * run, chiama begin(i) all'inizio e complete(i) alla fine naturale. La
+ * velocità è un moltiplicatore globale letto con getSpeed() (da passare a
+ * createMotion in utils/animationTimeline.js).
+ *
+ * Interfaccia (estesa rispetto al solito create/update/destroy, perché le
+ * tre parti vanno posizionate in punti diversi della pagina):
+ *   create(props) → {
+ *     element,   <nav> con contatore e barra dei passaggi
+ *     actions,   <div> con Prosegui / Rivedi / Ricomincia
+ *     settings,  <div> con l'ingranaggio e il pannello velocità
+ *     toolbarButtons, <div> dei pulsanti della barra (per aggiungerne altri)
+ *     update(props), begin(i), complete(i), interrupt(), reset(),
+ *     clearDone(indices), getState(), getSpeed(), destroy()
+ *   }
+ *
+ * Props:
+ *   - steps         {Array<{ title: string }>}   richiesto
+ *   - labels        {object} testi (tutti da JSON): stepperAria,
+ *     stepCounter ("Passaggio {n} di {total}"), stepLocked, stepLockedSr,
+ *     stepDone, settings, speedGroup, proceedBusy, next, replay, restart
+ *   - speeds        {Array<{ value: number, label: string }>}
+ *   - defaultSpeed  {number} default: 1
+ *   - lockedSteps   {number[]} default: []
+ *   - classPrefix   {string} default: "sl-disk-compare"
+ *
+ * Eventi emessi su `element` (bubbling):
+ *   - sl:step-select   detail: { index }   click su un passaggio sbloccato
+ *   - sl:step-proceed  detail: { index }   Prosegui (index = corrente + 1)
+ *   - sl:step-replay   detail: { index }   Rivedi (index = corrente)
+ *   - sl:step-restart  detail: {}          Ricomincia
+ *   - sl:speed-change  detail: { speed }   cambio velocità
+ */
+
+
+
+
+
+
+const DEFAULT_PREFIX = "sl-disk-compare";
+let instanceCounter = 0;
+
+function fill(template, values) {
+  return String(template || "").replace(/\{(\w+)\}/g, (_, key) => (key in values ? values[key] : ""));
+}
+
+function create(props = {}) {
+  const instanceId = `sl-step-flow-${(instanceCounter += 1)}`;
+  const ui = (name) => `${props.classPrefix || DEFAULT_PREFIX}__${name}`;
+  const components = [];
+  const make = (component) => {
+    components.push(component);
+    return component;
+  };
+
+  // --- Stato ------------------------------------------------------------------
+  let cur = 0;
+  let done = new Set();
+  let playing = false;
+  let speed = props.defaultSpeed ?? 1;
+  let settingsOpen = false;
+  let destroyed = false;
+
+  const steps = () => props.steps || [];
+  const L = () => props.labels || {};
+  const locked = (i) => (props.lockedSteps || []).includes(i);
+
+  // --- Barra dei passaggi -------------------------------------------------------
+  const counter = createElement("p", { classNames: ui("counter") });
+  const stepList = createElement("ol", { classNames: ui("steps") });
+  const element = createElement("nav", { classNames: ui("stepper") }, [counter, stepList]);
+
+  // --- Comandi ----------------------------------------------------------------
+  const proceedButton = make(createButton({ variant: "primary", label: L().next }));
+  const replayButton = make(createButton({ variant: "secondary", label: L().replay }));
+  const restartButton = make(createButton({ variant: "secondary", label: L().restart }));
+  const actions = createElement("div", { classNames: ui("actions") }, [
+    proceedButton.element,
+    replayButton.element,
+    restartButton.element,
+  ]);
+
+  // --- Ingranaggio e velocità -----------------------------------------------------
+  const settingsButton = make(createButton({ variant: "icon", ariaLabel: L().settings, icon: buildSettingsIcon() }));
+  settingsButton.element.classList.add(ui("settings-trigger"));
+  settingsButton.element.title = L().settings || "";
+  settingsButton.element.setAttribute("aria-haspopup", "true");
+  settingsButton.element.setAttribute("aria-expanded", "false");
+  settingsButton.element.setAttribute("aria-controls", `${instanceId}-settings`);
+
+  const speedOptions = (props.speeds || []).map((option) => {
+    const input = createElement("input", {
+      classNames: ui("speed-input"),
+      attrs: { type: "radio", name: `${instanceId}-speed`, value: String(option.value) },
+    });
+    input.checked = option.value === speed;
+    const chip = createElement("label", { classNames: ui("speed-chip") }, [
+      input,
+      createElement("span", { classNames: ui("speed-label"), text: option.label }),
+    ]);
+    return { input, chip, value: option.value };
+  });
+  const speedGroup = createElement("fieldset", { classNames: ui("speed-group") }, [
+    createElement("legend", { classNames: ui("speed-legend"), text: L().speedGroup || "" }),
+    createElement("div", { classNames: ui("speed-options") }, speedOptions.map((o) => o.chip)),
+  ]);
+  const settingsPanel = createElement("div", { classNames: ui("settings-panel"), attrs: { id: `${instanceId}-settings` } }, [
+    speedGroup,
+  ]);
+  settingsPanel.hidden = true;
+  const settings = createElement("div", { classNames: ui("toolbar") }, [
+    createElement("div", { classNames: ui("toolbar-buttons") }, [settingsButton.element]),
+    settingsPanel,
+  ]);
+
+  // --- Rendering -------------------------------------------------------------------
+  function statusOf(i) {
+    if (locked(i)) return "locked";
+    if (i === cur) return "current";
+    if (done.has(i)) return "done";
+    return i === 0 || done.has(i - 1) ? "open" : "locked";
+  }
+
+  function render() {
+    const total = steps().length;
+    const labels = L();
+    counter.textContent = fill(labels.stepCounter, { n: cur + 1, total });
+    clearChildren(stepList);
+    steps().forEach((step, i) => {
+      const status = statusOf(i);
+      const isDone = done.has(i) && status !== "locked";
+      const badge = createElement("span", { classNames: ui("step-icon"), attrs: { "aria-hidden": "true" } });
+      if (isDone) badge.appendChild(buildStateIcon("done"));
+      else if (status === "locked") badge.appendChild(buildStateIcon("lock"));
+      const text = createElement("span", {}, [createElement("b", { text: String(i + 1) }), document.createTextNode(` ${step.title}`)]);
+      if (status === "locked") {
+        text.appendChild(createElement("span", { classNames: "sl-visually-hidden", text: `, ${labels.stepLockedSr}. ${labels.stepLocked}` }));
+      }
+      if (isDone) text.appendChild(createElement("span", { classNames: "sl-visually-hidden", text: `, ${labels.stepDone}` }));
+      const button = createElement(
+        "button",
+        {
+          classNames: [ui("step"), `${ui("step")}--${status}`, isDone ? `${ui("step")}--done` : ""],
+          attrs: {
+            type: "button",
+            "data-index": String(i),
+            ...(status === "current" ? { "aria-current": "step" } : {}),
+            ...(status === "locked" ? { "aria-disabled": "true", title: labels.stepLocked } : {}),
+          },
+        },
+        [badge, text]
+      );
+      stepList.appendChild(createElement("li", {}, [button]));
+    });
+
+    const last = cur >= total - 1;
+    const nextLocked = !last && locked(cur + 1);
+    proceedButton.update({ label: labels.next, disabled: playing || !done.has(cur) || last || nextLocked });
+    proceedButton.element.title = playing ? labels.proceedBusy || "" : nextLocked ? labels.stepLocked || "" : "";
+    replayButton.update({ label: labels.replay });
+    restartButton.update({ label: labels.restart });
+    element.dataset.step = String(cur);
+    element.dataset.animating = String(playing);
+    element.dataset.done = String(done.size);
+  }
+
+  const emit = (name, detail) => element.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+
+  // --- Eventi ----------------------------------------------------------------------
+  const onStepClick = (event) => {
+    const button = event.target.closest("button[data-index]");
+    if (!button || button.getAttribute("aria-disabled") === "true") return;
+    emit("sl:step-select", { index: Number(button.dataset.index) });
+  };
+  const onProceed = () => emit("sl:step-proceed", { index: cur + 1 });
+  const onReplay = () => emit("sl:step-replay", { index: cur });
+  const onRestart = () => emit("sl:step-restart", {});
+
+  const onDocumentClick = (event) => {
+    if (!settings.contains(event.target)) setSettingsOpen(false);
+  };
+  const onDocumentKeydown = (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    setSettingsOpen(false, true);
+  };
+  function setSettingsOpen(open, restoreFocus = false) {
+    if (open === settingsOpen) return;
+    settingsOpen = open;
+    settingsPanel.hidden = !open;
+    settingsButton.element.setAttribute("aria-expanded", String(open));
+    if (open) {
+      document.addEventListener("click", onDocumentClick);
+      document.addEventListener("keydown", onDocumentKeydown);
+    } else {
+      document.removeEventListener("click", onDocumentClick);
+      document.removeEventListener("keydown", onDocumentKeydown);
+      if (restoreFocus) settingsButton.element.focus();
+    }
+  }
+  const onSettingsToggle = () => {
+    setSettingsOpen(!settingsOpen);
+    if (settingsOpen) speedOptions.find((o) => o.input.checked)?.input.focus();
+  };
+  const speedHandlers = speedOptions.map((option) => {
+    const onChange = () => {
+      if (!option.input.checked) return;
+      speed = option.value;
+      emit("sl:speed-change", { speed });
+    };
+    option.input.addEventListener("change", onChange);
+    return { input: option.input, onChange };
+  });
+
+  stepList.addEventListener("click", onStepClick);
+  proceedButton.element.addEventListener("sl:click", onProceed);
+  replayButton.element.addEventListener("sl:click", onReplay);
+  restartButton.element.addEventListener("sl:click", onRestart);
+  settingsButton.element.addEventListener("sl:click", onSettingsToggle);
+
+  render();
+
+  // --- API per il consumatore -------------------------------------------------------
+  return {
+    element,
+    actions,
+    settings,
+    /** Contenitore dei pulsanti della barra (ingranaggio): il consumatore può aggiungerne altri. */
+    toolbarButtons: settings.querySelector(`.${ui("toolbar-buttons")}`),
+    /** Aggiorna steps / labels / lockedSteps; ridisegna. */
+    update(nextProps = {}) {
+      props = { ...props, ...nextProps };
+      render();
+    },
+    /** Il consumatore sta avviando il passaggio i. */
+    begin(i) {
+      cur = i;
+      playing = true;
+      render();
+    },
+    /** Fine NATURALE dell'animazione del passaggio i: lo completa. */
+    complete(i) {
+      playing = false;
+      done.add(i);
+      render();
+    },
+    /** Animazione interrotta: nessun completamento. */
+    interrupt() {
+      playing = false;
+      render();
+    },
+    /** Ricomincia: azzera storico e posizione. */
+    reset() {
+      cur = 0;
+      done = new Set();
+      playing = false;
+      render();
+    },
+    /** Dimentica il completamento di passaggi richiusi dal consumatore. */
+    clearDone(indices = []) {
+      indices.forEach((i) => done.delete(i));
+      render();
+    },
+    getState: () => ({ current: cur, done: [...done], playing, speed }),
+    getSpeed: () => speed,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      setSettingsOpen(false);
+      stepList.removeEventListener("click", onStepClick);
+      proceedButton.element.removeEventListener("sl:click", onProceed);
+      replayButton.element.removeEventListener("sl:click", onReplay);
+      restartButton.element.removeEventListener("sl:click", onRestart);
+      settingsButton.element.removeEventListener("sl:click", onSettingsToggle);
+      speedHandlers.forEach(({ input, onChange }) => input.removeEventListener("change", onChange));
+      components.forEach((component) => component.destroy());
+      element.remove();
+      actions.remove();
+      settings.remove();
+    },
+  };
+}
+
+return {create};
+})();
+const m_animationTimeline = (function(){
+/**
+ * animationTimeline.js
+ * -----------------------------------------------------------------------
+ * Motore di animazione a "esecuzioni" interrompibili, con un unico
+ * moltiplicatore globale del tempo. Nessuna libreria: setTimeout per le
+ * attese e requestAnimationFrame per i fotogrammi continui.
+ *
+ * Ogni passaggio animato è una funzione async che riceve una "run":
+ *   const run = motion.begin();
+ *   if (!(await run.wait(400))) return;   // false = interrotta, esci subito
+ * begin() annulla l'esecuzione precedente: le sue attese pendenti si
+ * risolvono subito con false (nessun timer orfano) e il suo codice esce
+ * senza toccare più nulla. Questo rende pulita l'interruzione (salto a un
+ * altro passaggio, Ripristina, Ricomincia, cambio scenario, destroy) e
+ * garantisce che il passaggio interrotto NON risulti completato: lo
+ * sblocco avviene solo dopo l'ultimo wait/frames che torna true.
+ *
+ * VELOCITÀ E MOVIMENTO RIDOTTO in un solo punto: factor() = (ridotto ?
+ * 0.1 : 1) / velocità. Le durate (ms) passano da qui e le animazioni CSS
+ * della scena leggono lo stesso valore dalla variabile --k, quindi la
+ * velocità cambia i tempi ma mai la sequenza né lo stato finale. Con
+ * prefers-reduced-motion i tempi si riducono drasticamente ma la
+ * sequenza resta comprensibile e "Procedi" funziona con le stesse regole.
+ * Il fattore è letto a ogni attesa: un cambio di velocità durante la
+ * simulazione vale dall'attesa successiva.
+ */
+
+function createMotion({ getSpeed = () => 1, isReduced = () => false } = {}) {
+  let current = null;
+  const factor = () => (isReduced() ? 0.1 : 1) / (getSpeed() || 1);
+
+  function makeRun() {
+    let alive = true;
+    let frameId = 0;
+    const pending = new Set();
+    const run = {
+      get alive() {
+        return alive;
+      },
+      /** Attende "ms" (scalati dal fattore). Risolve true se la run è ancora valida. */
+      wait(ms) {
+        return new Promise((resolve) => {
+          if (!alive) return resolve(false);
+          const entry = { resolve };
+          entry.timer = setTimeout(() => {
+            pending.delete(entry);
+            resolve(alive);
+          }, ms * factor());
+          pending.add(entry);
+        });
+      },
+      /** Chiama onFrame(p) con p in [0,1] per "ms" (scalati). Risolve true a fine naturale. */
+      frames(ms, onFrame) {
+        return new Promise((resolve) => {
+          if (!alive) return resolve(false);
+          const duration = ms * factor();
+          const start = performance.now();
+          const tick = (now) => {
+            if (!alive) return resolve(false);
+            const p = duration <= 0 ? 1 : Math.min(1, (now - start) / duration);
+            onFrame(p);
+            if (p < 1) frameId = requestAnimationFrame(tick);
+            else resolve(true);
+          };
+          frameId = requestAnimationFrame(tick);
+        });
+      },
+      cancel() {
+        alive = false;
+        cancelAnimationFrame(frameId);
+        pending.forEach((entry) => {
+          clearTimeout(entry.timer);
+          entry.resolve(false);
+        });
+        pending.clear();
+      },
+    };
+    return run;
+  }
+
+  return {
+    begin() {
+      if (current) current.cancel();
+      current = makeRun();
+      return current;
+    },
+    cancel() {
+      if (current) current.cancel();
+      current = null;
+    },
+    factor,
+  };
+}
+
+return {createMotion};
+})();
+__M.dom=m_dom;__M.Button=m_Button;__M.StepFlow=m_StepFlow;__M.timeline=m_animationTimeline;__M.dialog=m_homeNetworkDialog;
+
+(function(){
+const {createElement:ce}=__M.dom,{create:mkBtn}=__M.Button,{create:mkFlow}=__M.StepFlow,{createMotion}=__M.timeline;
+const E=(t,c,k,a)=>{const o={classNames:String(c||'').split(' ').filter(Boolean)};if(a)o.attrs=a;if(typeof k==='string'){o.text=k;k=[]}return ce(t,o,k||[])};
+const $=(s,r=document)=>r.querySelector(s);
+const ABORT=Symbol('abort'),NS='http://www.w3.org/2000/svg';
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,lerp=(a,b,p)=>a+(b-a)*p;
+const fmt=(n,d=2)=>n.toLocaleString('it-IT',{maximumFractionDigits:d});
+/* ---- Modello: nel codice reale sarà un modulo con test; qui già calcolato da dati ---- */
+const Model={
+ unit:(b,H=90)=>H/b,width:(a,b,H=90)=>a*H/b,ratio:(a,b)=>a/b,
+ pixels:(w,h)=>w*h,cm:i=>i*2.54,ppi:(w,h,d)=>Math.hypot(w,h)/d,
+ dims:(d,a,b)=>{const k=d/Math.hypot(a,b);return{w:a*k,h:b*k}},area:(d,a,b)=>{const m=Model.dims(d,a,b);return m.w*m.h}};
+const RES=[['SD wide',854,480],['HD',1280,720],['Full HD',1920,1080],['4K UHD',3840,2160],['8K UHD',7680,4320]];
+/* ---- Spiaggia master panoramica 21:9 (210×90): SVG originale, nessuna foto ---- */
+const ELEMS=[['palla',12],['ombrellone',33],['lettino',72],['persona',135],['aquilone',172],['barca',198]];
+const BEACH=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ee"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient></defs><rect width="210" height="52" fill="url(#sk)"/><circle cx="105" cy="14" r="7" fill="#ffd54a"/><rect y="50" width="210" height="18" fill="#1f8fc9"/><path d="M0 56q10-3 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" stroke="#bfe6fa" fill="none"/><rect y="66" width="210" height="24" fill="#f0d9a0"/><circle cx="12" cy="78" r="5.5" fill="#fff" stroke="#c62828" stroke-width="1.2"/><path d="M12 72.5v11M6.5 78h11" stroke="#c62828" stroke-width="1.2"/><path d="M33 82V58" stroke="#5d4037" stroke-width="1.5"/><path d="M19 62a14 11 0 0 1 28 0z" fill="#e53935"/><path d="M26 62a7 11 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="2"/><path d="M58 80h28l6-8M62 80v6M84 80v6" stroke="#37474f" stroke-width="1.6" fill="none"/><path d="M60 78l24-2 8-8-4-2-8 6-22 1z" fill="#fff" stroke="#37474f" stroke-width=".8"/><circle cx="135" cy="57" r="1.8" fill="#4e342e"/><rect x="133.6" y="59" width="2.8" height="6" rx="1" fill="#6a1b9a"/><path d="M172 8l6 9-6 9-6-9z" fill="#ff7043"/><path d="M172 26q-3 6 1 10t-1 10" stroke="#555" fill="none" stroke-width=".7"/><path d="M190 60h16l-4 4h-8z" fill="#5d4037"/><path d="M198 58V46l8 12z" fill="#fff" stroke="#999" stroke-width=".5"/>`;
+const IMG={m:{x0:0,w:210,n:'master 21:9'},s:{x0:25,w:160,n:'16:9'},q:{x0:45,w:120,n:'4:3'}};
+const lost=(img,W)=>{const vw=Math.min(W,img.w),v0=img.x0+(img.w-vw)/2;return ELEMS.filter(([,x])=>x>=img.x0&&x<=img.x0+img.w&&(x<v0||x>v0+vw)).map(e=>e[0])};
+const ctxt=img=>{const i=new Image();return new Promise(r=>{i.onload=()=>r(i);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(img)})};
+const rasterBeach=(pw,ph)=>ctxt(`<svg xmlns="${NS}" width="${pw}" height="${ph}" viewBox="25 0 160 90">${BEACH}</svg>`);
+/* ---- Motore: stesso createMotion dell'app reale ---- */
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');let flows=[];let cur=0;
+const motion=createMotion({getSpeed:()=>flows[0]?flows[0].getSpeed():1,isReduced:()=>reduced.matches});
+const K=()=>motion.factor(),G=async p=>{if(!(await p))throw ABORT};
+const W_=(run,ms)=>G(run.wait(ms)),T_=(run,ms,fn)=>G(run.frames(ms,p=>fn(ease(p))));
+/* ---- UI ---- */
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="beach" viewBox="0 0 210 90">${BEACH}</symbol></svg>`);
+const root=$('#root'),scene=E('div','mm-scene'),capEl=E('p','mm-cap'),ctrl=E('div','mm-ctl'),live=E('p','sl-visually-hidden',null,{role:'status','aria-live':'polite'});
+const xh=E('h2',''),xt=E('p',''),say=t=>{xt.textContent=t};
+const cap=t=>{capEl.textContent=t};
+const tpl=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content};
+function rig(vb,label,depth=true){scene.innerHTML=`<div class="mm-persp"><div class="mm-cam">${depth?[3,2,1].map(n=>`<svg class="mm-back" style="transform:translateZ(${-n*7}px)" viewBox="${vb}" aria-hidden="true"></svg>`).join(''):''}<svg class="mm-front" viewBox="${vb}" role="img" aria-label="${label}"></svg></div></div>`;
+ return{cam:$('.mm-cam',scene),front:$('.mm-front',scene),backs:[...scene.querySelectorAll('.mm-back')]}}
+const camTo=(R,ry,rx,rz,ms)=>{R.cam.style.transition=`transform ${ms*K()}ms var(--sl-ease-standard)`;R.cam.style.transform=`rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz||0}deg)`};
+const body=(x,W,H=90,r=4)=>`<rect x="${x-4}" y="-4" width="${W+8}" height="${H+8}" rx="${r}" fill="var(--mm-bez)"/><rect x="${x}" y="0" width="${W}" height="${H}" rx="1" fill="var(--mm-scr)"/>`;
+const stand=(x,W)=>`<rect x="${x+W/2-4}" y="94" width="8" height="12" fill="var(--mm-bez)"/><rect x="${x+W/2-20}" y="106" width="40" height="4" rx="2" fill="var(--mm-bez)"/>`;
+const refH=(x1,x2)=>`<path class="ref" d="M${x1} 0H${x2}M${x1} 90H${x2}"/><text class="sm" transform="translate(${x1-3} 45) rotate(-90)">altezza 90</text>`;
+function segs(W,aN,bN,kL,kS){const u=W/aN;let s='';for(let i=0;i<kL;i++)s+=`<rect class="sg s${i%2}" x="${i*u}" y="-20" width="${u}" height="8"/><text class="st" x="${i*u+u/2}" y="-23">${i+1}</text>`;
+ for(let j=0;j<kS;j++)s+=`<rect class="sg s${j%2}" x="${W+9}" y="${j*u}" width="8" height="${u}"/><text class="st" x="${W+22}" y="${j*u+u/2+1.6}">${j+1}</text>`;return s}
+const VB1='-24 -34 262 166';
+const hot=(id,label,inner)=>`<g class="mm-hot" data-mon="${id}" role="button" tabindex="0" aria-label="${label}">${inner}</g>`;
+const scr=(x,W,img=IMG.m)=>`<svg x="${x}" y="0" width="${W}" height="90" viewBox="${img.x0} 0 ${img.w} 90" preserveAspectRatio="xMidYMid slice"><use href="#beach" width="210" height="90"/></svg>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function drawProp(R,W,a,b,kL,kS){R.front.innerHTML=refH(-14,W+30)+hot(`${a}:${b}`,`Monitor ${a}:${b}: apri le informazioni`,body(0,W)+scr(0,W)+stand(0,W))+segs(W,a,b,kL,kS)+`<text class="lb" x="${W/2}" y="126">${fmt(W,1)} × 90 unità</text>`;
+ R.backs.forEach(s=>s.innerHTML=`<rect x="-4" y="-4" width="${W+8}" height="98" rx="4" fill="var(--mm-back)"/>`)}
+async function ratioGo(run,a,b,prev){const W=Model.width(a,b),R=rig(VB1,`Monitor ${a}:${b} con la spiaggia e segmenti uguali sui lati`);
+ drawProp(R,prev??W,a,b,0,0);camTo(R,-42,10,0,0);await W_(run,50);camTo(R,0,0,0,1000);await W_(run,1050);
+ if(prev!=null)await T_(run,900,p=>drawProp(R,lerp(prev,W,p),a,b,0,0));
+ const n=Math.max(a,b);for(let i=1;i<=n;i++){drawProp(R,W,a,b,Math.min(i,a),Math.min(i,b));await W_(run,a>=12?110:420)}
+ cap(`${a}:${b} — la larghezza è circa ${fmt(a/b)} volte l’altezza.`)}
+const GAP=16;
+function monImg(x,m,p){const img=m.img,W=m.W;
+ if(img.w>=W){let s=scr(x,W,img);if(!m.plain&&img.w>W)s=`<svg x="${x-(img.w-W)/2}" y="0" width="${img.w}" height="90" viewBox="${img.x0} 0 ${img.w} 90" opacity="${.3*(1-.5*p)}"><use href="#beach" width="210" height="90"/></svg>`+s+`<path class="cut" d="M${x} -6V96M${x+W} -6V96"/>`;return s}
+ const iw=img.w,ix=x+(W-iw)/2;return scr(ix,iw,img)+`<rect x="${x}" y="0" width="${(W-iw)/2}" height="90" fill="#000" opacity="${p}"/><rect x="${ix+iw}" y="0" width="${(W-iw)/2}" height="90" fill="#000" opacity="${p}"/>`}
+function drawCmp(R,mons,p){let x=0,s='';const tot=mons.reduce((t,m)=>t+m.W+GAP,-GAP);
+ mons.forEach(m=>{s+=hot(m.id,`Monitor ${m.label}: apri le informazioni`,body(x,m.W)+stand(x,m.W)+monImg(x,m,p))+`<text class="lb" x="${x+m.W/2}" y="126">${m.label}</text>`;x+=m.W+GAP});
+ R.front.setAttribute('viewBox',`-24 -14 ${tot+48} 150`);R.front.innerHTML=refH(-14,tot+14)+s}
+async function cmpGo(run,R,mons,v){cap(v.cap);await T_(run,1400,p=>drawCmp(R,mons.map(m=>({...m,img:v.img})),p));
+ const l=mons.map(m=>[m.label,lost(v.img,m.W)]).filter(e=>e[1].length).map(e=>`${e[0]}: ${e[1].join(', ')}`).join(' · ');cap(v.cap+(l?` Fuori dall’inquadratura — ${l}.`:''))}
+const MON=(a,b)=>({W:Model.width(a,b),label:`${a}:${b}`,id:`${a}:${b}`});
+/* pulsanti dei confronti: sotto i comandi di navigazione, facoltativi, mutuamente esclusivi */
+function cmpUI(mons,vars){const si=flows[cur].getState().current,btns=vars.map(v=>mkBtn({variant:'secondary',label:v.label,disabled:true}));cmdHost.replaceChildren(...btns.map(b=>b.element));
+ btns.forEach((b,i)=>b.element.addEventListener('sl:click',async()=>{btns.forEach((x,j)=>x.update({disabled:j===i}));const r=motion.begin();setBusy(true);flows[cur].begin(si);
+  try{const R=rig('0 0 1 1','Confronto tra due monitor con la stessa immagine',false);await cmpGo(r,R,mons,vars[i]);if(r.alive){flows[cur].complete(si);setBusy(false)}}catch(e){if(e!==ABORT)console.error(e)}}));
+ return{enable:()=>btns.forEach(b=>b.update({disabled:false}))}}
+const P1=[
+ {t:'Proporzione 1:1',x:'Nel formato 1:1 larghezza e altezza sono uguali: per ogni unità di larghezza c’è un’unità di altezza. Il rapporto tra i lati dello schermo si chiama proporzione (aspect ratio).',go:r=>ratioGo(r,1,1)},
+ {t:'Proporzione 4:3',x:'Nel formato 4:3 ogni 4 unità di larghezza ci sono 3 unità di altezza: la larghezza è circa 1,33 volte l’altezza. Era il formato dei vecchi monitor e televisori.',go:r=>ratioGo(r,4,3,90)},
+ {t:'Proporzione 16:9',x:'Il formato 16:9 indica che per ogni 16 unità di larghezza ci sono 9 unità di altezza. È il formato panoramico più diffuso nei televisori e nei monitor moderni. Quando immagine e schermo hanno proporzioni diverse, l’immagine viene ritagliata oppure compaiono bande nere: non viene mai deformata.',
+  go:async r=>{const ui=cmpUI([MON(4,3),MON(16,9)],[{label:'Immagine 16:9',img:IMG.s,cap:'Un’immagine 16:9 occupa tutto lo schermo 16:9. Sullo schermo 4:3 viene ingrandita per riempirlo e i lati vengono tagliati.'},{label:'Immagine 4:3',img:IMG.q,cap:'Un’immagine 4:3 occupa tutto lo schermo 4:3. Sullo schermo 16:9 resta intera, con due bande nere ai lati.'}]);
+   await ratioGo(r,16,9,120);ui.enable()}},
+ {t:'18:9 e rotazione',x:'Il formato 18:9 equivale a 2:1: il lato lungo è il doppio di quello corto. Ruotando lo smartphone cambia l’orientamento dello schermo, non le sue dimensioni fisiche: 18:9 e 9:18 sono lo stesso rapporto visto in orientamenti opposti. In verticale la stessa immagine resta intera e compaiono bande nere sopra e sotto.',
+  go:async r=>{const R=rig('-30 -62 240 214','Smartphone con proporzione 18:9',true),W=180,IM={x0:15,w:180};let th=0,kL=0,kS=0;
+   const draw=()=>{const s=lerp(1,.5,th/90),lab=th>45?'9:18':'18:9';
+    R.front.innerHTML=`<defs><clipPath id="pcl"><rect x="0" y="0" width="${W}" height="90"/></clipPath></defs>`+hot('18:9','Smartphone: apri le informazioni',body(0,W,90,12)+`<g clip-path="url(#pcl)"><rect width="${W}" height="90" fill="#000"/><g transform="translate(90 45) rotate(${-th}) scale(${s}) translate(-90 -45)">${scr(0,W,IM)}<text class="big" x="90" y="52">${lab}</text></g></g>`)+segs(W,18,9,kL,kS);
+    R.backs.forEach(x=>x.innerHTML=`<rect x="-4" y="-4" width="188" height="98" rx="12" fill="var(--mm-back)"/>`);R.cam.style.transition='none';R.cam.style.transform=`rotateZ(${th}deg)`};
+   let rot=0;const read=E('p','',''),upd=()=>{read.textContent=rot?'Verticale · 90 × 180 unità · 9:18':'Orizzontale · 180 × 90 unità · 18:9'};upd();
+   const b=mkBtn({variant:'primary',label:'Ruota smartphone',disabled:true});cmdHost.replaceChildren(b.element,read);
+   draw();R.cam.style.transition='none';R.cam.style.transform='rotateY(-40deg) rotateX(10deg)';await W_(r,50);camTo(R,0,0,0,1000);await W_(r,1100);
+   for(let i=1;i<=18;i++){kL=i;kS=Math.min(i,9);draw();await W_(r,100)}
+   b.update({disabled:false});b.element.classList.add('pulse');
+   b.element.addEventListener('sl:click',async()=>{b.element.classList.remove('pulse');b.update({disabled:true});setBusy(true);flows[cur].begin(3);const a=rot?90:0,z=rot?0:90;
+    try{await T_(r,1100,p=>{th=lerp(a,z,p);draw()})}catch(e){return}
+    rot=1-rot;upd();b.update({disabled:false});flows[cur].complete(3);setBusy(false);live.textContent=read.textContent})}},
+ {t:'Proporzione 21:9',x:'Il formato 21:9 è ancora più panoramico del 16:9: offre più ampiezza orizzontale, utile per il cinema e per tenere più finestre affiancate. Anche tra due formati panoramici l’immagine può non adattarsi perfettamente.',
+  go:async r=>{const ui=cmpUI([MON(16,9),MON(21,9)],[{label:'Immagine 16:9',img:IMG.s,cap:'Un’immagine 16:9 occupa tutto lo schermo 16:9. Sullo schermo 21:9 resta intera, con due bande nere ai lati.'},{label:'Immagine 21:9',img:IMG.m,cap:'Un’immagine 21:9 occupa tutto lo schermo 21:9. Sullo schermo 16:9 i lati vengono tagliati.'}]);
+   await ratioGo(r,21,9,160);ui.enable()}},
+ {t:'Conclusione',x:'Le proporzioni indicano il rapporto tra larghezza e altezza dello schermo. Non indicano quanto sia grande fisicamente il monitor né da quanti pixel sia composto: formato, risoluzione e dimensione in pollici sono tre caratteristiche distinte.',
+  go:async r=>{const R=rig('0 0 1 1','Tutti i formati affiancati con la stessa immagine',false);const ms=[[1,1],[4,3],[16,9],[18,9],[21,9]].map(([a,b])=>({...MON(a,b),plain:true}));
+   for(let i=1;i<=5;i++){drawCmp(R,ms.slice(0,i).map(m=>({...m,img:IMG.m})),1);await W_(r,350)}R.front.parentNode.parentNode.classList.add('mm-wide');cap('1:1 · 4:3 · 16:9 · 18:9 · 21:9 — stessa altezza di riferimento.')}}];
+/* ---- Percorso 2 ---- */
+let beach=null;
+const mkMon=()=>E('div','mon mm-hot',[],{'data-mon':'2',role:'button',tabindex:'0','aria-label':'Monitor Full HD: apri le informazioni'});
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+async function ensureBeach(){beach=beach||await rasterBeach(1280,720)}
+function lowCanvas(){const c=cv(48,27);c.getContext('2d').drawImage(beach,0,0,48,27);return c}
+const PX=[30,13];
+async function gridScene(run){await ensureBeach();const m=mkMon(),zw=E('div','zw'),lo=lowCanvas();lo.style.cssText='position:absolute;inset:0;width:100%;height:100%';zw.append(lo,E('div','gridov'));m.append(zw);scene.replaceChildren(m);return{m,zw,lo,grid:$('.gridov',zw)}}
+const zoomTo=(g,s)=>{g.zw.style.transformOrigin=`${(PX[0]+.5)/48*100}% ${(PX[1]+.5)/27*100}%`;g.zw.style.transform=`scale(${s})`};
+const P2=[
+ {t:'Accensione',x:'Un monitor mostra le immagini accendendo moltissimi piccoli punti luminosi. Quando sono tutti accesi, si fondono e formano l’immagine.',
+  go:async r=>{await ensureBeach();const m=mkMon(),c=cv(480,270),x=c.getContext('2d');m.append(c);scene.replaceChildren(m);x.fillStyle='#05070b';x.fillRect(0,0,480,270);
+   const b=mkBtn({variant:'primary',label:'Accendi il monitor'});b.element.classList.add('pulse');ctrl.replaceChildren(b.element);
+   const ok=await new Promise(res=>{const t=setInterval(()=>{if(!r.alive){clearInterval(t);res(false)}},100);b.element.addEventListener('sl:click',()=>{clearInterval(t);res(true)},{once:true})});if(!ok)throw ABORT;
+   b.element.classList.remove('pulse');b.update({disabled:true});
+   const ord=[...Array(1296).keys()].sort((a,c)=>Math.sin(a*91.7)-Math.sin(c*91.7));
+   await T_(r,2400,p=>{x.drawImage(beach,0,0,480,270);x.fillStyle='#05070b';const k=Math.floor(p*1296);for(let i=k;i<1296;i++){const n=ord[i];x.fillRect(n%48*10,Math.floor(n/48)*10,10,10)}});
+   cap('')}},
+ {t:'Zoom sulla griglia',x:'L’immagine è una griglia di pixel. Il pixel è la più piccola unità dell’immagine digitale: ognuno ha una posizione (colonna e riga) e un colore.',
+  go:async r=>{const g=await gridScene(r);for(const [i,[x,y]] of [[0,[PX[0],PX[1]]],[1,[PX[0]+1,PX[1]]],[2,[PX[0],PX[1]+1]]]){const h=E('div','hl');h.style.left=`${x/48*100}%`;h.style.top=`${y/27*100}%`;g.zw.append(h)}
+   await T_(r,2600,p=>{zoomTo(g,lerp(1,9,p));g.grid.style.opacity=p});cap('')}},
+ {t:'Dentro il pixel',x:'Ogni pixel è formato da tre subpixel: rosso (R), verde (G) e blu (B). Non sono tre pixel diversi: contribuiscono insieme al colore di un solo pixel. In molti schermi sono disposti a strisce; altri usano disposizioni diverse.',
+  go:async r=>{const g=await gridScene(r);g.grid.style.opacity=1;zoomTo(g,9);await T_(r,1800,p=>zoomTo(g,lerp(9,34,p)));
+   const c=lo=>{const d=lowCanvas().getContext('2d').getImageData(PX[0]+lo[0],PX[1]+lo[1],1,1).data;return`rgb(${d[0]},${d[1]},${d[2]})`};
+   const cells=[];for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)cells.push(`<rect x="${(i+1)*40}" y="${(j+1)*40}" width="40" height="40" fill="${c([i,j])}" stroke="#fff" stroke-width=".6" opacity="${i||j?.45:0}"/>`);
+   scene.replaceChildren(tpl(`<svg class="mm-svg px3" viewBox="-6 -14 132 146" role="img" aria-label="Un pixel diviso in tre subpixel rosso, verde e blu, circondato da pixel vicini"><g>${cells.join('')}<g id="sub"></g></g><text class="lb" x="60" y="-4">1 pixel = 3 subpixel</text></svg>`));
+   await T_(r,1600,p=>{const w=40/3*p;$('#sub',scene).innerHTML=['#c62828','#2e7d32','#1565c0'].map((f,i)=>`<rect x="${40+i*w}" y="40" width="${w}" height="40" fill="${f}"/>`).join('')+(p>.9?['R','G','B'].map((l,i)=>`<text class="sm" style="fill:#fff" x="${40+i*13.3+6.6}" y="64">${l}</text>`).join(''):'')});
+   cap('')}},
+ {t:'RGB e colori',x:`Variando l’intensità dei tre subpixel (da 0 a 255) si ottengono tutti i colori (${fmt(256**3,0)}). È la sintesi additiva: si combinano luci, non pigmenti. Con tutti i subpixel al massimo si ottiene il bianco, con tutti spenti il nero.`,
+  go:async r=>{const v=[0,0,0],combos=[['Rosso',[255,0,0]],['Verde',[0,255,0]],['Blu',[0,0,255]],['Giallo',[255,255,0]],['Ciano',[0,255,255]],['Magenta',[255,0,255]],['Bianco',[255,255,255]],['Nero',[0,0,0]]];
+   const sw=E('div','sw'),stripes=E('div','sw'),name=E('p','',''),chips=E('div','chips');stripes.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;height:56px;overflow:hidden';
+   const mark=k=>[...chips.children].forEach((c,j)=>{c.classList.toggle('on',j===k);c.setAttribute('aria-pressed',String(j===k))});
+   const ins=['R','G','B'].map((l,i)=>{const inp=E('input','',null,{type:'range',min:0,max:255,value:0,id:'rgb'+l,'aria-label':`${l} — ${['rosso','verde','blu'][i]}`});const o=E('output','','0');inp.addEventListener('input',()=>{v[i]=+inp.value;mark(-1);name.textContent='';paint()});return{inp,o,l,i}});
+   const sub=[...Array(3)].map((_,i)=>{const d=E('div','',['R','G','B'][i]);d.style.cssText='display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff';return d});stripes.append(...sub);
+   combos.forEach(([n,val],k)=>{const b=E('button','chip',n,{type:'button','aria-pressed':'false'});b.addEventListener('click',()=>{v.splice(0,3,...val);mark(k);name.textContent=n;paint();live.textContent=`${n}: R ${val[0]}, G ${val[1]}, B ${val[2]}`});chips.append(b)});
+   function paint(){ins.forEach(x=>{x.inp.value=v[x.i];x.o.textContent=v[x.i]});sw.style.background=`rgb(${v})`;sub.forEach((d,i)=>{const c=[0,0,0];c[i]=v[i];d.style.background=`rgb(${c})`;d.style.boxShadow='inset 0 0 0 1px rgba(255,255,255,.4)'})}
+   const rgb=E('div','rgb',ins.flatMap(x=>[E('label','',`${x.l} (${['rosso','verde','blu'][x.i]})`,{for:'rgb'+x.l}),x.inp,x.o]));
+   scene.replaceChildren(E('div','',[E('p','','Pixel ingrandito (i tre subpixel):'),stripes,E('p','','Colore risultante:'),sw]));ctrl.replaceChildren(rgb,chips,name);paint();
+   const lock=on=>{ins.forEach(x=>x.inp.disabled=on);[...chips.children].forEach(c=>c.disabled=on)};lock(true);
+   for(let k=0;k<combos.length;k++){mark(k);name.textContent=combos[k][0];await T_(r,700,p=>{combos[k][1].forEach((t,i)=>{const from=k?combos[k-1][1][i]:0;v[i]=Math.round(lerp(from,t,p))});paint()});live.textContent=combos[k][0];await W_(r,500)}
+   lock(false);name.textContent='';mark(-1)}},
+ {t:'Ricostruzione',x:'Allontanandoci dal singolo pixel torniamo alla griglia e poi alla scena: l’immagine nasce dalla combinazione di moltissimi pixel.',
+  go:async r=>{const g=await gridScene(r);g.grid.style.opacity=1;zoomTo(g,34);await T_(r,2200,p=>{zoomTo(g,lerp(34,1,p));g.grid.style.opacity=1-p});
+   const c=cv(480,270);c.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s';c.getContext('2d').drawImage(beach,0,0,480,270);g.m.append(c);await W_(r,50);c.style.opacity=1;await W_(r,900);cap('')}},
+ {t:'Risoluzione',x:'La risoluzione indica quanti pixel compongono l’immagine: prima quelli in orizzontale, poi quelli in verticale. Questi monitor sono tutti 16:9: cambia il numero di pixel, non la forma. La risoluzione non indica la dimensione fisica dello schermo.',
+  go:async r=>{await ensureBeach();const row=E('div','row5'),wrap=E('div','mm-scroll',[row]);
+   const rows=RES.map(([n,w,h])=>{const cols=Math.max(8,Math.round(w/60)),rws=Math.round(cols*9/16),c=cv(cols,rws);c.getContext('2d').drawImage(beach,0,0,cols,rws);c.style.opacity=0;row.append(E('div','mm-hot',[c,E('b','',n),E('div','',`${w}×${h}`)],{'data-mon':String(RES.findIndex(q=>q[0]===n)),role:'button',tabindex:'0','aria-label':`${n} ${w}×${h}: apri le informazioni`}));return c});
+   scene.replaceChildren(wrap);const tb=E('table','mm-t');tb.innerHTML='<thead><tr><th>Nome</th><th>Risoluzione</th><th>Pixel totali</th></tr></thead>'+RES.map(([n,w,h])=>`<tr><td>${n}</td><td>${w}×${h}</td><td>${Model.pixels(w,h).toLocaleString('it-IT')}</td></tr>`).join('');
+   for(const c of rows){c.style.transition='opacity .6s';c.style.opacity=1;await W_(r,700)}scene.append(tb);cap('Rappresentazione semplificata: nei monitor reali i pixel sono molto più numerosi.')}},
+ {t:'Pixelation 720p vs 4K',x:'A parità di dimensione, un’immagine con più pixel conserva il dettaglio più a lungo. Ingrandendo, la 720p mostra i quadratini dei pixel per prima; anche la 4K, ingrandita abbastanza, mostra i propri pixel: una risoluzione maggiore non elimina i pixel, ne aumenta il numero.',
+  go:async r=>{const [a,b]=await Promise.all([rasterBeach(1280,720),rasterBeach(3840,2160)]);const cA=cv(480,270),cB=cv(480,270),lab=E('p','',''),
+   mk=(c,t,i)=>E('div','mm-hot',[c,E('b','',t)],{'data-mon':String(i),role:'button',tabindex:'0','aria-label':`${t}: apri le informazioni`});scene.replaceChildren(E('div','two',[mk(cA,'720p · 1280×720',1),mk(cB,'4K UHD · 3840×2160',3)]));scene.append(lab);
+   const draw=(c,img,N,z)=>{const x=c.getContext('2d'),vw=N[0]/z,vh=N[1]/z,fx=.29,fy=.8,sx=Math.min(N[0]-vw,Math.max(0,N[0]*fx-vw/2)),sy=Math.min(N[1]-vh,Math.max(0,N[1]*fy-vh/2));
+    if(vw>480){x.imageSmoothingEnabled=true;x.drawImage(img,sx,sy,vw,vh,0,0,480,270)}else{const t=cv(Math.round(vw),Math.round(vh));t.getContext('2d').drawImage(img,Math.round(sx),Math.round(sy),t.width,t.height,0,0,t.width,t.height);x.imageSmoothingEnabled=false;x.drawImage(t,0,0,480,270);
+     const ps=480/t.width;if(ps>=7){x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<=t.width;i++){x.moveTo(i*ps,0);x.lineTo(i*ps,270)}for(let j=0;j<=t.height;j++){x.moveTo(0,j*ps);x.lineTo(480,j*ps)}x.stroke()}}};
+   const frame=z=>{draw(cA,a,[1280,720],z);draw(cB,b,[3840,2160],z);lab.textContent=`Ingrandimento ×${fmt(z,1)}`};
+   frame(1);await W_(r,900);await T_(r,7000,p=>frame(Math.exp(lerp(0,Math.log(30),p))));cap('')}}];
+/* ---- Percorso 3 ---- */
+const PER=66.9;
+const IMGU=(x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 210 90" preserveAspectRatio="xMidYMid slice"><use href="#beach" width="210" height="90"/></svg>`;
+function inchSVG(items,vbW,cx=0,opts={}){const vbH=vbW*.56,x0=cx-vbW/2,y0=Math.min(100-vbH,70-vbH*.62),sc=vbW/260;let s=`<rect x="${x0-5}" y="70" width="${vbW+10}" height="${2*sc+.6}" fill="var(--sl-color-border-strong)"/><rect x="${x0-5}" y="100" width="${vbW+10}" height="${sc*2}" fill="var(--sl-color-border-subtle)"/>`;
+ if(opts.person)s+=`<g opacity="${opts.person}"><circle cx="${x0+vbW*.1}" cy="${100-PER+5}" r="5" fill="var(--sl-color-text-secondary)"/><rect x="${x0+vbW*.1-6}" y="${100-PER+11}" width="12" height="${PER-11}" rx="4" fill="var(--sl-color-text-secondary)"/><text style="font-size:${sc*7}px" x="${x0+vbW*.1}" y="${100-PER-3}" text-anchor="middle">170 cm</text></g>`;
+ items.forEach(it=>{const{w,h}=it,x=it.x-w/2,y=70-h;let g=`<rect x="${x-sc*1.6}" y="${y-sc*1.6}" width="${w+sc*3.2}" height="${h+sc*3.2}" rx="${sc*3}" fill="var(--mm-bez)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--mm-scr)"/>${IMGU(x,y,w,h)}`;
+  const dl=(a,b,c,d,col,wd)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${sc*wd}"/>`;
+  if(it.segs){const ux=w/it.diag,uy=h/it.diag;for(let i=0;i<it.segs;i++){const a=x+i*ux,b=y+i*uy,c=x+(i+1)*ux,d=y+(i+1)*uy;g+=dl(a,b,c,d,'#fff',5)+dl(a,b,c,d,i%2?'var(--sl-color-warning-500)':'var(--sl-color-primary-600)',3)}}
+  else g+=dl(x,y,x+w,y+h,'#fff',5)+dl(x,y,x+w,y+h,'var(--sl-color-primary-600)',3);
+  g+=`<text style="font-size:${sc*9}px;font-weight:700" x="${it.x}" y="${y+h+sc*14}" text-anchor="middle">${it.label}</text>`;
+  s+=hot(`${it.kind||'monitor'}|${it.diag}`,`${it.label}: apri le informazioni`,g)});
+ return `<svg class="mm-svg" viewBox="${x0} ${y0} ${vbW} ${vbH}" role="img" aria-label="${opts.label||'Schermo con diagonale in pollici'}">${s}</svg>`}
+const mon=(d,x=0,o={})=>({...Model.dims(d,16,9),x,diag:d,label:`${fmt(d,0)}″`,kind:'monitor',...o});
+const P3=[
+ {t:'Che cosa sono i pollici',x:'Le dimensioni di uno schermo si misurano in pollici (inch), lungo la diagonale dell’area luminosa, da un angolo all’altro. Un pollice equivale a 2,54 centimetri.',
+  go:async r=>{const m=mon(19);await T_(r,1200,p=>{scene.innerHTML=inchSVG([{...m,segs:0}],lerp(70,48,p),0,{label:'Monitor da 19 pollici con la diagonale tracciata'})});ctrl.replaceChildren(E('p','','1 pollice (1″) = 2,54 cm'))}},
+ {t:'Monitor da 19″',x:'Per convertire basta moltiplicare: 19 pollici × 2,54 = 48,26 cm. La diagonale di un monitor da 19″ misura circa 48 cm.',
+  go:async r=>{const m=mon(19);for(let i=1;i<=19;i++){scene.innerHTML=inchSVG([{...m,segs:i}],48,0,{label:'Diagonale divisa in 19 pollici'});cap(`${i} × 2,54 = ${fmt(Model.cm(i))} cm`);await W_(r,i>14?150:230)}cap(`19 × 2,54 = ${fmt(Model.cm(19))} cm (circa 48 cm)`)}},
+ {t:'Monitor da 32″',x:'A parità di proporzioni, più grande è la diagonale, più grande è lo schermo: 32″ = 81,28 cm. Anche i televisori da 40″, 55″, 75″, 100″ e oltre usano la stessa unità: 100″ = 254 cm.',
+  go:async r=>{const FW=170,mk=(dd,lab)=>inchSVG([mon(dd,12,{label:lab})],FW,0,{person:1,label:'Monitor che cresce accanto a una persona alta 170 cm'});
+   scene.innerHTML=mk(19,'19″');cap(`19 × 2,54 = ${fmt(Model.cm(19))} cm`);await W_(r,900);let prev=19;
+   for(const d of [24,27,32]){const a=prev;await T_(r,1000,p=>{const dd=lerp(a,d,p);scene.innerHTML=mk(dd,`${fmt(dd,0)}″`)});cap(`${d} × 2,54 = ${fmt(Model.cm(d))} cm`);prev=d;await W_(r,600)}
+   await T_(r,1800,p=>{const dd=lerp(32,100,p);scene.innerHTML=mk(dd,`${fmt(dd,0)}″`)});cap(`100 × 2,54 = ${fmt(Model.cm(100))} cm`)}},
+ {t:'Dal monitor al tablet',x:'Anche un tablet si misura in pollici: questo ha una diagonale di 11″ (27,94 cm). Cambia il tipo di dispositivo, non il modo di misurare.',
+  go:async r=>{await T_(r,1800,p=>{const dd=lerp(32,11,p),d=Model.dims(dd,lerp(16,10,p),lerp(9,7,p));scene.innerHTML=inchSVG([{...d,x:0,diag:dd,label:`${fmt(dd,0)}″`,kind:p<1?'monitor':'tablet'}],lerp(110,44,p),0,{label:'Il monitor si trasforma in un tablet da 11 pollici'})});cap(`11 × 2,54 = ${fmt(Model.cm(11),2)} cm`)}},
+ {t:'Dal tablet allo smartphone',x:'Gli smartphone usano la stessa unità: uno da 6,1″ ha una diagonale di 15,494 cm (circa 15,5 cm). Nei telefoni è il valore nominale del display.',
+  go:async r=>{const tb={...Model.dims(11,10,7),x:-14,diag:11,label:'11″',kind:'tablet'},ph={...Model.dims(6.1,9,19.5),x:8,diag:6.1,label:'6,1″',kind:'smartphone'},m=mon(19,-42);
+   await T_(r,1400,p=>{scene.innerHTML=inchSVG([{...tb,x:lerp(0,-14,p)},{...ph,x:8,h:ph.h*p||.01}],lerp(44,80,p),-10,{label:'Tablet e smartphone con le rispettive diagonali'})});
+   await T_(r,1200,p=>{scene.innerHTML=inchSVG([{...m,x:lerp(-80,-42,p)},tb,ph],80,-12,{label:'Monitor, tablet e smartphone affiancati'})});cap(`6,1 × 2,54 = ${fmt(Model.cm(6.1),3)} cm`)}},
+ {t:'Conclusione',x:'I pollici misurano la diagonale fisica dello schermo, non la risoluzione né le proporzioni. Due schermi con la stessa diagonale ma proporzioni diverse hanno larghezza, altezza e superficie differenti.',
+  go:async r=>{const a={...Model.dims(24,16,9),x:-16,diag:24,label:'24″ · 16:9',kind:'monitor'},b={...Model.dims(24,4,3),x:16,diag:24,label:'24″ · 4:3',kind:'monitor'};
+   await T_(r,1200,p=>{scene.innerHTML=inchSVG([{...a,x:lerp(-60,-16,p)},{...b,x:lerp(60,16,p)}],80,0,{label:'Due schermi da 24 pollici con proporzioni diverse'})});
+   cap(`16:9: ${fmt(a.w,1)}″ × ${fmt(a.h,1)}″ (≈ ${fmt(Model.area(24,16,9),0)} in²) · 4:3: ${fmt(b.w,1)}″ × ${fmt(b.h,1)}″ (≈ ${fmt(Model.area(24,4,3),0)} in²)`)}}];
+/* ---- Finestre informative (modulo reale homeNetworkDialog.js, stesso sistema di «La rete di casa») ---- */
+const {createComponentDialog}=__M.dialog;
+const DL={dialogClose:'Chiudi',dialogWhat:'In breve',dialogDoes:'Da ricordare',dialogFacts:'Scheda'};
+const INFO1={
+ '1:1':{what:'Il formato 1:1 ha larghezza e altezza uguali.',facts:[['Aspect ratio','1:1 (rapporto 1)'],['Form factor','Quadrato'],['Proporzioni','Per ogni unità di larghezza c’è un’unità di altezza'],['Utilizzo','Strumentazione, orologi e fotocamere, immagini per i social'],['Caratteristiche','Nessuna direzione prevalente: adatto a contenuti simmetrici']]},
+ '4:3':{what:'Il formato 4:3 è poco più largo che alto: 4 parti di larghezza ogni 3 di altezza.',facts:[['Aspect ratio','4:3 (circa 1,33)'],['Form factor','Rettangolo poco allungato'],['Proporzioni','La larghezza è circa 1,33 volte l’altezza'],['Utilizzo','Vecchi monitor e televisori, tablet, proiettori'],['Caratteristiche','Più altezza utile: comodo per documenti e pagine web']]},
+ '16:9':{what:'Il formato 16:9 ha 16 parti di larghezza ogni 9 di altezza.',facts:[['Aspect ratio','16:9 (circa 1,78)'],['Form factor','Rettangolo panoramico'],['Proporzioni','La larghezza è circa 1,78 volte l’altezza'],['Utilizzo','Televisori, monitor, computer portatili, video online'],['Caratteristiche','Buon compromesso tra film e lavoro; i video HD, Full HD e 4K lo riempiono senza bande']]},
+ '18:9':{what:'Il formato 18:9 equivale a 2:1: il lato lungo è il doppio del corto.',facts:[['Aspect ratio','18:9 (= 2:1); in verticale 9:18'],['Form factor','Rettangolo molto allungato'],['Proporzioni','Il lato lungo misura il doppio del lato corto'],['Utilizzo','Smartphone moderni'],['Caratteristiche','Comodo da impugnare e adatto a due app affiancate; i video 16:9 mostrano bande ai lati']]},
+ '21:9':{what:'Il formato 21:9 è più panoramico del 16:9.',facts:[['Aspect ratio','21:9 (circa 2,33)'],['Form factor','Rettangolo ultra-panoramico (ultrawide)'],['Proporzioni','La larghezza è circa 2,33 volte l’altezza'],['Utilizzo','Monitor ultrawide, cinema, lavoro con più finestre'],['Caratteristiche','Più ampiezza orizzontale; «21:9» è un nome commerciale: molti schermi sono vicini a 64:27']]}};
+const info1=id=>({title:`Formato ${id}`,what:INFO1[id].what,does:'Il formato non indica né la risoluzione né la dimensione in pollici: schermi di grandezza e pixel diversi possono avere lo stesso formato.',facts:INFO1[id].facts.map(([label,value])=>({label,value}))});
+const RESN=['Una definizione bassa: pochi dettagli rappresentabili.','Definizione HD: dettagli adeguati a schermi piccoli.','Definizione Full HD: lo standard più diffuso per monitor e TV.','Definizione 4K: dettagli fini anche su schermi grandi.','Definizione 8K: quattro volte i pixel del 4K.'];
+function info2(i){const [n,w,h]=RES[i],px=Model.pixels(w,h),f=RES[2];
+ return{title:`${n} · ${w} × ${h}`,what:`La risoluzione indica quanti pixel compongono l’immagine: ${w} in larghezza e ${h} in altezza. Il pixel è l’elemento più piccolo dell’immagine digitale.`,
+ does:'Più pixel permettono più dettaglio, ma la qualità visiva dipende anche dalla dimensione dello schermo, dalla densità dei pixel e dalla qualità del pannello.',
+ facts:[{label:'Risoluzione',value:`${w} × ${h}`},{label:'Pixel totali',value:`${w} × ${h} = ${px.toLocaleString('it-IT')}`},{label:'Definizione',value:RESN[i]},{label:'Densità (PPI)',value:`su 24″: ${fmt(Model.ppi(w,h,24),0)} PPI · su 32″: ${fmt(Model.ppi(w,h,32),0)} PPI`},{label:'Esempio pratico',value:i===2?'Il 4K ha 4 volte i pixel del Full HD':`${fmt(px/Model.pixels(f[1],f[2]),2)} volte i pixel del Full HD`}]}}
+function info3(id){const [kind,d]=id.split('|'),dg=+d,cm=Model.cm(dg),nm={monitor:'monitor',tablet:'tablet',smartphone:'smartphone'}[kind];
+ return{title:`${cap1(nm)} da ${fmt(dg,1)}″`,what:`La dimensione di uno schermo è la lunghezza della sua diagonale, misurata in pollici (inch).`,
+ does:'I pollici non indicano direttamente la risoluzione né il formato: due schermi da 24″ possono avere pixel e proporzioni diversi.',
+ facts:[{label:'Dimensione',value:`Diagonale di ${fmt(dg,1)}″`},{label:'Unità di misura',value:'Pollice (inch): 1″ = 2,54 cm'},{label:'Conversione',value:`${fmt(dg,1)} × 2,54 = ${fmt(cm)} cm`},{label:'Esempio pratico',value:`Un ${nm} da ${fmt(dg,1)} pollici ha una diagonale di ${fmt(cm)} cm`}]}}
+const cap1=t=>t[0].toUpperCase()+t.slice(1);
+const infoFor=el=>cur===0?info1(el.dataset.mon):cur===1?info2(+el.dataset.mon):info3(el.dataset.mon);
+/* ---- Navigazione ---- */
+const PATHS=[{id:'prop',name:'Proporzioni dello schermo',steps:P1},{id:'pix',name:'Pixel e immagine',steps:P2},{id:'inch',name:'I pollici',steps:P3}];
+const L={stepperAria:'Passaggi del percorso',stepCounter:'Passaggio {n} di {total}',stepLocked:'Completa prima il passaggio precedente',stepLockedSr:'bloccato',stepDone:'completato',settings:'Impostazioni',speedGroup:'Velocità dell’animazione',proceedBusy:'Attendi la fine dell’animazione',next:'Prosegui',replay:'Rivedi',restart:'Ricomincia'};
+const SP=[{value:.5,label:'0.5x'},{value:1,label:'1x'},{value:2,label:'2x'}];
+flows=PATHS.map(p=>mkFlow({steps:p.steps.map(s=>({title:s.t})),labels:L,speeds:SP,defaultSpeed:1}));
+const sel=E('div','sl-disk-compare__selector',[],{role:'group','aria-label':'Percorso'});
+const selBtns=PATHS.map((p,i)=>{const b=mkBtn({variant:'secondary',label:p.name,pressed:i===0});b.element.classList.add('sl-disk-compare__scenario-button');b.element.addEventListener('sl:click',()=>switchTo(i));return b});sel.append(...selBtns.map(b=>b.element));
+const stepHost=E('div',''),actHost=E('div','');
+const title=E('div','sl-disk-compare__title-block',[E('span','sl-badge sl-badge--neutral','Computer Essentials'),E('h1','sl-disk-compare__title','Il monitor: pixel e proporzioni')]);
+const thm=mkBtn({variant:'secondary',label:'Tema chiaro/scuro'});thm.element.addEventListener('sl:click',()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'});
+flows[0].toolbarButtons.prepend(thm.element);
+const header=E('div','sl-disk-compare__header',[title,flows[0].settings]);
+const dialog=createComponentDialog({labels:DL});
+const hintEl=E('p','mm-hint','');
+let busy=true;
+const refreshHint=()=>{hintEl.textContent=!busy&&scene.querySelector('[data-mon]')?'Seleziona il dispositivo per approfondire.':''};
+function setBusy(b){busy=b;scene.classList.toggle('mm-busy',b);refreshHint()}
+const sceneP=E('section','mm-panel mm-rel',[E('div','mm-scroll',[scene]),capEl,hintEl,ctrl,dialog.element],{'aria-label':'Scena'});
+const cmdHost=E('div','mm-ctl');
+const expP=E('section','mm-panel',[xh,xt,actHost,cmdHost]);
+const rootEl=E('div','sl-disk-compare mm',[header,sel,stepHost,E('div','mm-stage',[sceneP,expP]),live]);
+root.append(rootEl);
+const openHot=el=>{if(!el||busy)return;dialog.open({component:infoFor(el),facts:infoFor(el).facts,returnFocus:el})};
+scene.addEventListener('click',e=>openHot(e.target.closest('[data-mon]')));
+scene.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-mon]');if(el){e.preventDefault();openHot(el)}}});
+function mountFlow(){stepHost.replaceChildren(flows[cur].element);actHost.replaceChildren(flows[cur].actions)}
+async function start(i){const f=flows[cur],P=PATHS[cur],S=P.steps[i];dialog.close();f.begin(i);const run=motion.begin();setBusy(true);ctrl.replaceChildren();cmdHost.replaceChildren();scene.replaceChildren();capEl.textContent='';
+ xh.textContent=`Passaggio ${i+1} di ${P.steps.length}: ${S.t}`;say(S.x);live.textContent=xh.textContent;rootEl.style.setProperty('--k',K());
+ try{await S.go(run);if(run.alive){f.complete(i);setBusy(false);live.textContent=xh.textContent+' completato'}}catch(e){if(e!==ABORT)console.error(e)}}
+function wire(i){const f=flows[i];f.element.addEventListener('sl:step-select',e=>start(e.detail.index));f.element.addEventListener('sl:step-proceed',e=>start(e.detail.index));f.element.addEventListener('sl:step-replay',e=>start(e.detail.index));f.element.addEventListener('sl:step-restart',()=>{f.reset();start(0)})}
+flows.forEach((_,i)=>wire(i));
+flows[0].element.addEventListener('sl:speed-change',()=>rootEl.style.setProperty('--k',K()));
+function switchTo(i){if(i===cur)return;dialog.close();motion.cancel();flows[cur].interrupt();cur=i;selBtns.forEach((b,j)=>b.update({pressed:j===i}));mountFlow();start(flows[i].getState().current)}
+mountFlow();start(0);
+/* ---- Note di mockup (solo per l’approvazione) ---- */
+const notes=E('details','mm-notes');notes.innerHTML=`<summary>Note per l’approvazione: cosa è cambiato, riuso, punti da confermare</summary>
+<h3>Riusati dal repository reale (non modificati)</h3><ul><li><b>StepFlow.js</b> (una istanza per percorso: stato e sblocchi conservati), <b>animationTimeline.js</b>, <b>homeNetworkDialog.js</b> + <code>home-network.css</code> (stessa finestra informativa di «La rete di casa»), Button, token e temi.</li></ul>
+<h3>Applicato in questa revisione</h3><ul><li>Testi riscritti in chiave didattica, senza descrizioni della simulazione.</li><li>Stessa spiaggia (master 21:9) nei tre percorsi; monitor sempre accesi nei percorsi 1 e 3; nel 2 spenti fino al clic su «Accendi».</li><li>Finestre informative sui monitor (apribili solo a fine animazione), pertinenti al percorso.</li><li>Dark: scocca dei dispositivi chiara e distinguibile.</li><li>Percorso 1: confronti facoltativi con due pulsanti sotto i comandi di navigazione (Step 3 e 5); «Ruota smartphone» sotto i comandi, etichetta che ruota e cambia.</li><li>Percorso 2: pulsanti dei colori cliccabili e sincronizzati con i selettori RGB.</li><li>Percorso 3, Step 3: camera fissa, cresce solo il monitor accanto alla persona di 170 cm.</li><li>1:1 a 90×90; stato per percorso conservato; «Ricomincia» azzera solo il percorso corrente; al ritorno si riproduce il passaggio corrente.</li></ul>
+<h3>Da confermare</h3><ul><li><b>Etichetta dello smartphone</b>: la richiesta indica 18:9 in verticale e 9:18 in orizzontale; il mockup segue invece la convenzione larghezza:altezza (orizzontale 18:9, verticale 9:18), coerente con la specifica iniziale e con la spiegazione «stesso rapporto, orientamenti opposti». Basta invertire due stringhe se si preferisce l’altra.</li><li>Il confronto conclusivo a tre (4:3, 16:9, 21:9) dello Step 5 non partiva su richiesta: è stato tolto da quello step perché già coperto dalla Conclusione, che mostra tutti i formati.</li></ul>`;
+rootEl.append(notes);
+})();
+
+</script>
+</body>
+</html>

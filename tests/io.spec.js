@@ -100,7 +100,7 @@ async function run() {
   await suite.test("modules.json: lo scenario è nell'area Computer Essentials, accanto a HDD vs SSD", async () => {
     const modules = JSON.parse(fs.readFileSync(path.join(APP_ROOT, "data", "modules.json"), "utf8")).modules;
     const area = modules.find((m) => m.id === "computer-essentials");
-    assert.deepEqual(area.scenarios.map((s) => s.id), ["hdd-vs-ssd", "input-output"]);
+    assert.deepEqual(area.scenarios.map((s) => s.id).slice(0, 2), ["hdd-vs-ssd", "input-output"]);
   });
   await suite.test("riuso: la proiezione del tesseratto vive in un solo file e il disegno la importa", async () => {
     const read = (f) => fs.readFileSync(path.join(APP_ROOT, f), "utf8");

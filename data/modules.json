@@ -45,7 +45,8 @@
       "icon": "assets/icons/areas/computer-essentials.svg",
       "scenarios": [
         { "id": "hdd-vs-ssd", "title": "HDD vs SSD", "available": true },
-        { "id": "input-output", "title": "Dispositivi di input e output", "available": true }
+        { "id": "input-output", "title": "Dispositivi di input e output", "available": true },
+        { "id": "monitor-pixel", "title": "Il monitor: pixel e proporzioni", "available": true }
       ]
     }
   ]

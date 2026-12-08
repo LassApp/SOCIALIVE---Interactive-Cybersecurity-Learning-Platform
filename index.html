@@ -68,6 +68,7 @@
   <link rel="stylesheet" href="css/scenarios/http-vs-https.css" />
   <link rel="stylesheet" href="css/scenarios/cookie.css" />
   <link rel="stylesheet" href="css/scenarios/home-network.css" />
+  <link rel="stylesheet" href="css/scenarios/display-pixels.css" />
   <link rel="stylesheet" href="css/layouts/login-page.css" />
   <link rel="stylesheet" href="css/layouts/home-page.css" />
   <link rel="stylesheet" href="css/layouts/scenario-page.css" />
@@ -94,6 +95,7 @@
     import { renderHttpCompare } from "./js/scenarios/renderers/httpCompareRenderer.js";
     import { renderCookie } from "./js/scenarios/renderers/cookieRenderer.js";
     import { renderHomeNetwork } from "./js/scenarios/renderers/homeNetworkRenderer.js";
+    import { renderDisplayPixels } from "./js/scenarios/renderers/displayRenderer.js";
 
     initTheme();
 
@@ -104,6 +106,7 @@
     registerRenderer("token-prediction", renderTokenPrediction);
     registerRenderer("llm-response-cycle", renderLlmResponseCycle);
     registerRenderer("packet-journey", renderPacketJourney);
+    registerRenderer("display-pixels", renderDisplayPixels);
     registerRenderer("disk-compare", renderDiskCompare);
     registerRenderer("io-devices", renderIoDevices);
     registerRenderer("http-compare", renderHttpCompare);
