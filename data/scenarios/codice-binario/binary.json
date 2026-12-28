@@ -1,0 +1,319 @@
+{
+  "title": "Codice binario: il gioco dei cinque fogli",
+  "area": "Computer Essentials",
+  "speeds": [
+    {
+      "value": 0.5,
+      "label": "0.5x"
+    },
+    {
+      "value": 1,
+      "label": "1x"
+    },
+    {
+      "value": 2,
+      "label": "2x"
+    }
+  ],
+  "labels": {
+    "stepperAria": "Passaggi del percorso",
+    "stepCounter": "Passaggio {n} di {total}",
+    "stepLocked": "Completa prima il passaggio precedente",
+    "stepLockedSr": "bloccato",
+    "stepDone": "completato",
+    "settings": "Impostazioni",
+    "speedGroup": "Velocità dell’animazione",
+    "proceedBusy": "Attendi la fine dell’animazione",
+    "next": "Prosegui",
+    "replay": "Rivedi",
+    "restart": "Ricomincia",
+    "sectionGroup": "Sezioni dello scenario",
+    "restartSection": "Ricomincia sezione",
+    "scene": "Scena",
+    "explanation": "Spiegazione",
+    "stepAnnounce": "Passaggio {n} di {total}: {title}",
+    "stepDone2": "completato"
+  },
+  "sections": [
+    "Il gioco dei cinque fogli",
+    "Come funziona il codice binario",
+    "La sfida continua",
+    "Conversione binaria"
+  ],
+  "game": {
+    "tableOf": "Tabella {n} di {total}",
+    "valueRep": "Valore rappresentato: {w}",
+    "ask": "Il tuo numero compare in questa tabella?",
+    "askHint": "SÌ = interruttore acceso (ON, 1) · NO = interruttore spento (OFF, 0)",
+    "keyHint": "Tocca il primo numero, quello evidenziato, per accendere o spegnere l’interruttore.",
+    "keyAria": "Valore {w}: {s}",
+    "prev": "Precedente",
+    "next": "Successiva",
+    "toInput": "Continua",
+    "quickAria": "Vai rapidamente a una tabella",
+    "quickJump": "Vai alla tabella {n}",
+    "numbersAria": "Numeri della tabella",
+    "panelTitle": "Interruttore della tabella",
+    "menuOpen": "Apri il pannello dell’interruttore",
+    "menuClose": "Chiudi il pannello dell’interruttore",
+    "pillsAria": "Risposte alle tabelle",
+    "pillAria": "Tabella {n}: {a}",
+    "pillUnseen": "non ancora vista",
+    "yes": "SÌ",
+    "no": "NO",
+    "none": "—",
+    "swAria": "Valore {w}: {s}",
+    "on": "ON",
+    "off": "OFF",
+    "inputTitle": "Quale numero hai pensato?",
+    "inputText": "Inserisci il numero che lo studente ha scelto mentalmente.",
+    "inputLabel": "Numero pensato",
+    "verify": "Verifica il risultato",
+    "backTables": "Torna alle tabelle",
+    "errFormat": "Inserisci un numero intero positivo.",
+    "errTooBig": "Inserisci un numero con al massimo {digits} cifre.",
+    "errRange": "Inserisci un numero intero da 1 a {max}.",
+    "resultTitle": "Risultato",
+    "thought": "Numero pensato",
+    "derived": "Numero ricavato",
+    "binary": "Sequenza binaria",
+    "readOrder": "Interruttori, dal valore più grande al più piccolo",
+    "sumLabel": "Somma dei valori attivi",
+    "sumNone": "Nessun interruttore attivo: 0",
+    "editNumber": "Modifica il numero",
+    "msgMatch": "Il numero ricavato dagli interruttori coincide con il numero pensato: {y}.",
+    "msgMismatch": "Il risultato degli interruttori è {x}, mentre il numero inserito è {y}. Torna alle tabelle, controlla le risposte e ripeti la verifica.",
+    "msgOver": "Il numero pensato non può essere ottenuto con questa configurazione. Il risultato dei {words} interruttori è {x}, mentre il numero inserito è {y}. Il valore massimo rappresentabile è {max}.",
+    "msgOverZero": "Il numero pensato non può essere ottenuto con questa configurazione. Nessun interruttore è attivo: il risultato è 0, mentre il numero inserito è {y}. Il valore massimo rappresentabile è {max}.",
+    "maxLine": "Somma massima: {expr} = {max}",
+    "live": "Risultato: numero ricavato {x}, numero inserito {y}.",
+    "words": {
+      "5": "cinque",
+      "6": "sei"
+    }
+  },
+  "s1": {
+    "introTitle": "Il gioco dei cinque fogli",
+    "intro": "Pensa a un numero compreso tra 1 e 31. Non dirmelo. Ti mostrerò cinque tabelle: ogni volta che il tuo numero compare nella tabella, rispondi SÌ. Se non compare, rispondi NO. Alla fine proverò a indovinare il numero che hai scelto.",
+    "start": "Inizia il gioco"
+  },
+  "s3": {
+    "introTitle": "La sfida continua",
+    "intro": "Ora i fogli sono sei: le prime cinque tabelle arrivano fino a 63 e il sesto foglio rappresenta il valore 32, la naturale prosecuzione di 1, 2, 4, 8, 16. Pensa a un numero da 1 a 63 e ripeti il gioco.",
+    "start": "Inizia il gioco",
+    "replay": "Rivedi la costruzione",
+    "legendOld": "numeri già presenti (1–31)",
+    "legendNew": "nuovi numeri (32–63)",
+    "capBuild": [
+      "I cinque fogli di prima",
+      "Ogni foglio continua fino a 63",
+      "Il sesto foglio: il valore 32"
+    ],
+    "sheet": "Foglio {w}",
+    "why": "Perché le potenze di 2?",
+    "whyNext": "Mostra il passo successivo",
+    "whyAll": "Mostra tutto",
+    "whyIntro": "Ogni interruttore in più raddoppia le combinazioni possibili. Ogni combinazione corrisponde a un numero, a partire da 0.",
+    "whyHead": [
+      "Interruttori",
+      "Combinazioni (2ⁿ)",
+      "Numeri rappresentabili (zero incluso)",
+      "Numero massimo (2ⁿ − 1)"
+    ],
+    "whyRow": "da 0 a {max} ({count} numeri)",
+    "whyNote": "32 combinazioni non significano che il massimo sia 32: partendo da 0, il massimo è 31.",
+    "closing": "Avete appena costruito da soli quello che un minuto fa non sapevate fare. Non vi ho dato un nuovo “fai così”, quindi un’istruzione. Vi ho dato il perché.",
+    "closingBtn": "Scheda di chiusura"
+  },
+  "lesson": {
+    "steps": [
+      {
+        "short": "Gli interruttori",
+        "title": "I fogli sono interruttori",
+        "text": [
+          "Ogni tabella corrisponde a un interruttore con un valore: 1, 2, 4, 8, 16.",
+          "Un interruttore ha due stati: ON (1), il valore conta; OFF (0), il valore è escluso. La somma dei valori attivi dà il numero.",
+          "La tabella non è il meccanismo: è lo strumento che serve a decidere quali interruttori accendere."
+        ],
+        "sheet": "Tabella {n}",
+        "caps": [
+          "Tabella {n} → interruttore {w}",
+          "ON = 1: il valore conta · OFF = 0: il valore è escluso",
+          "16 + 8 + 2 + 1 = 27"
+        ]
+      },
+      {
+        "short": "Le potenze di 2",
+        "title": "Ogni valore è il doppio del precedente",
+        "text": [
+          "1, 2, 4, 8, 16: ogni valore è il doppio del precedente. Sono le potenze di 2.",
+          "Il sistema binario usa solo due simboli, 0 e 1, e ogni posizione rappresenta una potenza di 2."
+        ],
+        "position": "posizione {n}",
+        "caps": [
+          "Posizione {n} · valore {w} = 2{p}",
+          "Due simboli: 0 e 1. Ogni posizione vale una potenza di 2."
+        ]
+      },
+      {
+        "short": "Dalla procedura al concetto",
+        "title": "Sapere cosa fare, capire perché",
+        "text": [
+          "Prima sapevate cosa fare: osservare la tabella, verificare, attivare l’interruttore, ottenere il risultato.",
+          "Adesso sapete perché funziona."
+        ],
+        "before": "Prima: sapeva cosa fare",
+        "now": "Adesso: sa perché funziona",
+        "beforeItems": [
+          "Osservo la tabella",
+          "Verifico se il numero c’è",
+          "Attivo l’interruttore",
+          "Ottengo il risultato"
+        ],
+        "nowItems": [
+          "Ogni interruttore ha un valore",
+          "I valori sono potenze di 2",
+          "Il numero è la somma dei valori attivi"
+        ],
+        "quote": "Non basta conoscere i passaggi di una procedura. Comprendere il meccanismo permette di affrontare anche situazioni nuove."
+      },
+      {
+        "short": "Il limite",
+        "title": "Il gioco ha funzionato… fino a un certo punto",
+        "text": [
+          "Il gioco ha funzionato da 1 a 31, ma non per",
+          "Con questi cinque interruttori il valore massimo è 1 + 2 + 4 + 8 + 16 = 31."
+        ],
+        "inputLabel": "Numero pensato",
+        "errFormat": "Inserisci un numero intero maggiore di 31.",
+        "errTooBig": "Inserisci un numero con al massimo {digits} cifre.",
+        "question": "Adesso che avete capito come funziona il sistema, come potremmo fare per rappresentare anche il numero {x}?",
+        "max": "massimo 31",
+        "scaleBreak": "Scala non proporzionale"
+      },
+      {
+        "short": "La scoperta",
+        "title": "Pensiamoci insieme",
+        "text": [
+          "Prendetevi il tempo che serve: non c’è fretta."
+        ],
+        "hint1": "Osservate la sequenza dei valori. Ogni volta il valore raddoppia. Quale dovrebbe essere il valore successivo?",
+        "hint2": "Ecco la sequenza: 1 → 2 → 4 → 8 → 16 → ?",
+        "btnHint1": "Mostra un suggerimento",
+        "btnHint2": "Mostra la sequenza",
+        "btnReveal": "Rivela la soluzione",
+        "seqAria": "Sequenza dei valori",
+        "keepDoubling": "Si continua a raddoppiare finché il numero ci sta.",
+        "solution": [
+          "Il valore successivo è 32, il doppio di 16.",
+          "Con {n} interruttori: {x} = {terms}. In ordine di lettura ({order}) la sequenza è {bin}₂ = {x}₁₀.",
+          "Il problema non era nel procedimento, ma nella capacità limitata del sistema iniziale."
+        ],
+        "eq": [
+          "{x} = {terms}",
+          "{ascLabel} = {asc} → {bin}₂ = {x}₁₀"
+        ]
+      },
+      {
+        "short": "Perché ci serve",
+        "title": "Perché abbiamo fatto questo gioco",
+        "text": [
+          "Questo gioco serve a due motivi.",
+          "1. Capire la differenza tra conoscere qualcosa e comprenderlo a fondo: quando si è capito, davanti a una difficoltà si sa come affrontarla.",
+          "2. Ogni cosa che facciamo al computer passa attraverso un processo decisionale: una decisione tra 0 e 1."
+        ],
+        "cont": "Continua",
+        "roomAria": "Una persona di spalle davanti a un computer",
+        "caps": [
+          "Un messaggio: per il computer sono 0 e 1",
+          "Un videogioco: ogni mossa è una sequenza di 0 e 1",
+          "Una videochiamata: voce e immagini diventano 0 e 1",
+          "Una visita a un sito: ogni pagina è fatta di 0 e 1",
+          "Un acquisto online: ogni clic diventa 0 e 1"
+        ],
+        "final": "Dietro ogni azione c’è una sequenza di decisioni tra 0 e 1.",
+        "pauseMs": 5000
+      }
+    ]
+  },
+  "room": {
+    "chatApp": "Chiacchierio",
+    "chatContact": "Luca B.",
+    "chatIncoming": "Ci vediamo alle 5?",
+    "chatOutgoing": "Va bene!",
+    "gameScore": "Punti 120",
+    "callStatus": "In chiamata · 00:12",
+    "siteUrl": "negoziosport.example",
+    "cookieText": "Questo sito usa i cookie",
+    "cookieAccept": "Accetta",
+    "shopName": "NegozioSport",
+    "cartLabel": "Carrello: {n}",
+    "addLabel": "Aggiungi",
+    "products": [
+      {
+        "name": "Zaino 30 L",
+        "price": "€ 49"
+      },
+      {
+        "name": "Borraccia",
+        "price": "€ 15"
+      },
+      {
+        "name": "Scarpe",
+        "price": "€ 79"
+      }
+    ]
+  },
+  "conversion": {
+    "modes": [
+      "Dal numero al binario",
+      "Dal binario al numero"
+    ],
+    "modesAria": "Modalità",
+    "sub": [
+      "Guidata",
+      "Libera"
+    ],
+    "subAria": "Modo di gioco",
+    "newNum": "Nuovo numero",
+    "ownNum": "Scegli tu un numero",
+    "useNum": "Usa questo numero",
+    "ownBin": "Scegli tu una sequenza di 0 e 1",
+    "useBin": "Usa questa sequenza",
+    "errBin": "Inserisci solo cifre 0 e 1, con almeno un 1.",
+    "errBinLong": "La sequenza può avere al massimo {digits} cifre.",
+    "target": "Numero da rappresentare",
+    "remain": "Rimane da rappresentare",
+    "boardAria": "Interruttori, dal valore più grande al più piccolo",
+    "askQ": "Il valore {w} sta nel numero che rimane ({r})?",
+    "yes": "SÌ: accendo",
+    "no": "NO: resta spento",
+    "okOn": "{w} ≤ {r}: sta nel numero. Si accende (1). Rimane {r} − {w} = {n}.",
+    "okOff": "{w} è più grande di {r}: non sta nel numero. Resta spento (0).",
+    "badOn": "Non è così: {w} è più grande di {r}, quindi non sta nel numero. Resta spento.",
+    "badOff": "Non è così: {w} ≤ {r}, quindi sta nel numero. Si accende.",
+    "done": "Completato: {n} = {bin}₂. Ogni interruttore è una decisione tra 0 e 1.",
+    "freeHint": "Accendi gli interruttori fino a raggiungere il numero.",
+    "freeSum": "Somma attuale: {s}",
+    "freeMiss": "Mancano {d}",
+    "freeOver": "Superi di {d}",
+    "freeOk": "Obiettivo raggiunto: {n} = {bin}₂.",
+    "binTitle": "Quanto vale questa sequenza?",
+    "binHint": "Tocca le cifre 1 per sommarne il valore. Le cifre 0 non contano.",
+    "binZero": "Questa cifra è 0: il suo valore è escluso.",
+    "binAdd": "Aggiunto {w}: totale {t}.",
+    "binDone": "{bin}₂ = {terms} = {n}.",
+    "digitAria": "Cifra {d}, valore {w}",
+    "digitCounted": ", già sommata",
+    "binNew": "Nuova sequenza",
+    "digitsAria": "Cifre della sequenza",
+    "totalLabel": "Totale",
+    "startNumber": 37,
+    "randomMax": 255,
+    "startBinary": 45
+  },
+  "limits": {
+    "maxDigits": 16,
+    "maxBinaryDigits": 50
+  }
+}

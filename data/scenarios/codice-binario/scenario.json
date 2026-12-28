@@ -1,0 +1,9 @@
+{
+  "id": "codice-binario",
+  "type": "binary-code",
+  "title": "Codice binario: il gioco dei cinque fogli",
+  "description": "Un mini-gioco per capire il codice binario: cinque tabelle (poi sei), interruttori ON/OFF, potenze di 2 e conversione. Quattro sezioni indipendenti.",
+  "dataRefs": {
+    "config": "data/scenarios/codice-binario/binary.json"
+  }
+}

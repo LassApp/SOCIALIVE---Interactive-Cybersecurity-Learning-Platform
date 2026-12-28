@@ -19,7 +19,8 @@
     "test:http": "node http.spec.js",
     "test:cookie": "node cookie.spec.js",
     "test:network": "node network.spec.js",
-    "test:display": "node display.spec.js"
+    "test:display": "node display.spec.js",
+    "test:binary": "node binary.spec.js"
   },
   "devDependencies": {
     "playwright": "^1.56.0"

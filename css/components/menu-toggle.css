@@ -1,0 +1,58 @@
+/**
+ * menu-toggle.css
+ * -----------------------------------------------------------------------
+ * Area cliccabile 44×44 (WCAG 2.5.5). Tre barre che, con aria-expanded="true",
+ * diventano una X: la barra centrale sparisce, le altre due ruotano di ±45°.
+ * Durate dai token di motion (azzerate da prefers-reduced-motion) moltiplicate
+ * per --k, il moltiplicatore di velocità dell'ingranaggio degli scenari
+ * (assente altrove: il fallback 1 lascia il comportamento standard).
+ *
+ * Colori: bordo --sl-color-border-strong e barre --sl-color-text-primary su
+ * --sl-color-bg-surface, gli stessi accostamenti già verificati per i bottoni
+ * secondari del Design System: nessun nuovo contrasto da verificare.
+ */
+
+.sl-menu-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  background-color: var(--sl-color-bg-surface);
+  color: var(--sl-color-text-primary);
+  transition: background-color var(--sl-duration-fast) var(--sl-ease-standard);
+}
+
+.sl-menu-toggle:hover {
+  background-color: var(--sl-color-bg-hover);
+}
+
+.sl-menu-toggle__bars {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 16px;
+}
+
+.sl-menu-toggle__bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform calc(var(--sl-duration-base) * var(--k, 1)) var(--sl-ease-standard),
+    opacity calc(var(--sl-duration-base) * var(--k, 1)) var(--sl-ease-standard);
+}
+
+.sl-menu-toggle__bar:nth-child(1) { top: 0; }
+.sl-menu-toggle__bar:nth-child(2) { top: 7px; }
+.sl-menu-toggle__bar:nth-child(3) { top: 14px; }
+
+.sl-menu-toggle[aria-expanded="true"] .sl-menu-toggle__bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.sl-menu-toggle[aria-expanded="true"] .sl-menu-toggle__bar:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.sl-menu-toggle[aria-expanded="true"] .sl-menu-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
