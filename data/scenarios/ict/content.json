@@ -1,0 +1,1022 @@
+{
+ "product": {
+  "codeBody": "200000001234"
+ },
+ "labels": {
+  "cashier": "Cassiera",
+  "teacher": "Prof. Erasmo",
+  "sensor": "Sensore",
+  "control": "Circuito di controllo",
+  "motor": "Motore",
+  "product": "Succo di frutta 1 L",
+  "price": "€ 1,89",
+  "ready": "Cassa pronta",
+  "beep": "BIP!",
+  "server": "Sistema centrale",
+  "network": "Rete",
+  "hlSensor": "Il sensore rileva",
+  "hlReader": "Il lettore acquisisce",
+  "hlComputer": "Computer e software elaborano",
+  "hlNetwork": "La rete scambia, i server rendono disponibile",
+  "info": "Informazione: nome e prezzo",
+  "txTitle": "Destinatario: cliente",
+  "mechanic": "Carrozziere",
+  "rxTitle": "Telefono del cliente",
+  "send": "Invia ➤",
+  "wifi": "📶 Wi-Fi",
+  "mobile": "▮▮▮ Rete mobile",
+  "router": "Router Wi-Fi",
+  "antenna": "Antenna dell'operatore",
+  "internet": "Internet: tante reti collegate",
+  "service": "Server del servizio 🔒 cifrato",
+  "data": "Dato:",
+  "message": "Ciao, sono il carrozziere. Ecco la foto della riparazione dell'auto, passa nel pomeriggio per ritirarla."
+ },
+ "definition": "ICT (Information and Communication Technology), in italiano TIC (Tecnologie dell'Informazione e della Comunicazione): l'insieme di dispositivi, software e infrastrutture usati per acquisire, elaborare, archiviare e trasmettere informazioni.",
+ "ui": {
+  "stepCounter": "Passaggio {n} di {total}",
+  "stepLocked": "Completa prima il passaggio precedente",
+  "stepLockedSr": "bloccato",
+  "stepDone": "completato",
+  "stepperAria": "Passaggi",
+  "settings": "Velocità",
+  "speedGroup": "Velocità dell'animazione",
+  "next": "Prosegui",
+  "replay": "Rivedi",
+  "restart": "Ricomincia",
+  "paths": "Percorso"
+ },
+ "paths": [
+  {
+   "label": "Il bip alla cassa",
+   "initial": {
+    "belt": 0,
+    "run": 0,
+    "p1": -2.6,
+    "p2": -3,
+    "v1": 1,
+    "v2": 1,
+    "h1": 0,
+    "h2": 0,
+    "hx": 0.9,
+    "hy": 1.2,
+    "hz": -0.75,
+    "beam": 0,
+    "sense": 0,
+    "sig": 0,
+    "mot": 0,
+    "ring": 0,
+    "scan": 0,
+    "mon": 0,
+    "zm": 0,
+    "dig": 0,
+    "info": 0,
+    "net": 0,
+    "pk": 0,
+    "hl": 0,
+    "ti": 0,
+    "tc": 0,
+    "tt": 0,
+    "def": 0,
+    "cam": [
+     0.25,
+     0.42,
+     9,
+     -0.6,
+     1.1,
+     0
+    ]
+   },
+   "steps": [
+    {
+     "title": "Il nastro si ferma da solo",
+     "text": "Un sensore fotoelettrico si accorge del prodotto senza toccarlo.",
+     "beats": [
+      {
+       "caption": "Il motore muove il nastro, che trasporta il prodotto verso la cassiera.",
+       "set": {
+        "run": 1,
+        "p1": -2
+       },
+       "camera": [
+        0.25,
+        0.42,
+        9,
+        -0.6,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "Un emettitore invia due raggi infrarossi al ricevitore di fronte. Sono invisibili: qui sono colorati per capire.",
+       "set": {
+        "beam": 1,
+        "p1": -1.5
+       },
+       "camera": [
+        1.25,
+        0.42,
+        4.2,
+        -0.4,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "Finché i raggi arrivano al ricevitore, per il sistema la via è libera.",
+       "set": {
+        "p1": -0.7
+       },
+       "camera": [
+        1.25,
+        0.42,
+        4.2,
+        -0.4,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "Il prodotto si mette in mezzo e i raggi si interrompono: il sensore rileva il cambiamento.",
+       "set": {
+        "p1": 0,
+        "sense": 1,
+        "run": 0
+       },
+       "camera": [
+        1.25,
+        0.42,
+        4.2,
+        -0.4,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "Il sensore invia un segnale al circuito di controllo, che decide cosa fare.",
+       "set": {
+        "sig": 1
+       },
+       "camera": [
+        0.1,
+        0.35,
+        5.6,
+        -0.5,
+        0.9,
+        0
+       ]
+      },
+      {
+       "caption": "Il circuito comanda il motore di fermarsi. Il sensore rileva, il circuito decide, il motore esegue.",
+       "set": {
+        "mot": 1,
+        "run": 0
+       },
+       "camera": [
+        0.1,
+        0.35,
+        5.6,
+        -0.5,
+        0.9,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Un semplice bip",
+     "text": "Il lettore ottico acquisisce il dato scritto nel codice a barre.",
+     "beats": [
+      {
+       "caption": "La cassiera prende il primo prodotto: il sensore torna libero.",
+       "set": {
+        "beam": 0,
+        "sense": 0,
+        "sig": 0,
+        "mot": 0,
+        "hx": 0.12,
+        "hy": 1.3,
+        "hz": -0.1
+       },
+       "camera": [
+        -0.45,
+        0.4,
+        6,
+        0.5,
+        1.35,
+        -0.3
+       ]
+      },
+      {
+       "caption": "Con la mano lo porta davanti al lettore ottico.",
+       "set": {
+        "h1": 1,
+        "hx": 0.95,
+        "hy": 1.55,
+        "hz": 0.05
+       },
+       "camera": [
+        0.5,
+        0.3,
+        4.6,
+        1.1,
+        1.5,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Bip: il codice è stato letto. Il suono conferma l'acquisizione.",
+       "set": {
+        "ring": 1
+       },
+       "camera": [
+        0.5,
+        0.3,
+        4.6,
+        1.1,
+        1.5,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Il prodotto scansionato viene messo da parte.",
+       "set": {
+        "ring": 0,
+        "hx": 2.3,
+        "hy": 0.9,
+        "hz": -0.8
+       },
+       "camera": [
+        -0.45,
+        0.4,
+        6,
+        0.5,
+        1.35,
+        -0.3
+       ]
+      },
+      {
+       "caption": "Con il sensore libero il nastro riparte e porta il prodotto successivo.",
+       "set": {
+        "v1": 0,
+        "run": 1,
+        "p2": 0
+       },
+       "camera": [
+        0.25,
+        0.42,
+        9,
+        -0.6,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "Arrivato al sensore, il nastro si ferma di nuovo.",
+       "set": {
+        "run": 0
+       },
+       "camera": [
+        0.25,
+        0.42,
+        9,
+        -0.6,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "La cassiera prende il secondo prodotto e lo passa sul lettore.",
+       "set": {
+        "hx": 0.02,
+        "hy": 1.3,
+        "hz": -0.1
+       },
+       "camera": [
+        -0.45,
+        0.4,
+        6,
+        0.5,
+        1.35,
+        -0.3
+       ]
+      },
+      {
+       "caption": "Il lettore è un dispositivo di acquisizione: raccoglie i dati e li passa al computer.",
+       "set": {
+        "h2": 1,
+        "hx": 0.95,
+        "hy": 1.55,
+        "hz": 0.05
+       },
+       "camera": [
+        0.5,
+        0.3,
+        4.6,
+        1.1,
+        1.5,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Il computer usa il codice per riconoscere il prodotto e mostrarlo sul monitor.",
+       "set": {
+        "ring": 1,
+        "mon": 1
+       },
+       "camera": [
+        -0.25,
+        0.25,
+        4.8,
+        1.3,
+        1.6,
+        -0.2
+       ]
+      }
+     ]
+    },
+    {
+     "title": "L'informazione viene acquisita",
+     "text": "Dal codice (dato) si ricavano nome e prezzo (informazione).",
+     "beats": [
+      {
+       "caption": "Il codice a barre scrive un numero usando barre scure e spazi chiari.",
+       "set": {
+        "ring": 0,
+        "mon": 0,
+        "h2": 0,
+        "v2": 0,
+        "v1": 1,
+        "h1": 1,
+        "zm": 1,
+        "hx": 0.92,
+        "hy": 1.55,
+        "hz": 0.25
+       },
+       "camera": [
+        0,
+        0.08,
+        2.7,
+        0.9,
+        1.55,
+        0.25
+       ]
+      },
+      {
+       "caption": "Il lettore illumina il codice: gli spazi chiari riflettono molta luce, le barre scure poca.",
+       "set": {
+        "scan": 1
+       },
+       "camera": [
+        0,
+        0.08,
+        2.7,
+        0.9,
+        1.55,
+        0.25
+       ]
+      },
+      {
+       "caption": "La sequenza di riflessi è convertita in un numero: è il dato.",
+       "set": {
+        "scan": 0,
+        "dig": 1
+       },
+       "camera": [
+        0.2,
+        0.12,
+        3.4,
+        0.8,
+        1.8,
+        0.2
+       ]
+      },
+      {
+       "caption": "Il sistema cerca quel numero nel catalogo e ottiene nome e prezzo: è l'informazione.",
+       "set": {
+        "info": 1,
+        "mon": 1
+       },
+       "camera": [
+        0,
+        0.2,
+        5,
+        1.1,
+        1.8,
+        0
+       ]
+      },
+      {
+       "caption": "Acquisire dati e ricavarne informazioni è la componente Information.",
+       "set": {
+        "ti": 1
+       },
+       "camera": [
+        0,
+        0.25,
+        5.6,
+        1.1,
+        1.8,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "title": "L'informazione viaggia",
+     "text": "La rete permette a cassa e sistema centrale di scambiarsi i dati.",
+     "beats": [
+      {
+       "caption": "La cassa è collegata in rete al sistema centrale del supermercato.",
+       "set": {
+        "zm": 0,
+        "dig": 0,
+        "info": 0,
+        "ti": 0,
+        "mon": 0,
+        "h1": 0,
+        "v1": 0,
+        "net": 1
+       },
+       "camera": [
+        -0.35,
+        0.35,
+        10.5,
+        2,
+        1.6,
+        -1.2
+       ]
+      },
+      {
+       "caption": "Il codice è inviato come pacchetto di dati al sistema che conserva il catalogo.",
+       "set": {
+        "pk": 1
+       },
+       "camera": [
+        -0.6,
+        0.4,
+        9,
+        2.8,
+        2,
+        -1.6
+       ]
+      },
+      {
+       "caption": "La rete offre più percorsi possibili: quello illuminato è un esempio.",
+       "set": {},
+       "camera": [
+        0.3,
+        0.55,
+        12,
+        0.8,
+        1.3,
+        -0.8
+       ]
+      },
+      {
+       "caption": "Le informazioni sul prodotto tornano alla cassa.",
+       "set": {
+        "pk": 2
+       },
+       "camera": [
+        -0.35,
+        0.35,
+        10.5,
+        2,
+        1.6,
+        -1.2
+       ]
+      },
+      {
+       "caption": "Il monitor le mostra. Trasferire dati tra sistemi è la componente Communication.",
+       "set": {
+        "mon": 1,
+        "tc": 1
+       },
+       "camera": [
+        -0.1,
+        0.3,
+        6,
+        1.4,
+        1.7,
+        -0.3
+       ]
+      }
+     ]
+    },
+    {
+     "title": "La tecnologia entra in azione",
+     "text": "Dispositivi, software e infrastrutture collaborano.",
+     "beats": [
+      {
+       "caption": "Il sensore rileva la presenza dei prodotti.",
+       "set": {
+        "tc": 0,
+        "hl": 1
+       },
+       "camera": [
+        0.9,
+        0.35,
+        6,
+        0,
+        1.3,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Il lettore ottico acquisisce i codici.",
+       "set": {
+        "hl": 2
+       },
+       "camera": [
+        0.5,
+        0.3,
+        4.6,
+        1.1,
+        1.5,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Il computer elabora i dati; il software gestisce la vendita e la ricerca del prodotto.",
+       "set": {
+        "hl": 3
+       },
+       "camera": [
+        -0.3,
+        0.3,
+        5.5,
+        1.5,
+        1.8,
+        -0.3
+       ]
+      },
+      {
+       "caption": "La rete scambia i dati; server e infrastrutture rendono disponibili le informazioni.",
+       "set": {
+        "hl": 4
+       },
+       "camera": [
+        -0.35,
+        0.35,
+        10.5,
+        2,
+        1.6,
+        -1.2
+       ]
+      },
+      {
+       "caption": "Questo insieme di strumenti è la componente Technology.",
+       "set": {
+        "hl": 0,
+        "tt": 1
+       },
+       "camera": [
+        0.3,
+        0.55,
+        12,
+        0.8,
+        1.3,
+        -0.8
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ICT: tutto lavora insieme",
+     "text": "Information and Communication Technology: tecnologie dell'informazione e della comunicazione.",
+     "beats": [
+      {
+       "caption": "Il sensore rileva il prodotto e il nastro si ferma.",
+       "set": {
+        "tt": 0,
+        "mon": 0,
+        "v2": 1,
+        "p2": 0,
+        "beam": 1,
+        "sense": 1,
+        "sig": 1,
+        "mot": 1
+       },
+       "camera": [
+        1.25,
+        0.42,
+        4.2,
+        -0.4,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "La cassiera porta il prodotto al lettore.",
+       "set": {
+        "beam": 0,
+        "sense": 0,
+        "sig": 0,
+        "mot": 0,
+        "h2": 1,
+        "hx": 0.95,
+        "hy": 1.55,
+        "hz": 0.05
+       },
+       "camera": [
+        0.5,
+        0.3,
+        4.6,
+        1.1,
+        1.5,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Il codice è acquisito.",
+       "set": {
+        "ring": 1,
+        "scan": 1
+       },
+       "camera": [
+        0.5,
+        0.3,
+        4.6,
+        1.1,
+        1.5,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Il dato viaggia in rete e il sistema recupera le informazioni.",
+       "set": {
+        "ring": 0,
+        "scan": 0,
+        "pk": 1
+       },
+       "camera": [
+        -0.35,
+        0.35,
+        10.5,
+        2,
+        1.6,
+        -1.2
+       ]
+      },
+      {
+       "caption": "Il monitor mostra prodotto e prezzo.",
+       "set": {
+        "pk": 2,
+        "mon": 1
+       },
+       "camera": [
+        -0.25,
+        0.25,
+        4.8,
+        1.3,
+        1.6,
+        -0.2
+       ]
+      },
+      {
+       "caption": "Information: acquisire e usare. Communication: scambiare. Technology: gli strumenti che lo rendono possibile.",
+       "set": {
+        "ti": 1,
+        "tc": 1,
+        "tt": 1
+       },
+       "camera": [
+        0.3,
+        0.55,
+        12,
+        0.8,
+        1.3,
+        -0.8
+       ]
+      },
+      {
+       "caption": "ICT è l'insieme di dispositivi, software e infrastrutture per acquisire, elaborare, archiviare e trasmettere informazioni.",
+       "set": {
+        "def": 1
+       },
+       "camera": [
+        0.55,
+        0.5,
+        12,
+        0.8,
+        1.3,
+        -0.8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Foto con app di messaggistica",
+   "initial": {
+    "tx": 0,
+    "m": 0,
+    "f": 0,
+    "tm": 0,
+    "tf": 0,
+    "send": 0,
+    "big": 0,
+    "conn": 0,
+    "inf": 0,
+    "hn": 0,
+    "lk": 0,
+    "ti": 0,
+    "tc": 0,
+    "tt": 0,
+    "def": 0,
+    "cam": [
+     -0.3,
+     0.15,
+     7,
+     2.4,
+     1.5,
+     0
+    ]
+   },
+   "steps": [
+    {
+     "title": "Un messaggio dal carrozziere (Information)",
+     "text": "Un messaggio può contenere informazioni di tipo diverso.",
+     "beats": [
+      {
+       "caption": "Il cliente ha aperto la chat nell'app di messaggistica.",
+       "set": {},
+       "camera": [
+        -0.3,
+        0.15,
+        6,
+        2.3,
+        1.5,
+        0
+       ]
+      },
+      {
+       "caption": "Arriva un testo: avvisa che l'auto è pronta per il ritiro.",
+       "set": {
+        "m": 1
+       },
+       "camera": [
+        0,
+        0.08,
+        4,
+        2,
+        1.8,
+        0
+       ]
+      },
+      {
+       "caption": "Arriva anche una foto: mostra il risultato della riparazione.",
+       "set": {
+        "f": 1
+       },
+       "camera": [
+        0.1,
+        0.05,
+        3.8,
+        2,
+        1.3,
+        0
+       ]
+      },
+      {
+       "caption": "La foto aggiunge ciò che le parole da sole non mostrano.",
+       "set": {
+        "big": 1
+       },
+       "camera": [
+        0.25,
+        0,
+        3.1,
+        2,
+        1.1,
+        0
+       ]
+      },
+      {
+       "caption": "Testo e foto sono informazioni che si possono elaborare, archiviare e trasmettere: Information.",
+       "set": {
+        "big": 0,
+        "ti": 1
+       },
+       "camera": [
+        -0.45,
+        0.15,
+        5.5,
+        2.3,
+        1.5,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Comunicare attraverso un'app",
+     "text": "L'app è il servizio con cui le persone si scambiano contenuti.",
+     "beats": [
+      {
+       "caption": "Il carrozziere scrive il messaggio e allega la foto nella stessa app.",
+       "set": {
+        "ti": 0,
+        "m": 0,
+        "f": 0,
+        "tx": 1,
+        "tm": 1,
+        "tf": 1
+       },
+       "camera": [
+        0.35,
+        0.12,
+        4.6,
+        -2,
+        1.5,
+        0
+       ]
+      },
+      {
+       "caption": "Tocca Invia: affida messaggio e foto all'app.",
+       "set": {
+        "send": 1
+       },
+       "camera": [
+        0.15,
+        0.05,
+        3.2,
+        -1.9,
+        1,
+        0
+       ]
+      },
+      {
+       "caption": "L'app gestisce l'invio attraverso la connessione del telefono.",
+       "set": {
+        "send": 0
+       },
+       "camera": [
+        0,
+        0.45,
+        9,
+        0,
+        1.5,
+        0
+       ]
+      },
+      {
+       "caption": "Sul telefono del cliente compaiono testo e foto.",
+       "set": {
+        "m": 1,
+        "f": 1
+       },
+       "camera": [
+        -0.35,
+        0.12,
+        4.6,
+        2,
+        1.5,
+        0
+       ]
+      },
+      {
+       "caption": "App e Internet sono diversi: l'app è il servizio, Internet è la rete che trasporta i dati. Questa è Communication.",
+       "set": {
+        "tc": 1
+       },
+       "camera": [
+        0,
+        0.3,
+        8.5,
+        0.3,
+        1.5,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "title": "La tecnologia che ci collega",
+     "text": "Per comunicare servono dispositivi, software e reti.",
+     "beats": [
+      {
+       "caption": "I due telefoni possono trovarsi in luoghi diversi e lontani.",
+       "set": {
+        "tc": 0
+       },
+       "camera": [
+        0,
+        0.55,
+        10,
+        0,
+        1.3,
+        -1
+       ]
+      },
+      {
+       "caption": "Ognuno si collega a Internet: con il Wi-Fi o con la rete mobile.",
+       "set": {
+        "conn": 1
+       },
+       "camera": [
+        0,
+        0.25,
+        8,
+        0,
+        1.2,
+        0
+       ]
+      },
+      {
+       "caption": "Il Wi-Fi passa da un router; la rete mobile dalle antenne dell'operatore.",
+       "set": {
+        "inf": 1
+       },
+       "camera": [
+        0.45,
+        0.4,
+        10,
+        0,
+        1.5,
+        -2
+       ]
+      },
+      {
+       "caption": "Internet non è un singolo apparecchio: è un insieme di reti collegate tra loro.",
+       "set": {
+        "hn": 1
+       },
+       "camera": [
+        -0.3,
+        0.3,
+        8,
+        0,
+        2.5,
+        -3.6
+       ]
+      },
+      {
+       "caption": "I dati non vanno direttamente da un telefono all'altro: passano dalle reti e dai server del servizio, cifrati.",
+       "set": {
+        "lk": 1
+       },
+       "camera": [
+        -0.6,
+        0.6,
+        12,
+        0,
+        1.5,
+        -2
+       ]
+      },
+      {
+       "caption": "All'arrivo il telefono del cliente mostra la foto completa.",
+       "set": {
+        "big": 1
+       },
+       "camera": [
+        -0.15,
+        0.08,
+        3.8,
+        2,
+        1.3,
+        0
+       ]
+      },
+      {
+       "caption": "Smartphone, app, reti e server: è la componente Technology.",
+       "set": {
+        "big": 0,
+        "hn": 0,
+        "tt": 1
+       },
+       "camera": [
+        0.2,
+        0.55,
+        13,
+        0,
+        1.5,
+        -2
+       ]
+      },
+      {
+       "caption": "Informazioni, comunicazione e tecnologie insieme formano l'ICT.",
+       "set": {
+        "def": 1,
+        "ti": 1,
+        "tc": 1,
+        "tt": 1
+       },
+       "camera": [
+        0.2,
+        0.55,
+        13,
+        0,
+        1.5,
+        -2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

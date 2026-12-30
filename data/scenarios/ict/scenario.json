@@ -1,0 +1,9 @@
+{
+  "id": "ict",
+  "type": "ict",
+  "title": "ICT: Information and Communication Technology",
+  "description": "Come le tecnologie acquisiscono, elaborano e trasmettono informazioni: la spesa alla cassa e una foto inviata con un'app di messaggistica.",
+  "dataRefs": {
+    "content": "data/scenarios/ict/content.json"
+  }
+}

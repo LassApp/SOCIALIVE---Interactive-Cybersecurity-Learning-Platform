@@ -8,6 +8,7 @@ const llm = require("./llm.spec.js");
 const packet = require("./packet.spec.js");
 const disk = require("./disk.spec.js");
 const ioDevices = require("./io.spec.js");
+const ict = require("./ict.spec.js");
 const stepFlow = require("./stepFlow.spec.js");
 const http = require("./http.spec.js");
 const cookie = require("./cookie.spec.js");
@@ -20,6 +21,7 @@ async function main() {
   summaries.push(await login.run());
   summaries.push(await home.run());
   summaries.push(await scenario.run());
+  summaries.push(await ict.run());
   summaries.push(await phishing.run());
   summaries.push(await sidebar.run());
   summaries.push(await token.run());

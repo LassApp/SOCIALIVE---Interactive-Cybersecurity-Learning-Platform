@@ -1,0 +1,9 @@
+/* Scenario ICT. Barra e controlli: classi sl-disk-compare__* (disk-compare.css). */
+.sl-ict{max-width:920px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sl-space-3)}
+.sl-ict__panel{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sl-space-3)}
+.sl-ict__panel[hidden],.sl-ict__definition[hidden]{display:none}
+.sl-ict__paths{display:flex;flex-wrap:wrap;gap:var(--sl-space-2)}
+.sl-ict .sl-button{min-height:44px}
+.sl-ict canvas{width:100%;display:block;border:1px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-lg)}
+.sl-ict__caption{min-height:4.5em;text-align:center;font-weight:var(--sl-font-weight-medium);line-height:var(--sl-line-height-relaxed)}
+.sl-ict__definition{padding:var(--sl-space-4);border:2px solid var(--sl-color-primary-600);border-radius:var(--sl-radius-lg);background:var(--sl-color-bg-surface);font-weight:var(--sl-font-weight-semibold);line-height:var(--sl-line-height-relaxed)}

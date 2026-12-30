@@ -139,7 +139,7 @@ async function run() {
   await suite.test("registrazione: modules.json elenca lo scenario in Computer Essentials (dopo gli altri due; segue Codice binario) e scenario.json usa il type display-pixels", () => {
     const modules = JSON.parse(fs.readFileSync(path.join(APP_ROOT, "data/modules.json"), "utf8")).modules;
     const area = modules.find((m) => m.id === "computer-essentials");
-    assert.deepEqual(area.scenarios.map((s) => s.id), ["hdd-vs-ssd", "input-output", "monitor-pixel", "codice-binario"]);
+    assert.deepEqual(area.scenarios.map((s) => s.id), ["hdd-vs-ssd", "input-output", "monitor-pixel", "codice-binario", "ict"]);
     const sc = JSON.parse(fs.readFileSync(path.join(APP_ROOT, "data/scenarios/monitor-pixel/scenario.json"), "utf8"));
     assert.equal(sc.type, "display-pixels");
   });

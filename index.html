@@ -65,6 +65,7 @@
   <link rel="stylesheet" href="css/scenarios/packet-journey.css" />
   <link rel="stylesheet" href="css/scenarios/disk-compare.css" />
   <link rel="stylesheet" href="css/scenarios/io-devices.css" />
+  <link rel="stylesheet" href="css/scenarios/ict.css" />
   <link rel="stylesheet" href="css/scenarios/http-vs-https.css" />
   <link rel="stylesheet" href="css/scenarios/cookie.css" />
   <link rel="stylesheet" href="css/scenarios/home-network.css" />
@@ -93,6 +94,7 @@
     import { renderLlmResponseCycle } from "./js/scenarios/renderers/llmResponseCycleRenderer.js";
     import { renderPacketJourney } from "./js/scenarios/renderers/packetJourneyRenderer.js";
     import { renderDiskCompare } from "./js/scenarios/renderers/diskCompareRenderer.js";
+    import { renderIct } from "./js/scenarios/renderers/ictRenderer.js";
     import { renderIoDevices } from "./js/scenarios/renderers/ioDevicesRenderer.js";
     import { renderHttpCompare } from "./js/scenarios/renderers/httpCompareRenderer.js";
     import { renderCookie } from "./js/scenarios/renderers/cookieRenderer.js";
@@ -113,6 +115,7 @@
     registerRenderer("binary-code", renderBinaryCode);
     registerRenderer("disk-compare", renderDiskCompare);
     registerRenderer("io-devices", renderIoDevices);
+    registerRenderer("ict", renderIct);
     registerRenderer("http-compare", renderHttpCompare);
     registerRenderer("cookie-journey", renderCookie);
     registerRenderer("home-network", renderHomeNetwork);
