@@ -728,7 +728,7 @@ async function run() {
       await openScenariosMenu(page);
       await expandSidebarGroup(page, "Cybersecurity");
       const labels = await page.locator(".sl-sidebar__group-list .sl-sidebar__link").allTextContents();
-      assert.deepEqual(labels.map((t) => t.trim()), ["Oversharing", "Keylogger", "Phishing", "Evil Twin Wi-Fi", "Tokenizzazione", "Allucinazioni", "Viaggio dei dati", "HTTP vs HTTPS", "Cookie", "La rete di casa", "HDD vs SSD", "Dispositivi di input e output", "Il monitor: pixel e proporzioni", "Codice binario: il gioco dei cinque fogli", "ICT: Information and Communication Technology"]);
+      assert.deepEqual(labels.map((t) => t.trim()), ["Oversharing", "Keylogger", "Phishing", "Evil Twin Wi-Fi", "Tokenizzazione", "Allucinazioni", "Viaggio dei dati", "HTTP vs HTTPS", "Cookie", "La rete di casa", "Le reti: dal personale al globale", "HDD vs SSD", "Dispositivi di input e output", "Il monitor: pixel e proporzioni", "Codice binario: il gioco dei cinque fogli", "ICT: Information and Communication Technology"]);
     });
 
     await suite.test("click su Evil Twin Wi-Fi -> #/scenario/evil-twin-wifi, chrome:none rispettato", async () => {

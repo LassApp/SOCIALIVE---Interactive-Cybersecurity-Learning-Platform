@@ -1,0 +1,73 @@
+/* net-scales.css — scenario «Le reti: dal personale al globale». La scena 3D è sempre scura. */
+.sl-reti-root{padding:var(--sl-space-5) var(--sl-space-4);overflow-x:clip}
+.sl-reti-root>*{min-width:0}
+.sl-reti-card{padding:var(--sl-space-4);background:var(--sl-color-bg-surface);border:1px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-lg);box-shadow:var(--sl-shadow-1);min-width:0;overflow-wrap:anywhere}
+.sl-reti-h2{font-size:var(--sl-font-size-md);margin-bottom:var(--sl-space-3)}
+.sl-reti-step-title{font-family:Georgia,"Times New Roman",serif}
+.sl-reti-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--sl-space-4);align-items:start}
+@media(max-width:1099px){.sl-reti-main{grid-template-columns:minmax(0,1fr)}}
+.sl-reti-col{display:grid;gap:var(--sl-space-4);min-width:0}
+.sl-reti-note{display:grid;gap:6px;padding-left:18px;list-style:disc;color:var(--sl-color-text-secondary);font-size:.88rem;line-height:1.5}
+/* stage */
+.sl-reti-stage{position:relative;aspect-ratio:1000/640;overflow:hidden;border-radius:var(--sl-radius-lg);background:radial-gradient(120% 95% at 50% 38%,#1a2250 0%,#0d1130 55%,#080a18 100%);isolation:isolate}
+.sl-reti-stage--narrow{aspect-ratio:1/1.05}
+.sl-reti-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sl-reti-labels,.sl-reti-tokens,.sl-reti-hud{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sl-reti-lbl{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px/1.15 var(--sl-font-family-base);color:#e8ecf8;padding:3px 9px;border-radius:999px;background:rgba(9,12,28,.82);border:1.5px solid var(--c,#8d96b8);will-change:transform,opacity}
+.sl-reti-lbl[hidden]{display:none}
+.sl-reti-lbl--strong{font-weight:700;font-size:14px;background:rgba(9,12,28,.9)}
+.sl-reti-lbl--tag{font-size:12px;font-weight:600;padding:2px 8px}
+.sl-reti-lbl--name{background:#e8ecf8;color:#0b0e1a;border-color:#e8ecf8;font-weight:700}
+.sl-reti-lbl--sum{font-size:18px;font-weight:800;letter-spacing:.06em;padding:4px 16px}
+.sl-reti-lbl--bad{color:#ffd2d2}
+.sl-reti-stage--narrow .sl-reti-lbl{font-size:11px;padding:2px 6px}
+.sl-reti-tok{position:absolute;left:0;top:0;will-change:transform,opacity;filter:drop-shadow(0 0 6px rgba(160,180,255,.7))}
+.sl-reti-tok[hidden]{display:none}
+.sl-reti-tok svg{width:100%;height:100%;display:block;overflow:visible}
+.sl-reti-tok__edge{fill:none;stroke-width:3.4;stroke-linecap:round}
+/* HUD */
+.sl-reti-type{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:12px;background:rgba(9,12,28,.84);border:1.5px solid var(--c,#8d96b8);color:#e8ecf8}
+.sl-reti-type b{font-size:22px;letter-spacing:.08em;color:var(--c)}.sl-reti-type span{font-size:12px;color:#c3cbe6}
+.sl-reti-type[hidden],.sl-reti-scale[hidden],.sl-reti-ladder[hidden],.sl-reti-net[hidden]{display:none}
+.sl-reti-scale{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:3px;padding:6px 10px;border-radius:10px;background:rgba(9,12,28,.84);color:#e8ecf8;font-size:12px}
+.sl-reti-scale small{color:#aeb7d6;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.sl-reti-scale__bar{display:block;height:6px;border:2px solid #e8ecf8;border-top:none;box-sizing:border-box}
+.sl-reti-scale__txt{font-weight:700}
+.sl-reti-ladder{pointer-events:auto;position:absolute;right:12px;bottom:12px;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(9,12,28,.84);list-style:none}
+.sl-reti-ladder__btn{min-height:44px;white-space:nowrap;padding:0 12px;border-radius:999px;font:600 12px/1 var(--sl-font-family-base);color:#c3cbe6;background:transparent;border:1.5px solid #4a5480;cursor:pointer;transition:background-color .3s,border-color .3s}
+.sl-reti-ladder__btn:hover{border-color:#a78bfa;color:#fff}
+.sl-reti-ladder__btn:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.sl-reti-ladder__btn[aria-pressed="true"]{color:#fff;border-color:#a78bfa;background:rgba(167,139,250,.28)}
+.sl-reti-stage--narrow .sl-reti-ladder{left:6px;right:6px;bottom:6px;flex-wrap:wrap;justify-content:center;gap:4px;border-radius:14px}
+.sl-reti-stage--narrow .sl-reti-ladder__btn{padding:0 9px}
+.sl-reti-stage--narrow .sl-reti-scale{display:none}
+.sl-reti-stage--narrow{aspect-ratio:1/1.15}
+.sl-reti-net{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:12px;background:rgba(9,12,28,.84);color:#c3cbe6;font-size:13px;font-weight:600}
+.sl-reti-net svg{width:34px;height:24px}
+/* didascalia */
+.sl-reti-cap{display:flex;gap:10px;align-items:baseline;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--sl-color-bg-elevated);font-size:.92rem;line-height:1.5;min-height:3.4em}
+.sl-reti-cap[hidden]{display:none}
+.sl-reti-cap__k,.sl-reti-kicker{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sl-color-primary-600)}
+.sl-reti-cap[data-kind=clar] .sl-reti-cap__k{color:var(--sl-color-warning-text)}
+.sl-reti-cap[data-kind=keep] .sl-reti-cap__k{color:var(--sl-color-success-700,#0f6b44)}
+.sl-reti-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 16px;margin-top:10px;font-size:.8rem;color:var(--sl-color-text-secondary)}
+.sl-reti-legend li{display:flex;align-items:center;gap:8px}.sl-reti-legend svg{width:46px;height:12px;flex:none;background:#0b0e1a;border-radius:6px}
+/* pannello spiegazione */
+.sl-reti-blocks{display:grid;gap:12px}
+.sl-reti-block{display:grid;gap:2px;padding-left:12px;border-left:3px solid var(--sl-color-primary-600)}
+.sl-reti-block--clar{border-left-color:var(--sl-color-warning-500)}.sl-reti-block--keep{border-left-color:var(--sl-color-success-500)}.sl-reti-block--how{border-left-color:var(--sl-color-info-500)}
+.sl-reti-block--clar .sl-reti-kicker{color:var(--sl-color-warning-text)}
+.sl-reti-block--keep .sl-reti-kicker{color:var(--sl-color-success-700,#0f6b44)}
+.sl-reti-text{line-height:1.55;font-size:.95rem}
+.sl-reti-actions{display:flex;gap:var(--sl-space-2);flex-wrap:wrap;margin-top:var(--sl-space-4)}.sl-reti-actions .sl-button{min-height:48px}
+.sl-reti-table{margin:12px 0 0;overflow-x:auto}
+.sl-reti-table table{width:100%;border-collapse:collapse;font-size:.88rem}
+.sl-reti-table th,.sl-reti-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--sl-color-border-subtle);vertical-align:top}
+.sl-reti-table tbody tr:hover,.sl-reti-table tbody tr:focus{background:var(--sl-color-bg-hover);outline:none}
+.sl-reti-t-pan{color:#0e7c8a}.sl-reti-t-lan{color:#b4570a}.sl-reti-t-man{color:#2c46c9}.sl-reti-t-wan{color:#6b3fd4}
+[data-theme=dark] .sl-reti-t-pan{color:#4dd0e1}[data-theme=dark] .sl-reti-t-lan{color:#ff9f43}[data-theme=dark] .sl-reti-t-man{color:#8fa6ff}[data-theme=dark] .sl-reti-t-wan{color:#c2adff}
+@media(prefers-reduced-motion:reduce){.sl-reti-ladder__btn{min-height:44px;white-space:nowrap;padding:0 12px;border-radius:999px;font:600 12px/1 var(--sl-font-family-base);color:#c3cbe6;background:transparent;border:1.5px solid #4a5480;cursor:pointer;transition:background-color .3s,border-color .3s}
+.sl-reti-ladder__btn:hover{border-color:#a78bfa;color:#fff}
+.sl-reti-ladder__btn:focus-visible{outline:3px solid #fff;outline-offset:1px}}
+.sl-reti-lbl--wrap{white-space:normal!important;width:118px;text-align:center;line-height:1.25}
+.sl-reti-table td:first-child,.sl-reti-table th:first-child{white-space:nowrap}

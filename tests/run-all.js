@@ -15,6 +15,7 @@ const cookie = require("./cookie.spec.js");
 const network = require("./network.spec.js");
 const display = require("./display.spec.js");
 const binary = require("./binary.spec.js");
+const netScales = require("./netScales.spec.js");
 
 async function main() {
   const summaries = [];
@@ -35,6 +36,7 @@ async function main() {
   summaries.push(await network.run());
   summaries.push(await display.run());
   summaries.push(await binary.run());
+  summaries.push(await netScales.run());
 
   const totalChecks = summaries.reduce((sum, s) => sum + s.total, 0);
   const totalFailed = summaries.reduce((sum, s) => sum + s.failed, 0);

@@ -1,0 +1,9 @@
+{
+  "id": "le-reti",
+  "type": "net-scales",
+  "title": "Le reti: dal personale al globale",
+  "description": "PAN, LAN, MAN e WAN: come cresce l'estensione geografica di una rete, dai dispositivi personali al pianeta.",
+  "dataRefs": {
+    "content": "data/scenarios/le-reti/content.json"
+  }
+}

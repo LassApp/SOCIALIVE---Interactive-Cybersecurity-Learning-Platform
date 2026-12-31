@@ -1,0 +1,342 @@
+{
+  "title": "Le reti: dal personale al globale",
+  "badge": "Reti",
+  "kinds": {
+    "def": "Definizione",
+    "how": "Come funziona",
+    "clar": "Chiarimento",
+    "keep": "Da ricordare"
+  },
+  "steps": [
+    {
+      "stepper": "PAN: la rete intorno a noi",
+      "title": "PAN — la rete intorno a noi",
+      "type": "PAN",
+      "blocks": [
+        {
+          "k": "def",
+          "t": "Una PAN (Personal Area Network) è una rete che collega pochi dispositivi vicini a una persona, entro pochi metri."
+        },
+        {
+          "k": "how",
+          "t": "I dispositivi comunicano con tecnologie a corto raggio. Il Bluetooth è la più comune, ma esistono anche NFC e USB."
+        },
+        {
+          "k": "clar",
+          "t": "Una PAN non richiede Internet: i dispositivi si scambiano dati direttamente tra loro."
+        },
+        {
+          "k": "keep",
+          "t": "PAN = pochi dispositivi, vicinissimi, di una sola persona."
+        }
+      ],
+      "caps": {
+        "c0": {
+          "k": "clar",
+          "t": "Finché non comunicano tra loro, i tre dispositivi sono oggetti separati: non formano una rete."
+        },
+        "c1": {
+          "k": "how",
+          "t": "Un collegamento wireless a corto raggio unisce smartphone e smartwatch: due dispositivi che si scambiano dati formano già una rete."
+        },
+        "c2": {
+          "k": "how",
+          "t": "Anche gli auricolari si collegano allo smartphone, che fa da riferimento per gli altri dispositivi."
+        },
+        "c3": {
+          "k": "def",
+          "t": "L'estensione di una PAN è l'area intorno alla persona: pochi metri."
+        },
+        "c4": {
+          "k": "clar",
+          "t": "Per scambiarsi questi dati i dispositivi non passano da Internet."
+        }
+      }
+    },
+    {
+      "stepper": "LAN: la rete di un edificio",
+      "title": "LAN — la rete di un edificio",
+      "type": "LAN",
+      "blocks": [
+        {
+          "k": "def",
+          "t": "Una LAN (Local Area Network) collega computer, stampanti e altri dispositivi in uno spazio limitato, come un negozio, un ufficio o una scuola."
+        },
+        {
+          "k": "how",
+          "t": "Il router fa da punto di collegamento: i dispositivi usano un cavo Ethernet oppure il Wi-Fi, anche nella stessa LAN."
+        },
+        {
+          "k": "clar",
+          "t": "Ethernet (cavo): di solito offre stabilità e prestazioni prevedibili.",
+          "tag": "Ethernet"
+        },
+        {
+          "k": "clar",
+          "t": "Wi-Fi: offre comodità e mobilità; distanza, ostacoli e interferenze possono influenzare il segnale.",
+          "tag": "Wi-Fi"
+        },
+        {
+          "k": "clar",
+          "t": "Il Wi-Fi non è lento per natura: le prestazioni dipendono dalla tecnologia usata e dalle condizioni."
+        },
+        {
+          "k": "keep",
+          "t": "LAN = rete confinata in un edificio o in un'area limitata."
+        }
+      ],
+      "caps": {
+        "c0": {
+          "k": "how",
+          "t": "Lo smartphone di Marco, che nella PAN è già collegato agli altri suoi dispositivi, può anche collegarsi alla rete del negozio."
+        },
+        "c1": {
+          "k": "how",
+          "t": "I cavi Ethernet portano i dati dal router a computer, cassa e stampante: il collegamento è fisico."
+        },
+        "c2": {
+          "k": "how",
+          "t": "Smartphone e telecamera usano il Wi-Fi: i dati viaggiano via radio, senza cavo."
+        },
+        "c3": {
+          "k": "clar",
+          "t": "Un ostacolo tra router e dispositivo può indebolire il segnale Wi-Fi: dipende dalle condizioni, non è un limite della tecnologia."
+        },
+        "c4": {
+          "k": "def",
+          "t": "La rete resta dentro il negozio: la LAN è limitata a quello spazio."
+        },
+        "c5": {
+          "k": "how",
+          "t": "Cavo e Wi-Fi convivono nella stessa LAN: un documento raggiunge la stampante con entrambi i tipi di collegamento."
+        }
+      }
+    },
+    {
+      "stepper": "MAN: la rete di una città",
+      "title": "MAN — la rete di una città",
+      "type": "MAN",
+      "blocks": [
+        {
+          "k": "def",
+          "t": "Una MAN (Metropolitan Area Network) collega più reti locali (LAN) distribuite in una città o in un'area metropolitana."
+        },
+        {
+          "k": "how",
+          "t": "Ogni sede ha la propria LAN; i collegamenti tra le sedi le uniscono in una rete più ampia."
+        },
+        {
+          "k": "clar",
+          "t": "In questo esempio i collegamenti convergono su un punto centrale, ma non è l'unica struttura possibile per una MAN."
+        },
+        {
+          "k": "clar",
+          "t": "Se il punto centrale si interrompe, le sedi che dipendono da esso non comunicano più: è un punto di guasto. Le parti con collegamenti indipendenti restano attive."
+        },
+        {
+          "k": "keep",
+          "t": "Con percorsi alternativi (ridondanza) una MAN resiste ai guasti."
+        }
+      ],
+      "caps": {
+        "c0": {
+          "k": "def",
+          "t": "Ogni edificio contiene una piccola LAN: la MAN nasce dall'unione di più reti locali."
+        },
+        "c1": {
+          "k": "how",
+          "t": "I collegamenti tra le sedi estendono la rete su tutta l'area urbana."
+        },
+        "c2": {
+          "k": "how",
+          "t": "I dati tra due negozi passano dal punto centrale di collegamento."
+        },
+        "c3": {
+          "k": "clar",
+          "t": "Il guasto del punto centrale interrompe le comunicazioni delle sedi che passano da lì."
+        },
+        "c4": {
+          "k": "clar",
+          "t": "Le sedi con un collegamento indipendente continuano a comunicare."
+        },
+        "c5": {
+          "k": "keep",
+          "t": "Un percorso alternativo tra i negozi rende la rete meno dipendente da un unico punto."
+        }
+      }
+    },
+    {
+      "stepper": "WAN: una rete che attraversa il mondo",
+      "title": "WAN — una rete che attraversa il mondo",
+      "type": "WAN",
+      "blocks": [
+        {
+          "k": "def",
+          "t": "Una WAN (Wide Area Network) collega reti geograficamente lontane: può attraversare città, nazioni e continenti e unire LAN e MAN."
+        },
+        {
+          "k": "how",
+          "t": "Internet è l'esempio principale: una rete di reti, formata da moltissime infrastrutture interconnesse in tutto il mondo."
+        },
+        {
+          "k": "clar",
+          "t": "Internet non ha un unico centro e i dispositivi non sono collegati direttamente a tutti gli altri: i dati passano da una rete all'altra attraverso più collegamenti."
+        },
+        {
+          "k": "clar",
+          "t": "Non tutte le WAN sono Internet: anche un'azienda può collegare sedi lontane con una WAN privata."
+        }
+      ],
+      "caps": {
+        "c0": {
+          "k": "def",
+          "t": "Una città è solo una piccola parte di un territorio più grande: la regione."
+        },
+        "c1": {
+          "k": "def",
+          "t": "La regione fa parte di una nazione, e le reti di una WAN possono trovarsi in nazioni diverse."
+        },
+        "c2": {
+          "k": "def",
+          "t": "Le reti sono distribuite sull'intero pianeta: la WAN supera i confini di città e nazioni."
+        },
+        "c3": {
+          "k": "how",
+          "t": "Ogni punto luminoso rappresenta una rete o un'infrastruttura; le linee sono collegamenti tra reti."
+        },
+        "c4": {
+          "k": "clar",
+          "t": "Ogni rete è collegata solo ad alcune altre: i dati compiono più tappe, senza un centro unico."
+        },
+        "reg": {
+          "k": "def",
+          "t": "Una regione comprende molte città: una WAN può collegare reti di città diverse."
+        },
+        "con": {
+          "k": "def",
+          "t": "Un continente comprende molte nazioni: i collegamenti di una WAN attraversano i confini."
+        }
+      }
+    },
+    {
+      "stepper": "Riepilogo: quattro reti, quattro scale",
+      "title": "Riepilogo — quattro reti, quattro scale",
+      "type": "",
+      "blocks": [
+        {
+          "k": "keep",
+          "t": "Cambia la scala geografica, non lo scopo: ogni rete collega dispositivi o altre reti."
+        },
+        {
+          "k": "keep",
+          "t": "Una rete più piccola può far parte di una più grande: una PAN può collegarsi a una LAN, più LAN formano una MAN, e LAN e MAN si uniscono in una WAN."
+        }
+      ],
+      "caps": {
+        "c0": {
+          "k": "keep",
+          "t": "Le dimensioni dei quattro modelli sono rappresentate in proporzione crescente, non in scala reale."
+        },
+        "c1": {
+          "k": "keep",
+          "t": "Stessa idea, scale diverse: dal dispositivo personale al pianeta."
+        }
+      }
+    }
+  ],
+  "wanLevels": [
+    "Città",
+    "Regione",
+    "Nazione",
+    "Continente",
+    "Pianeta"
+  ],
+  "types": {
+    "PAN": "Personal Area Network",
+    "LAN": "Local Area Network",
+    "MAN": "Metropolitan Area Network",
+    "WAN": "Wide Area Network"
+  },
+  "summary": {
+    "head": [
+      "Tipo",
+      "Estensione",
+      "Esempio"
+    ],
+    "rows": [
+      [
+        "PAN",
+        "Intorno a una persona",
+        "Smartphone e auricolari Bluetooth"
+      ],
+      [
+        "LAN",
+        "Edificio o area limitata",
+        "Rete del negozio di Marco"
+      ],
+      [
+        "MAN",
+        "Città o area metropolitana",
+        "Reti dei punti vendita di una città"
+      ],
+      [
+        "WAN",
+        "Area geografica molto estesa",
+        "Reti distribuite tra nazioni e continenti"
+      ]
+    ]
+  },
+  "legend": [
+    {
+      "sw": "pan",
+      "text": "Azzurra, puntinata: collegamento wireless a corto raggio (es. Bluetooth)"
+    },
+    {
+      "sw": "eth",
+      "text": "Arancione, continua: cavo Ethernet"
+    },
+    {
+      "sw": "wifi",
+      "text": "Verde, puntinata: collegamento Wi-Fi"
+    },
+    {
+      "sw": "man",
+      "text": "Blu, continua: collegamento tra sedi della città"
+    },
+    {
+      "sw": "wan",
+      "text": "Viola, continua: collegamento geografico tra reti lontane"
+    }
+  ],
+  "info": [
+    "Le distanze non sono in scala: la vista passa da circa 2 m a oltre 10.000 km. Il righello in basso a sinistra indica l'ordine di grandezza reale della scena.",
+    "I dispositivi sono ingranditi per renderli leggibili, e i segnaposto delle sedi nella città hanno dimensione costante sullo schermo.",
+    "Il Bluetooth è un esempio comune di tecnologia per una PAN, non l'unica: esistono anche NFC e USB.",
+    "I valori di estensione (pochi metri, edificio, città, intero pianeta) sono ordini di grandezza indicativi: i confini tra le categorie non sono rigidi.",
+    "Il punto centrale della MAN è un esempio didattico: molte MAN reali sono progettate ad anello o a maglia, con percorsi alternativi.",
+    "Il simbolo dei dati è una rappresentazione: nella realtà i dati sono suddivisi in pacchetti, come mostra lo scenario «Viaggio dei dati»."
+  ],
+  "ui": {
+    "infoButton": "Informazioni sulle semplificazioni",
+    "infoTitle": "Semplificazioni didattiche",
+    "scale": "Scala",
+    "noInternet": "Internet non necessario",
+    "explain": "Spiegazione",
+    "legend": "Legenda dei collegamenti",
+    "ladder": "Livelli di scala della WAN",
+    "scene": "Scena 3D: dai dispositivi personali di Marco al negozio, alla città, fino al pianeta Terra, con le reti che li collegano."
+  },
+  "flow": {
+    "stepperAria": "Passaggi dello scenario",
+    "stepCounter": "Passaggio {n} di {total}",
+    "stepLocked": "Completa prima il passaggio precedente",
+    "stepLockedSr": "bloccato",
+    "stepDone": "completato",
+    "settings": "Impostazioni dell'animazione",
+    "speedGroup": "Velocità dell'animazione",
+    "proceedBusy": "Attendi la fine dell'animazione",
+    "next": "Prosegui",
+    "replay": "Rivedi",
+    "restart": "Ricomincia"
+  }
+}

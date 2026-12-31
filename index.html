@@ -69,6 +69,7 @@
   <link rel="stylesheet" href="css/scenarios/http-vs-https.css" />
   <link rel="stylesheet" href="css/scenarios/cookie.css" />
   <link rel="stylesheet" href="css/scenarios/home-network.css" />
+  <link rel="stylesheet" href="css/scenarios/net-scales.css" />
   <link rel="stylesheet" href="css/scenarios/display-pixels.css" />
   <link rel="stylesheet" href="css/components/menu-toggle.css" />
   <link rel="stylesheet" href="css/scenarios/binary-code.css" />
@@ -99,6 +100,7 @@
     import { renderHttpCompare } from "./js/scenarios/renderers/httpCompareRenderer.js";
     import { renderCookie } from "./js/scenarios/renderers/cookieRenderer.js";
     import { renderHomeNetwork } from "./js/scenarios/renderers/homeNetworkRenderer.js";
+    import { renderNetScales } from "./js/scenarios/renderers/netScalesRenderer.js";
     import { renderDisplayPixels } from "./js/scenarios/renderers/displayRenderer.js";
     import { renderBinaryCode } from "./js/scenarios/renderers/binaryRenderer.js";
 
@@ -119,6 +121,7 @@
     registerRenderer("http-compare", renderHttpCompare);
     registerRenderer("cookie-journey", renderCookie);
     registerRenderer("home-network", renderHomeNetwork);
+    registerRenderer("net-scales", renderNetScales);
 
     registerRoute("#/login", createLoginPageController, { protected: false, title: "Accedi" });
     registerRoute("#/home", createHomePageController, { protected: true, title: "Home" });

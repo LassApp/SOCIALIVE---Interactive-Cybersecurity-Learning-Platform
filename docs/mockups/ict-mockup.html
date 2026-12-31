@@ -1,0 +1,3183 @@
+<!DOCTYPE html><html lang="it" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mockup ICT</title><style>/**
+ * reset.css
+ * -----------------------------------------------------------------------
+ * Reset moderno e minimale. Deliberatamente agnostico rispetto al design
+ * system: nessuna custom property --sl-* qui dentro. Le scelte
+ * specifiche di SOCIALIVE (colori, focus ring, utility) vivono in
+ * global.css, un livello sopra.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Rimosso lo stile lista di default: i componenti che presentano
+   contenuto realmente enumerativo (fuori dal design system, es. testo
+   generato dallo scenario) devono reintrodurre list-style esplicitamente. */
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+}
+/**
+ * colors.css
+ * -----------------------------------------------------------------------
+ * PALETTE PRIMITIVA (theme-agnostic).
+ *
+ * Nota architetturale: il documento di Fase 1 elenca "colors.css" tra i
+ * token "comuni ai due temi", ma i colori semantici (bg, text, border...)
+ * per definizione CAMBIANO tra Light e Dark. Per risolvere la tensione
+ * senza duplicare valori, questo file contiene SOLO i colori primitivi
+ * (la tinta grezza, es. "che blu è il blu di brand"), mentre
+ * css/themes/theme-light.css e theme-dark.css mappano questi primitivi
+ * sui token *semantici* (--sl-color-bg-surface, --sl-color-text-primary...)
+ * usati realmente dai componenti.
+ *
+ * Nessun componente deve MAI referenziare direttamente un --sl-palette-*.
+ * I componenti usano esclusivamente i token semantici definiti nei theme.
+ *
+ * Ogni combinazione qui sotto è stata verificata per contrasto WCAG AA
+ * (vedi commenti nei file theme-light.css / theme-dark.css per i risultati).
+ */
+
+:root {
+  /* Grigi neutri — sfondi, testo, bordi */
+  --sl-palette-gray-0: #ffffff;
+  --sl-palette-gray-50: #f7f8fa;
+  --sl-palette-gray-100: #eef0f3;
+  --sl-palette-gray-200: #e2e5ea;
+  --sl-palette-gray-300: #cbd0d8;
+  --sl-palette-gray-400: #a6acb8;
+  --sl-palette-gray-500: #7a8190;
+  --sl-palette-gray-600: #5b6272;
+  --sl-palette-gray-700: #434957;
+  --sl-palette-gray-800: #2c3038;
+  --sl-palette-gray-900: #1a1c21;
+  --sl-palette-gray-950: #101216;
+
+  /* Brand primario */
+  --sl-palette-primary-50: #eef1ff;
+  --sl-palette-primary-100: #dce3ff;
+  --sl-palette-primary-200: #b9c7ff;
+  --sl-palette-primary-300: #8fa3ff;
+  --sl-palette-primary-400: #6b85ff;
+  --sl-palette-primary-500: #4f6bff;
+  --sl-palette-primary-600: #3951e0;
+  --sl-palette-primary-700: #2c3eb8;
+  --sl-palette-primary-800: #232f8c;
+  --sl-palette-primary-900: #1c2569;
+
+  /* Stati semantici: successo, avviso, errore, informazione.
+     Scala a 5 passi (50/300/500/700/900) per coprire sia l'uso
+     "soft" (tinta chiara + testo scuro) sia l'uso su sfondo scuro
+     (tinta scura + testo chiaro), entrambi verificati AA. */
+  --sl-palette-success-50: #eafbf0;
+  --sl-palette-success-300: #7fe3b4;
+  --sl-palette-success-500: #1fa971;
+  --sl-palette-success-700: #0f6b44;
+  --sl-palette-success-900: #123024;
+
+  /* Nota: il valore -500 originario (#e3a008) non raggiungeva il rapporto
+     3:1 nemmeno per uso decorativo/icona (2.26:1, verificato con script di
+     controllo contrasto). Sostituito con una tonalità più scura a parità
+     di intento cromatico (ambra). */
+  --sl-palette-warning-50: #fff7e6;
+  --sl-palette-warning-300: #f5cb6b;
+  --sl-palette-warning-500: #b8760a;
+  --sl-palette-warning-700: #7a5206;
+  --sl-palette-warning-900: #332404;
+
+  --sl-palette-error-50: #fdeeee;
+  --sl-palette-error-300: #f3a39c;
+  --sl-palette-error-500: #e1483d;
+  --sl-palette-error-700: #8e2e27;
+  --sl-palette-error-900: #341613;
+
+  --sl-palette-info-50: #eaf6ff;
+  --sl-palette-info-300: #8ad1f5;
+  --sl-palette-info-500: #1e9de3;
+  --sl-palette-info-700: #12628f;
+  --sl-palette-info-900: #0f2c3d;
+}
+/**
+ * spacing.css
+ * -----------------------------------------------------------------------
+ * Grid di spaziatura a 4px. Valori in px (non rem) perché qui l'obiettivo
+ * è l'allineamento pixel-perfect alla grid, non la scalabilità col
+ * font-size dell'utente (quella è demandata a typography.css, dove i
+ * valori sono in rem per rispetto dell'accessibilità / zoom testo).
+ */
+
+:root {
+  --sl-space-0: 0px;
+  --sl-space-1: 4px;
+  --sl-space-2: 8px;
+  --sl-space-3: 12px;
+  --sl-space-4: 16px;
+  --sl-space-5: 20px;
+  --sl-space-6: 24px;
+  --sl-space-7: 28px;
+  --sl-space-8: 32px;
+  --sl-space-9: 36px;
+  --sl-space-10: 40px;
+  --sl-space-11: 44px;
+  --sl-space-12: 48px;
+}
+/**
+ * typography.css
+ * -----------------------------------------------------------------------
+ * Font di sistema (zero download, massimo realismo e performance).
+ * Dimensioni in rem: rispettano le preferenze di zoom/font-size del
+ * browser dell'utente (requisito di accessibilità, WCAG 1.4.4 / 1.4.10).
+ */
+
+:root {
+  --sl-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Scala modulare, rapporto ~1.2, arrotondata a valori puliti */
+  --sl-font-size-xs: 0.75rem; /* 12px */
+  --sl-font-size-sm: 0.875rem; /* 14px */
+  --sl-font-size-base: 1rem; /* 16px */
+  --sl-font-size-md: 1.125rem; /* 18px */
+  --sl-font-size-lg: 1.25rem; /* 20px */
+  --sl-font-size-xl: 1.5rem; /* 24px */
+  --sl-font-size-2xl: 1.75rem; /* 28px */
+  --sl-font-size-3xl: 2rem; /* 32px */
+
+  --sl-font-weight-regular: 400;
+  --sl-font-weight-medium: 500;
+  --sl-font-weight-semibold: 600;
+  --sl-font-weight-bold: 700;
+
+  --sl-line-height-tight: 1.2;
+  --sl-line-height-base: 1.5;
+  --sl-line-height-relaxed: 1.65;
+}
+/**
+ * radius.css
+ * -----------------------------------------------------------------------
+ * Raggi di bordo condivisi. --sl-radius-full è pensato per avatar/pill.
+ */
+
+:root {
+  --sl-radius-sm: 6px;
+  --sl-radius-md: 10px;
+  --sl-radius-lg: 16px;
+  --sl-radius-full: 9999px;
+}
+/**
+ * shadows.css
+ * -----------------------------------------------------------------------
+ * Tre livelli di elevazione. Volutamente sobri (nessun glow, nessun
+ * effetto "futuristico"): l'obiettivo è credibilità da prodotto reale.
+ *
+ * Nota per il tema Dark: un'ombra nera è poco percepibile su sfondo
+ * scuro. Per questo, nel tema Dark l'elevazione è comunicata
+ * PRINCIPALMENTE tramite superfici via via più chiare
+ * (--sl-color-bg-surface → --sl-color-bg-elevated, vedi theme-dark.css)
+ * e queste ombre restano un rinforzo secondario, non l'unico segnale.
+ */
+
+:root {
+  --sl-shadow-1: 0 1px 2px rgba(16, 18, 20, 0.06), 0 1px 3px rgba(16, 18, 20, 0.08);
+  --sl-shadow-2: 0 2px 4px rgba(16, 18, 20, 0.06), 0 4px 10px rgba(16, 18, 20, 0.1);
+  --sl-shadow-3: 0 4px 10px rgba(16, 18, 20, 0.08), 0 12px 32px rgba(16, 18, 20, 0.16);
+}
+/**
+ * motion.css
+ * -----------------------------------------------------------------------
+ * Durate ed easing condivisi. La riduzione per chi richiede
+ * prefers-reduced-motion è centralizzata QUI (unica fonte di verità:
+ * chi consuma --sl-duration-* ottiene automaticamente animazioni
+ * quasi istantanee, senza dover gestire la media query altrove).
+ *
+ * Un secondo livello di sicurezza, più aggressivo, è comunque presente
+ * in css/base/global.css per i pochi casi che non passano da questi
+ * token (difesa in profondità, non duplicazione: vedi commento lì).
+ */
+
+:root {
+  --sl-duration-fast: 120ms;
+  --sl-duration-base: 200ms;
+  --sl-duration-slow: 320ms;
+  --sl-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sl-duration-fast: 0ms;
+    --sl-duration-base: 0ms;
+    --sl-duration-slow: 0ms;
+  }
+}
+/**
+ * theme-light.css
+ * -----------------------------------------------------------------------
+ * Token SEMANTICI del tema chiaro. Ogni componente usa esclusivamente
+ * questi nomi (mai i --sl-palette-* direttamente).
+ *
+ * Convenzione per il brand (--sl-color-primary-500 / -600), fissata dopo
+ * verifica di contrasto reale (vedi script di controllo eseguito in fase
+ * di progettazione):
+ *   - primary-500 → uso decorativo/icone/controlli UI (soglia 3:1, es.
+ *     icona attiva, spunta di una checkbox, anello di focus adiacente).
+ *     Testo piccolo su questo colore NON garantisce 4.5:1: da evitare.
+ *   - primary-600 → testo/link su sfondo pagina E riempimenti solidi
+ *     (bottoni primari) con testo bianco/inverso: garantisce 6.1:1,
+ *     valido in entrambi i contesti.
+ *
+ * Stessa logica per i colori di stato: la variante "-500" resta per
+ * icone/accenti (verificata ≥3:1 su bg-surface), mentre per badge/toast
+ * con testo si usa la coppia bg-subtle + text (verificata ≥6:1).
+ */
+
+[data-theme="light"] {
+  /* Sfondi */
+  --sl-color-bg-canvas: var(--sl-palette-gray-50);
+  --sl-color-bg-surface: var(--sl-palette-gray-0);
+  --sl-color-bg-elevated: var(--sl-palette-gray-0);
+  --sl-color-bg-hover: rgba(26, 28, 33, 0.04);
+  --sl-color-bg-active: rgba(26, 28, 33, 0.08);
+
+  /* Testo — text-primary/-surface: 17.05:1, text-secondary: 6.11:1 */
+  --sl-color-text-primary: var(--sl-palette-gray-900);
+  --sl-color-text-secondary: var(--sl-palette-gray-600);
+  --sl-color-text-inverse: var(--sl-palette-gray-50);
+
+  /* Bordi — subtle è puramente decorativo (non l'unico segnale di
+     confine, es. una card ha anche sfondo/ombra propri); strong è
+     usato per confini funzionali (input, ecc.) ed è verificato 3.91:1 */
+  --sl-color-border-subtle: var(--sl-palette-gray-200);
+  --sl-color-border-strong: var(--sl-palette-gray-500);
+
+  /* Brand */
+  --sl-color-primary-500: var(--sl-palette-primary-500);
+  --sl-color-primary-600: var(--sl-palette-primary-600);
+
+  /* Colore di brand per TESTO (wordmark, link): distinto da primary-600.
+     In Light coincidono (6.13:1, vedi sopra), ma NON vanno confusi come
+     interscambiabili — in Dark theme-dark.css li separa (bug trovato e
+     corretto in Fase 2 / Step 5, vedi commento lì). Introdotto qui per
+     coerenza di significato tra i due file tema, anche se in Light il
+     valore è lo stesso di primary-600. */
+  --sl-color-primary-text: var(--sl-color-primary-600);
+
+  /* Stati semantici */
+  --sl-color-success-500: var(--sl-palette-success-500);
+  --sl-color-success-bg-subtle: var(--sl-palette-success-50);
+  --sl-color-success-text: var(--sl-palette-success-700);
+
+  --sl-color-warning-500: var(--sl-palette-warning-500);
+  --sl-color-warning-bg-subtle: var(--sl-palette-warning-50);
+  --sl-color-warning-text: var(--sl-palette-warning-700);
+
+  --sl-color-error-500: var(--sl-palette-error-500);
+  --sl-color-error-bg-subtle: var(--sl-palette-error-50);
+  --sl-color-error-text: var(--sl-palette-error-700);
+
+  --sl-color-info-500: var(--sl-palette-info-500);
+  --sl-color-info-bg-subtle: var(--sl-palette-info-50);
+  --sl-color-info-text: var(--sl-palette-info-700);
+
+  /* Overlay dietro le modali */
+  --sl-color-overlay: rgba(16, 18, 20, 0.5);
+
+  /* Focus ring — 6.13:1 su surface, 5.77:1 su canvas */
+  --sl-color-focus-ring: var(--sl-palette-primary-600);
+
+  /* Media Viewer (Fase 7) — FISSI in entrambi i temi, non un valore che
+     si inverte con data-theme: un visualizzatore immersivo di foto è per
+     convenzione sempre scuro, in Light come in Dark (stesso comportamento
+     di Instagram/Facebook/X) — stesso principio già seguito da
+     --sl-color-text-inverse (valore fisso duplicato nei due file tema,
+     non un'eccezione nuova introdotta qui).
+     --sl-color-media-focus-ring usa il primitivo -300 anche in Light:
+     verificato numericamente 7.90:1 su gray-950, contro 3.06:1 che darebbe
+     invece primary-600 (il focus ring che Light usa ovunque altrove) sullo
+     stesso sfondo — margine troppo sottile su un fondo fisso scuro per
+     essere lasciato al valore teme-per-tema.
+     --sl-color-media-bg-hover/-active: overlay bianco translucido per il
+     feedback di hover/active dei bottoni icona (chiusura, navigazione) —
+     stessa natura puramente decorativa di --sl-color-bg-hover/-active
+     esistenti (mai stati soggetti a verifica di contrasto numerica, sono
+     rinforzi di stato non testuali). */
+  --sl-color-media-backdrop: var(--sl-palette-gray-950);
+  --sl-color-media-focus-ring: var(--sl-palette-primary-300);
+  --sl-color-media-bg-hover: rgba(247, 248, 250, 0.12);
+  --sl-color-media-bg-active: rgba(247, 248, 250, 0.2);
+}
+/**
+ * theme-dark.css
+ * -----------------------------------------------------------------------
+ * Token SEMANTICI del tema scuro. Stessi nomi di theme-light.css: nessun
+ * componente deve mai sapere quale tema è attivo, cambia solo il valore
+ * risolto dalla custom property.
+ *
+ * Scelte diverse dal Light, motivate:
+ *   - bg-elevated più chiaro di bg-surface (invece che uguale + ombra
+ *     come in Light): su sfondo scuro l'ombra nera è poco percepibile,
+ *     quindi l'elevazione è comunicata soprattutto con la luminosità
+ *     della superficie (pattern standard nei sistemi dark, es. Material).
+ *   - primary-500 punta al primitivo -400 (più chiaro) invece di -500:
+ *     usato come colore decorativo/icona su sfondo scuro, -400 resta
+ *     ben leggibile (5.21:1) mentre -500 sarebbe più spento.
+ *   - primary-600 resta IDENTICO al Light (stesso primitivo -600): è il
+ *     colore di riempimento dei bottoni solidi, un blocco autosufficiente
+ *     il cui contrasto con il testo bianco (6.13:1) non dipende dal tema
+ *     della pagina; tenerlo fisso garantisce inoltre continuità di brand.
+ */
+
+[data-theme="dark"] {
+  /* Sfondi */
+  --sl-color-bg-canvas: var(--sl-palette-gray-950);
+  --sl-color-bg-surface: var(--sl-palette-gray-900);
+  --sl-color-bg-elevated: var(--sl-palette-gray-800);
+  --sl-color-bg-hover: rgba(247, 248, 250, 0.06);
+  --sl-color-bg-active: rgba(247, 248, 250, 0.1);
+
+  /* Testo — text-primary/-surface: 16.04:1, text-secondary: 7.48:1.
+     text-inverse è FISSO su gray-50 in entrambi i temi (non un flip
+     "opposto al tema" come gli altri token di questo blocco): è usato
+     esclusivamente per testo sopra riempimenti a colore fisso
+     (primary-600 nel Button primario, nel fallback di Avatar), che non
+     cambiano con il tema. Il valore precedente (gray-900) dava 2.78:1
+     su primary-600 in Dark — sotto la soglia AA 4.5:1 per testo normale.
+     Bug trovato e corretto in Fase 2 Step 3 durante la verifica dei
+     nuovi accostamenti per ThemeSwitch/Input. Ora: 5.77:1 in entrambi
+     i temi (invariato in Light, corretto in Dark). */
+  --sl-color-text-primary: var(--sl-palette-gray-50);
+  --sl-color-text-secondary: var(--sl-palette-gray-400);
+  --sl-color-text-inverse: var(--sl-palette-gray-50);
+
+  /* Bordi — strong verificato 4.36:1 su bg-surface */
+  --sl-color-border-subtle: var(--sl-palette-gray-800);
+  --sl-color-border-strong: var(--sl-palette-gray-500);
+
+  /* Brand */
+  --sl-color-primary-500: var(--sl-palette-primary-400);
+  --sl-color-primary-600: var(--sl-palette-primary-600);
+
+  /* BUG TROVATO E CORRETTO in Fase 2 / Step 5, durante la verifica
+     numerica per lo stato "attivo" di Sidebar: il commento originario di
+     questo file diceva che primary-600 "resta identico al Light" ed è
+     sicuro per bottoni pieni con testo bianco (6.13:1) — VERO, ma questo
+     NON implica che primary-600 sia leggibile come TESTO PIENO su sfondo
+     scuro (un uso diverso: colore-di-sfondo-con-testo-bianco-sopra contro
+     colore-di-testo-su-sfondo-scuro sono due pairing distinti anche
+     quando il valore esadecimale è identico). Verificato numericamente:
+     primary-600 come testo su bg-surface Dark è 2.78:1 — ben sotto la
+     soglia AA 4.5:1, e sotto perfino la soglia 3:1 per elementi non
+     testuali. L'errore si era già insinuato nel brand mark di AppHeader
+     (app-header.css), corretto in questo stesso step.
+     Fix: nuovo token --sl-color-primary-text, distinto da primary-600,
+     che punta a primary-500 in Dark (qui = primitivo -400, già
+     verificato 5.21:1 per uso "decorativo/icona" — il margine è in
+     realtà ampio abbastanza da coprire anche il testo pieno, soglia
+     4.5:1). primary-600 resta riservato SOLO ai riempimenti solidi con
+     testo bianco sopra (Button, Avatar fallback, thumb ThemeSwitch):
+     mai più usato come colore di testo diretto su sfondo. */
+  --sl-color-primary-text: var(--sl-color-primary-500);
+
+  /* Stati semantici */
+  --sl-color-success-500: var(--sl-palette-success-500);
+  --sl-color-success-bg-subtle: var(--sl-palette-success-900);
+  --sl-color-success-text: var(--sl-palette-success-300);
+
+  --sl-color-warning-500: var(--sl-palette-warning-500);
+  --sl-color-warning-bg-subtle: var(--sl-palette-warning-900);
+  --sl-color-warning-text: var(--sl-palette-warning-300);
+
+  --sl-color-error-500: var(--sl-palette-error-500);
+  --sl-color-error-bg-subtle: var(--sl-palette-error-900);
+  --sl-color-error-text: var(--sl-palette-error-300);
+
+  --sl-color-info-500: var(--sl-palette-info-500);
+  --sl-color-info-bg-subtle: var(--sl-palette-info-900);
+  --sl-color-info-text: var(--sl-palette-info-300);
+
+  /* Overlay — leggermente più opaco: lo sfondo è già scuro, serve più
+     scurimento per distinguere il layer della modale */
+  --sl-color-overlay: rgba(0, 0, 0, 0.7);
+
+  /* Focus ring — primitivo dedicato (-300), non alias di primary-500/600:
+     serve il massimo contrasto possibile su sfondo scuro (7.18–7.90:1) */
+  --sl-color-focus-ring: var(--sl-palette-primary-300);
+
+  /* Media Viewer (Fase 7) — stessi valori FISSI di theme-light.css (vedi
+     commento lì per il rationale completo): un backdrop immersivo scuro
+     non dipende dal tema dell'app. In Dark coincidono già con
+     focus-ring/valori esistenti, ma restano token dedicati (non alias)
+     per lo stesso motivo per cui --sl-color-primary-text non è un alias
+     "a volte" di primary-600: un componente non deve mai dover sapere se
+     il proprio token coincide per caso con un altro in un tema specifico. */
+  --sl-color-media-backdrop: var(--sl-palette-gray-950);
+  --sl-color-media-focus-ring: var(--sl-palette-primary-300);
+  --sl-color-media-bg-hover: rgba(247, 248, 250, 0.12);
+  --sl-color-media-bg-active: rgba(247, 248, 250, 0.2);
+}
+/**
+ * global.css
+ * -----------------------------------------------------------------------
+ * Baseline visiva di SOCIALIVE applicata sopra il reset. Usa solo token
+ * (--sl-*), mai valori hardcoded: qualunque cambiamento del design
+ * system si propaga automaticamente da qui.
+ */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--sl-font-family-base);
+  font-size: var(--sl-font-size-base);
+  line-height: var(--sl-line-height-base);
+  color: var(--sl-color-text-primary);
+  background-color: var(--sl-color-bg-canvas);
+  /* Transizione leggera solo su questa proprietà, per un cambio tema
+     percepito come morbido invece che a scatto. Non generalizzato con
+     un "transition: all" per non introdurre costi di repaint su
+     proprietà che non cambiano mai con il tema. */
+  transition: background-color var(--sl-duration-base) var(--sl-ease-standard),
+    color var(--sl-duration-base) var(--sl-ease-standard);
+}
+
+/* Focus visibile solo da tastiera (:focus-visible), non al click da
+   mouse — requisito esplicito WCAG 2.4.7 del piano di Fase 1. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--sl-radius-sm);
+}
+
+::selection {
+  background-color: var(--sl-color-primary-500);
+  color: var(--sl-color-text-inverse);
+}
+
+/* Utility per contenuti destinati solo agli screen reader
+   (es. label di icon-button, skip-link). Va nel livello globale perché
+   è trasversale a moltissimi componenti futuri, non specifica di uno. */
+.sl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Rete di sicurezza per prefers-reduced-motion.
+ * I token --sl-duration-* in motion.css sono già azzerati per chi lo
+ * richiede: questa regola è un secondo livello di difesa per eventuali
+ * animazioni che in futuro venissero scritte senza passare dai token
+ * (es. un @keyframes con durata hardcoded). Non è duplicazione della
+ * logica: è protezione contro il caso in cui la disciplina di progetto
+ * (§ regole) venga violata da un componente scritto in una fase futura.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Transizione tra pagine (Fase 9): applicata da router.js a qualunque
+ * elemento radice gli venga passato in init() — vive qui e non nel CSS
+ * di un componente perché è un concern generico del router, non di una
+ * pagina specifica (stesso principio già seguito dalla rete di
+ * sicurezza reduced-motion qui sopra). Solo opacity: nessun nuovo colore
+ * introdotto, nessuna verifica di contrasto necessaria. Rispetta
+ * prefers-reduced-motion senza bisogno di codice dedicato:
+ * --sl-duration-base è già azzerato dal token (motion.css) per chi lo
+ * richiede, e la rete di sicurezza qui sopra lo garantirebbe comunque.
+ */
+.sl-route-transition {
+  transition: opacity var(--sl-duration-base) var(--sl-ease-standard);
+}
+
+.sl-route-transition--hidden {
+  opacity: 0;
+}
+
+/*
+ * Fade-in immagini al caricamento (Fase 9, intervento 🟢 #11 —
+ * DICHIARATO in quella fase ma non applicato al codice: implementato
+ * realmente solo ora, in Fase 10, dopo che l'audit finale ha eseguito
+ * per la prima volta la suite Playwright persistita e trovato 2
+ * controlli falliti su un'assunzione mai scritta — vedi handover di
+ * Fase 10 per il dettaglio). Vive qui, non nel CSS di PostCard/
+ * profile-timeline, per lo stesso motivo già documentato sopra per
+ * .sl-route-transition: è un concern trasversale a QUALUNQUE immagine
+ * futura del progetto, applicato via classe da js/utils/imageFadeIn.js,
+ * non da un componente specifico.
+ *
+ * Nessun rischio di layout shift aggiunto: le due immagini che oggi la
+ * usano (PostCard, aspect-ratio già riservato dall'intervento #2 della
+ * stessa fase; copertina del profilo, altezza fissa in
+ * profile-timeline.css) hanno già lo spazio riservato PRIMA che questa
+ * transizione entri in gioco — qui si anima solo l'opacità, mai
+ * dimensioni/posizione.
+ *
+ * --sl-duration-slow (320ms, non -base): una rivelazione di contenuto
+ * percepibile beneficia di un ritmo leggermente più lento delle
+ * transizioni di interfaccia (overlay, route change), che restano su
+ * -base altrove nel progetto — stessa distinzione semantica già
+ * esistente nei token di motion.css, qui usata per la prima volta.
+ * Rispetta prefers-reduced-motion senza codice dedicato: la rete di
+ * sicurezza generale qui sopra azzera comunque animation/transition-
+ * duration per chi lo richiede.
+ */
+.sl-fade-in-image {
+  opacity: 0;
+  transition: opacity var(--sl-duration-slow) var(--sl-ease-standard);
+}
+
+.sl-fade-in-image--loaded {
+  opacity: 1;
+}
+/**
+ * button.css
+ * -----------------------------------------------------------------------
+ * Gli stati interattivi delle varianti "trasparenti" (secondary/ghost/
+ * icon) usano --sl-color-bg-hover / --sl-color-bg-active, già definiti
+ * nei file tema. La variante primary, che ha un riempimento pieno, usa
+ * invece filter: brightness(): evita di introdurre nuovi token colore
+ * solo per uno scurimento/schiarimento dell'8%, e non richiede al
+ * componente di leggere un --sl-palette-* (riservato ai file tema).
+ *
+ * Il focus visibile NON è ridefinito qui: :focus-visible è già gestito
+ * globalmente in css/base/global.css per qualunque elemento, bottoni
+ * compresi.
+ */
+
+.sl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sl-space-2);
+  padding: var(--sl-space-3) var(--sl-space-5);
+  border-radius: var(--sl-radius-full);
+  font-family: inherit;
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  line-height: var(--sl-line-height-tight);
+  white-space: nowrap;
+  transition: background-color var(--sl-duration-fast) var(--sl-ease-standard),
+    filter var(--sl-duration-fast) var(--sl-ease-standard),
+    border-color var(--sl-duration-fast) var(--sl-ease-standard);
+}
+
+.sl-button__icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.sl-button__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* Primary — riempimento pieno, testo inverso (verificato 6.13:1) */
+.sl-button--primary {
+  background-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+.sl-button--primary:hover {
+  filter: brightness(1.08);
+}
+.sl-button--primary:active {
+  filter: brightness(0.92);
+}
+
+/* Secondary — contornato, sulla superficie */
+.sl-button--secondary {
+  background-color: var(--sl-color-bg-surface);
+  color: var(--sl-color-text-primary);
+  border: 1px solid var(--sl-color-border-strong);
+}
+.sl-button--secondary:hover {
+  background-color: var(--sl-color-bg-hover);
+}
+.sl-button--secondary:active {
+  background-color: var(--sl-color-bg-active);
+}
+
+/* Ghost — nessun riempimento a riposo */
+.sl-button--ghost {
+  background-color: transparent;
+  color: var(--sl-color-text-primary);
+}
+.sl-button--ghost:hover {
+  background-color: var(--sl-color-bg-hover);
+}
+.sl-button--ghost:active {
+  background-color: var(--sl-color-bg-active);
+}
+
+/* Icon — solo icona, forma quadrata con angoli pieni (cerchio) */
+.sl-button--icon {
+  padding: var(--sl-space-2);
+  min-width: var(--sl-space-10);
+  min-height: var(--sl-space-10);
+  background-color: transparent;
+  color: var(--sl-color-text-primary);
+}
+.sl-button--icon:hover {
+  background-color: var(--sl-color-bg-hover);
+}
+.sl-button--icon:active {
+  background-color: var(--sl-color-bg-active);
+}
+
+.sl-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* BUG REALE CORRETTO (profilo Oversharing, "Chi può commentare"): stesso
+   pattern già trovato e corretto più volte altrove nel progetto
+   (post-card.css, timeline.css, media-viewer.css, profile-timeline.css)
+   — .sl-button imposta "display: inline-flex" fin dalla regola base,
+   quindi una dichiarazione d'autore batte sempre lo stile UA di
+   [hidden], indipendentemente dalla specificità. Nessun consumer
+   precedente aveva mai nascosto un Button col solo attributo nativo
+   "hidden" (i casi precedenti nascondevano sempre un contenitore
+   attorno al bottone, mai il bottone stesso) — corretto qui, alla
+   radice, perché riguarda Button.js in generale, non un solo consumer. */
+.sl-button[hidden] {
+  display: none;
+}
+/**
+ * disk-compare.css
+ * -----------------------------------------------------------------------
+ * Stile del renderer "disk-compare" (scenario "HDD vs SSD", area Computer
+ * Essentials). Possiede il layout della pagina, la barra dei passaggi, la
+ * griglia logica dei cluster e la scena 3D (.sl-disk-scene*); superfici,
+ * pulsanti e badge sono i componenti esistenti (Card, Button, Badge).
+ *
+ * LAYOUT (da 1100px, LIM e desktop): riga 1 = animazione | griglia dei
+ * cluster; riga 2 = legenda dei file | spiegazione con i comandi
+ * Procedi / Ripristina / Ricomincia. Sotto i 1100px diventa una colonna
+ * nell'ordine animazione, griglia, legenda, spiegazione e comandi: con la
+ * Sidebar da 240px, a 768-1024px la colonna della griglia scenderebbe
+ * sotto i 250px e i 12 settori da 2×2 cluster non entrerebbero senza
+ * rimpicciolire i cluster oltre la leggibilità (verificato dai test). Nessuna larghezza fissa oltre
+ * a quelle intrinseche della scena (300px).
+ *
+ * COLORI — token già verificati del Design System per interfaccia, testo
+ * e bordi (text-primary/-secondary su bg-surface, border-strong 3.91:1
+ * Light / 4.36:1 Dark, primary-600 + text-inverse 6.13:1). Nuovi
+ * accostamenti verificati numericamente per questo scenario (luminanza
+ * relativa WCAG):
+ *   - numeri sui file: bianco su blu #2f5fd0 5.72:1, su rosso #c9372e
+ *     5.16:1, su verde #1b7a49 5.35:1 (il verde iniziale #1f8a52 dava
+ *     4.36:1 e fu scurito); #1a1c21 su giallo #e8b800 9.16:1; sulle trame
+ *     più scure: rosso/accento 7.29:1, verde/accento 9.96:1, giallo con
+ *     linee #bf9500 6.10:1 (le linee sono sottili: il numero resta
+ *     leggibile). Il colore NON è l'unico segnale: ogni file ha anche
+ *     trama e numero d'ordine; i cluster liberi sono tratteggiati.
+ *   - le superfici della scena (piatto metallico, scheda) sono fisse nei
+ *     due temi: sono oggetti fisici, non superfici dell'interfaccia.
+ *
+ * ANIMAZIONI — durate scalate dalla variabile --k (velocità e movimento
+ * ridotto, scritta dal renderer sulla radice). La rete di sicurezza
+ * prefers-reduced-motion di global.css azzera comunque transizioni e
+ * animazioni; la rotazione del piatto è fermata anche da qui.
+ *
+ * Regola "[hidden]" ridichiarata dove la classe impone un proprio
+ * display (stesso bug pattern già corretto più volte nel progetto).
+ */
+
+.sl-disk-compare {
+  --k: 1;
+  max-width: 1120px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sl-space-5);
+}
+
+.sl-disk-compare [hidden],
+.sl-disk-compare .sl-button[hidden] {
+  display: none;
+}
+
+/* --- Intestazione e impostazioni --------------------------------------- */
+
+.sl-disk-compare__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sl-space-4);
+}
+
+.sl-disk-compare__title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__title {
+  font-size: var(--sl-font-size-2xl);
+  font-weight: var(--sl-font-weight-bold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__toolbar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sl-disk-compare__toolbar-buttons {
+  display: flex;
+  gap: var(--sl-space-1);
+}
+
+.sl-disk-compare__toolbar-buttons .sl-button__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.sl-button.sl-disk-compare__settings-trigger,
+.sl-button.sl-disk-compare__info-trigger {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.sl-disk-compare__settings-panel {
+  position: absolute;
+  top: calc(100% + var(--sl-space-2));
+  right: 0;
+  z-index: 5;
+  min-width: 260px;
+  padding: var(--sl-space-4);
+  background-color: var(--sl-color-bg-elevated);
+  border: 1px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-lg);
+  box-shadow: var(--sl-shadow-2);
+}
+
+.sl-disk-compare__speed-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.sl-disk-compare__speed-legend {
+  padding: 0;
+  margin-bottom: var(--sl-space-3);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__speed-options {
+  display: flex;
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__speed-chip {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.sl-disk-compare__speed-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sl-disk-compare__speed-label {
+  min-width: 64px;
+  padding: var(--sl-space-2) var(--sl-space-4);
+  border: 1px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  background-color: var(--sl-color-bg-surface);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  color: var(--sl-color-text-primary);
+  text-align: center;
+  transition: background-color var(--sl-duration-fast) var(--sl-ease-standard);
+}
+
+.sl-disk-compare__speed-chip:hover .sl-disk-compare__speed-label {
+  background-color: var(--sl-color-bg-hover);
+}
+
+.sl-disk-compare__speed-input:checked + .sl-disk-compare__speed-label {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+
+.sl-disk-compare__speed-input:focus-visible + .sl-disk-compare__speed-label {
+  outline: 2px solid var(--sl-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.sl-disk-compare__info {
+  padding: var(--sl-space-4);
+  background-color: var(--sl-color-info-bg-subtle);
+  color: var(--sl-color-info-text);
+  border-radius: var(--sl-radius-md);
+  font-size: var(--sl-font-size-sm);
+  line-height: var(--sl-line-height-relaxed);
+}
+
+/* --- Selettore scenario ---------------------------------------------------- */
+
+.sl-disk-compare__selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+}
+
+.sl-button.sl-disk-compare__scenario-button {
+  min-height: 44px;
+}
+
+.sl-button.sl-disk-compare__scenario-button[aria-pressed="true"] {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+
+/* --- Barra dei passaggi ------------------------------------------------------ */
+
+.sl-disk-compare__stepper {
+  padding: var(--sl-space-4);
+  background-color: var(--sl-color-bg-surface);
+  border: 1px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-lg);
+}
+
+.sl-disk-compare__counter {
+  margin-bottom: var(--sl-space-2);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+}
+
+/* position: relative sul contenitore E sul passaggio: il testo ".sl-visually-hidden"
+   dei passaggi bloccati/completati è position:absolute e, senza un antenato
+   posizionato, finirebbe ancorato alla pagina allargandone lo scorrimento
+   orizzontale (bug trovato dai test a 375/768/1024px). */
+.sl-disk-compare__steps {
+  position: relative;
+  display: flex;
+  gap: var(--sl-space-2);
+  overflow-x: auto;
+  padding-bottom: var(--sl-space-2);
+  scroll-snap-type: x proximity;
+}
+
+.sl-disk-compare__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-2);
+  min-width: 132px;
+  min-height: 56px;
+  padding: var(--sl-space-2) var(--sl-space-3);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-md);
+  color: var(--sl-color-text-primary);
+  font-size: var(--sl-font-size-sm);
+  text-align: left;
+  scroll-snap-align: start;
+}
+
+.sl-disk-compare__step:hover:not([aria-disabled="true"]) {
+  background-color: var(--sl-color-bg-hover);
+}
+
+.sl-disk-compare__step b {
+  margin-right: var(--sl-space-1);
+}
+
+/* Corrente: pieno e in grassetto. Raggiunto: spunta in cerchio. Bloccato:
+   bordo tratteggiato + lucchetto + testo "bloccato" per gli screen reader. */
+.sl-disk-compare__step--current {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-disk-compare__step--current:hover {
+  background-color: var(--sl-color-primary-600);
+}
+
+.sl-disk-compare__step--locked {
+  border-style: dashed;
+  color: var(--sl-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.sl-disk-compare__step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--sl-radius-full);
+}
+
+.sl-disk-compare__step-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sl-disk-compare__step--done .sl-disk-compare__step-icon {
+  background-color: var(--sl-color-success-text);
+  border-color: var(--sl-color-success-text);
+  color: var(--sl-color-bg-surface);
+}
+
+/* --- Palcoscenico ------------------------------------------------------------- */
+
+.sl-disk-compare__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "scene grid"
+    "files explain";
+  gap: var(--sl-space-4);
+  align-items: start;
+}
+
+.sl-disk-compare__panel--scene { grid-area: scene; }
+.sl-disk-compare__panel--grid { grid-area: grid; }
+.sl-disk-compare__panel--files { grid-area: files; }
+.sl-disk-compare__panel--explain { grid-area: explain; }
+
+.sl-disk-compare__panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .sl-disk-compare__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "scene" "grid" "files" "explain";
+  }
+}
+
+.sl-disk-compare__card-title {
+  margin-bottom: var(--sl-space-3);
+  font-size: var(--sl-font-size-md);
+  font-weight: var(--sl-font-weight-semibold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+  margin-bottom: var(--sl-space-2);
+}
+
+.sl-disk-compare__mode {
+  padding: var(--sl-space-1) var(--sl-space-3);
+  border: 1.5px dashed var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__mode.is-on {
+  border-style: solid;
+  border-color: var(--sl-color-primary-600);
+  background-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-disk-compare__mode-text {
+  min-height: 1.4em;
+  margin-bottom: var(--sl-space-2);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__caption {
+  min-height: 1.4em;
+  margin-top: var(--sl-space-2);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-secondary);
+  text-align: center;
+}
+
+.sl-disk-compare__caption--left {
+  display: block;
+  margin: 0;
+  text-align: left;
+}
+
+.sl-disk-compare__hint {
+  margin-top: var(--sl-space-1);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+  text-align: center;
+}
+
+/* Scena cliccabile solo a passaggio concluso (is-ready): zoom manuale. */
+.sl-disk-compare__scene {
+  border-radius: var(--sl-radius-md);
+  cursor: default;
+}
+
+.sl-disk-compare__scene.is-ready {
+  cursor: zoom-in;
+}
+
+.sl-disk-compare[data-zoomed="true"] .sl-disk-compare__scene.is-ready {
+  cursor: zoom-out;
+}
+
+/* --- Griglia logica ------------------------------------------------------------- */
+
+.sl-disk-compare__gridwrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sl-space-1) var(--sl-space-2);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__col-labels {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sl-space-2);
+  text-align: center;
+}
+
+.sl-disk-compare__row-labels {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__row-labels span {
+  display: flex;
+  align-items: center;
+}
+
+.sl-disk-compare__cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__sector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px;
+  padding: var(--sl-space-1);
+  border: 1.5px solid var(--sl-color-border-subtle);
+  border-radius: var(--sl-radius-sm);
+}
+
+.sl-disk-compare__sector.is-current {
+  border-color: var(--sl-color-primary-600);
+  outline: 2px solid var(--sl-color-primary-600);
+}
+
+.sl-disk-compare__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--sl-font-size-xs);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-disk-compare__cell--free {
+  border: 2px dashed var(--sl-color-border-strong);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__cell.is-selected {
+  outline: 3px solid var(--sl-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.sl-disk-compare__cells--mini {
+  gap: 3px;
+}
+
+.sl-disk-compare__cells--mini .sl-disk-compare__sector {
+  padding: 2px;
+  gap: 1px;
+  border-width: 1px;
+}
+
+.sl-disk-compare__cells--mini .sl-disk-compare__cell {
+  aspect-ratio: 1;
+  border-width: 1px;
+  font-size: 0;
+}
+
+.sl-disk-compare__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sl-space-4);
+  margin-top: var(--sl-space-3);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: var(--sl-space-1);
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+.sl-disk-compare__swatch--big {
+  width: 26px;
+  height: 26px;
+  margin-right: 0;
+  flex: none;
+  border-radius: 6px;
+}
+
+.sl-disk-compare__swatch--free {
+  border: 2px dashed var(--sl-color-border-strong);
+}
+
+.sl-disk-compare__note {
+  margin-top: var(--sl-space-2);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-disk-compare__strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sl-space-2);
+}
+
+.sl-disk-compare__strip .sl-disk-compare__tile {
+  width: 40px;
+  aspect-ratio: 1;
+  font-size: var(--sl-font-size-sm);
+}
+
+.sl-disk-compare__strip.is-joined {
+  gap: 0;
+}
+
+.sl-disk-compare__strip.is-joined .sl-disk-compare__tile {
+  border-radius: 0;
+}
+
+.sl-disk-compare__rebuilt {
+  margin-left: var(--sl-space-3);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-bold);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__strip[hidden],
+.sl-disk-compare__note[hidden] {
+  display: none;
+}
+
+/* --- Legenda dei file, spiegazione e comandi -------------------------------------- */
+
+.sl-disk-compare__files {
+  display: grid;
+  gap: var(--sl-space-3);
+}
+
+.sl-disk-compare__files li {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-3);
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__fragmented {
+  font-weight: var(--sl-font-weight-bold);
+  color: var(--sl-color-success-text);
+}
+
+.sl-disk-compare__text {
+  min-height: 6.5em;
+  font-size: var(--sl-font-size-md);
+  line-height: var(--sl-line-height-relaxed);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+  margin-top: var(--sl-space-3);
+}
+
+.sl-disk-compare__actions .sl-button {
+  min-height: 48px;
+}
+
+/* --- Confronto finale --------------------------------------------------------------- */
+
+.sl-disk-compare__compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sl-space-3);
+}
+
+.sl-disk-compare__compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sl-space-4);
+}
+
+@media (max-width: 719px) {
+  .sl-disk-compare__compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sl-disk-compare__compare-grid .sl-card {
+  display: grid;
+  gap: var(--sl-space-2);
+}
+
+.sl-disk-compare__bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 7px;
+  background-color: var(--sl-color-border-subtle);
+}
+
+.sl-disk-compare__bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-color: var(--sl-color-primary-600);
+}
+
+.sl-disk-compare__time {
+  font-size: var(--sl-font-size-sm);
+  color: var(--sl-color-text-primary);
+}
+
+.sl-disk-compare__table {
+  width: 100%;
+  font-size: var(--sl-font-size-sm);
+}
+
+.sl-disk-compare__table th,
+.sl-disk-compare__table td {
+  padding: var(--sl-space-2);
+  border-bottom: 1px solid var(--sl-color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+  color: var(--sl-color-text-primary);
+}
+
+/* --- Scena 3D ---------------------------------------------------------------------------- */
+
+.sl-disk-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  overflow: hidden;
+  perspective: 900px;
+  border-radius: var(--sl-radius-md);
+  background: radial-gradient(var(--sl-color-border-subtle), transparent 72%);
+}
+
+.sl-disk-scene--sm {
+  height: 230px;
+}
+
+.sl-disk-scene__cam {
+  transform-style: preserve-3d;
+  transition: transform calc(1s * var(--k, 1)) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.sl-disk-scene__cam--fast {
+  transition-duration: calc(0.5s * var(--k, 1));
+}
+
+.sl-disk-scene__cam.is-instant {
+  transition: none;
+}
+
+.sl-disk-scene__plate {
+  position: relative;
+  flex: none;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+}
+
+.sl-disk-scene__plate svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sl-disk-scene__rim {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background-color: #2c3038;
+}
+
+.sl-disk-scene__sector {
+  cursor: inherit;
+}
+
+.sl-disk-scene__spin {
+  pointer-events: none;
+  transform-origin: 130px 130px;
+  animation: sl-disk-spin calc(2.4s * var(--k, 1)) linear infinite;
+}
+
+@keyframes sl-disk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sl-disk-scene__arm,
+.sl-disk-scene__tip {
+  pointer-events: none;
+  transition: transform calc(0.7s * var(--k, 1)) ease;
+}
+
+.sl-disk-scene__lens {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.sl-disk-scene__lens.is-on {
+  opacity: 1;
+}
+
+.sl-disk-scene__lens-box {
+  stroke: #3951e0;
+  stroke-dasharray: 3 2;
+}
+
+.sl-disk-scene__lens-cell {
+  stroke: #555555;
+  stroke-width: 0.6;
+}
+
+.sl-disk-scene__lens-cell.is-free {
+  stroke-dasharray: 2 1.5;
+}
+
+.sl-disk-scene__lens-cell.is-hl {
+  stroke: #3951e0;
+  stroke-width: 2;
+}
+
+.sl-disk-scene__flash-cell {
+  stroke: #d5d9e0;
+  stroke-width: 0.5;
+}
+
+.sl-disk-scene__flash-cell.is-free {
+  stroke-dasharray: 2 1.5;
+}
+
+.sl-disk-scene__flash-cell.is-hl {
+  stroke: #7fe3ff;
+  stroke-width: 2;
+}
+
+.sl-disk-scene__trace {
+  fill: none;
+  stroke: #d9b84a;
+  stroke-width: 1.6;
+  opacity: 0.5;
+}
+
+.sl-disk-scene__trace.is-on {
+  stroke: #7fe3ff;
+  stroke-dasharray: 5 4;
+  opacity: 1;
+  animation: sl-disk-flow calc(0.5s * var(--k, 1)) linear infinite;
+}
+
+@keyframes sl-disk-flow {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+.sl-disk-scene__lens-note {
+  position: absolute;
+  top: var(--sl-space-2);
+  left: var(--sl-space-2);
+  right: var(--sl-space-2);
+  padding: var(--sl-space-1) var(--sl-space-2);
+  border: 1px dashed var(--sl-color-primary-600);
+  border-radius: var(--sl-radius-sm);
+  background-color: var(--sl-color-bg-surface);
+  font-size: var(--sl-font-size-xs);
+  color: var(--sl-color-text-primary);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.sl-disk-scene__lens-note.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-disk-scene__spin,
+  .sl-disk-scene__trace.is-on {
+    animation: none;
+  }
+}
+/**
+ * io-devices.css
+ * -----------------------------------------------------------------------
+ * Stile del renderer "io-devices" (scenario "Dispositivi di input e
+ * output"). Intestazione, selettore, barra dei passaggi, pannello velocità
+ * e riquadro di spiegazione usano le classi `sl-disk-compare__*` di
+ * disk-compare.css (stesso aspetto di HDD vs SSD, nessun CSS duplicato):
+ * questo file possiede SOLO palcoscenico, dispositivi 3D, carte-lettera e
+ * tesseratto.
+ *
+ * COLORI — nessun nuovo accostamento testo/sfondo: il testo è sempre
+ * --sl-color-text-primary/-secondary su bg-surface/bg-canvas/bg-elevated
+ * (già verificati). I 4 colori delle lettere (token -500 di
+ * primary/warning/success/error, gli stessi dei 4 pacchetti di "Viaggio
+ * dei dati") compaiono SOLO come bordi, trame e linee (elementi grafici,
+ * soglia 3:1), mai come sfondo di testo. Ogni lettera ha anche una trama
+ * (pieno, righe, punti, griglia) e il testo: l'informazione non dipende
+ * dal solo colore. Gli oggetti fisici (cornice del monitor, bordo dello
+ * smartphone) hanno un grigio scuro fisso in entrambi i temi.
+ *
+ * PROFONDITÀ — .world ha transform-style: preserve-3d; ogni oggetto vive
+ * in coordinate di mondo (--x, --y, --z, in px) e la camera è un solo
+ * transform su .world. Solo transform/opacity cambiano durante le
+ * animazioni (nessun reflow). Le durate passano da --k (moltiplicatore di
+ * velocità del renderer): global.css azzera comunque transizioni e
+ * animazioni con prefers-reduced-motion.
+ */
+
+.sl-io-devices {
+  --k: 1;
+}
+
+.sl-io-devices__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--sl-space-4);
+  align-items: start;
+}
+
+@media (max-width: 1099px) {
+  .sl-io-devices__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sl-io-devices__view {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  perspective: 1000px;
+  border-radius: var(--sl-radius-md);
+  background: radial-gradient(var(--sl-color-bg-elevated), transparent 78%);
+}
+
+@media (max-width: 719px) {
+  .sl-io-devices__view {
+    height: 320px;
+  }
+}
+
+.sl-io-devices__world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transition: transform calc(1.1s * var(--k)) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+/* Applicazione istantanea di uno stato (reset, ridimensionamento): nessuna transizione. */
+.sl-io-devices__world.is-instant,
+.sl-io-devices__world.is-instant *,
+.sl-io-devices__piece.is-instant {
+  transition: none !important;
+}
+
+.sl-io-devices__obj {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(calc(var(--x, 0) * 1px - 50%), calc(var(--y, 0) * 1px - 50%), var(--z, 0px));
+}
+
+/* --- Dispositivi ------------------------------------------------------------------------- */
+
+.sl-io-devices__dev {
+  padding: var(--sl-space-3);
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-md);
+  box-shadow: 6px 6px 0 var(--sl-color-border-subtle), 12px 12px 0 color-mix(in srgb, var(--sl-color-border-strong) 45%, transparent);
+  color: var(--sl-color-text-primary);
+  font-size: 12px;
+  transition: outline-color 0.4s, border-color 0.4s;
+}
+
+.sl-io-devices__dev.is-active {
+  border-color: var(--sl-color-primary-500);
+  outline: 3px solid var(--sl-color-primary-500);
+}
+
+.sl-io-devices__dlabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--sl-space-2);
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-io-devices__tag {
+  padding: 1px 7px;
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  background-color: var(--sl-color-bg-surface);
+  color: var(--sl-color-text-secondary);
+  font-size: 10px;
+  font-weight: var(--sl-font-weight-semibold);
+}
+
+.sl-io-devices__cab {
+  height: 0;
+  border-top: 3px dashed var(--sl-color-border-strong);
+}
+
+/* Tastiera (fisica o virtuale) */
+.sl-io-devices__kb {
+  width: 340px;
+}
+
+.sl-io-devices__krow {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.sl-io-devices__key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 var(--sl-color-border-strong);
+  color: var(--sl-color-text-primary);
+  font-size: 11px;
+  font-weight: var(--sl-font-weight-bold);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.sl-io-devices__key--shift {
+  width: 54px;
+}
+
+.sl-io-devices__key--space {
+  width: 150px;
+  margin-left: 50px;
+}
+
+.sl-io-devices__key.is-down {
+  transform: translateY(3px);
+  border-color: var(--c, var(--sl-color-primary-500));
+  box-shadow: 0 0 0 3px var(--c, var(--sl-color-primary-500));
+}
+
+/* CPU / processore */
+.sl-io-devices__cpu {
+  width: 170px;
+  height: 170px;
+  text-align: center;
+}
+
+.sl-io-devices__cpu .sl-io-devices__dlabel {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sl-io-devices__die {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 10px auto 0;
+  background-color: var(--sl-color-bg-elevated);
+  border: 3px solid var(--sl-color-border-strong);
+  border-radius: 8px;
+  box-shadow: 0 0 0 8px var(--sl-color-bg-surface), 0 0 0 11px var(--sl-color-border-strong);
+}
+
+.sl-io-devices__die i {
+  position: absolute;
+  inset: 22px;
+  border: 2px dashed var(--sl-color-border-strong);
+  border-radius: 4px;
+}
+
+.sl-io-devices__cpu.is-busy .sl-io-devices__die {
+  animation: sl-io-busy 1s ease-in-out infinite alternate;
+}
+
+@keyframes sl-io-busy {
+  to {
+    border-color: var(--sl-color-primary-500);
+    box-shadow: 0 0 0 8px var(--sl-color-bg-surface), 0 0 0 11px var(--sl-color-primary-500);
+  }
+}
+
+/* Monitor */
+.sl-io-devices__mon {
+  width: 290px;
+}
+
+.sl-io-devices__bezel {
+  height: 112px;
+  padding: 8px;
+  background-color: var(--sl-color-bg-canvas);
+  border: 6px solid #2c3038;
+  border-radius: 8px;
+}
+
+.sl-io-devices__scr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--sl-color-text-secondary);
+  font-size: 22px;
+}
+
+.sl-io-devices__scr .sl-io-devices__chip {
+  min-width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+
+/* Smartphone */
+.sl-io-devices__phone {
+  width: 176px;
+  padding: 8px;
+  border: 4px solid #2c3038;
+  border-radius: 26px;
+}
+
+.sl-io-devices__pscr {
+  position: relative;
+  height: 190px;
+  padding: 8px;
+  overflow: hidden;
+  background-color: var(--sl-color-bg-elevated);
+  border-radius: 12px;
+}
+
+.sl-io-devices__home {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.sl-io-devices__ai {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: 9px;
+}
+
+.sl-io-devices__ai--app {
+  background-color: var(--sl-color-primary-600);
+  border-color: var(--sl-color-primary-600);
+  color: var(--sl-color-text-inverse);
+}
+
+.sl-io-devices__ai--app svg {
+  width: 60%;
+}
+
+.sl-io-devices__ai.is-tap {
+  outline: 3px solid var(--sl-color-primary-500);
+  animation: sl-io-tap 0.6s;
+}
+
+@keyframes sl-io-tap {
+  50% {
+    transform: scale(0.85);
+  }
+}
+
+.sl-io-devices__world[data-ph="home"] .sl-io-devices__chat,
+.sl-io-devices__world[data-ph="chat"] .sl-io-devices__home {
+  display: none;
+}
+
+.sl-io-devices__apphead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-io-devices__contact {
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--sl-color-border-strong);
+  color: var(--sl-color-text-secondary);
+  font-size: 10px;
+}
+
+.sl-io-devices__bubble {
+  max-width: 85%;
+  margin-bottom: 6px;
+  padding: 5px 9px;
+  background-color: var(--sl-color-bg-surface);
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.sl-io-devices__bubble--me {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+  border: 1.5px solid var(--sl-color-primary-500);
+}
+
+.sl-io-devices__bubble[hidden] {
+  display: none;
+}
+
+.sl-io-devices__field {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 3px 6px;
+  background-color: var(--sl-color-bg-surface);
+  border: 1.5px solid var(--sl-color-border-strong);
+  border-radius: 14px;
+}
+
+.sl-io-devices__placeholder {
+  color: var(--sl-color-text-secondary);
+}
+
+.sl-io-devices__pscr .sl-io-devices__tag--in {
+  position: absolute;
+  right: 6px;
+  bottom: 44px;
+}
+
+.sl-io-devices__tag[hidden] {
+  display: none;
+}
+
+.sl-io-devices__phone .sl-io-devices__kbd {
+  margin-top: 8px;
+  transition: opacity calc(0.5s * var(--k)), transform calc(0.5s * var(--k));
+}
+
+.sl-io-devices__world[data-kb="0"] .sl-io-devices__phone .sl-io-devices__kbd {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.sl-io-devices--mobile .sl-io-devices__krow {
+  gap: 2px;
+  margin-bottom: 3px;
+}
+
+.sl-io-devices--mobile .sl-io-devices__key {
+  width: 14px;
+  height: 19px;
+  border-width: 1px;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--sl-color-border-strong);
+  font-size: 8px;
+}
+
+.sl-io-devices--mobile .sl-io-devices__key--shift {
+  width: 26px;
+}
+
+.sl-io-devices--mobile .sl-io-devices__key--space {
+  width: 70px;
+  margin-left: 26px;
+}
+
+/* --- Lettere: carte e chip (colore + trama + testo) ------------------------------------------ */
+
+.sl-io-devices__pat--solid {
+  --band: var(--c);
+}
+
+.sl-io-devices__pat--stripes {
+  --band: repeating-linear-gradient(45deg, var(--c) 0 4px, transparent 4px 7px);
+}
+
+.sl-io-devices__pat--dots {
+  --band: radial-gradient(var(--c) 1.8px, transparent 2.2px) 0 0 / 7px 7px;
+}
+
+.sl-io-devices__pat--grid {
+  --band: linear-gradient(90deg, var(--c) 1.5px, transparent 1.5px) 0 0 / 7px 7px, linear-gradient(var(--c) 1.5px, transparent 1.5px) 0 0 / 7px 7px;
+}
+
+.sl-io-devices__chip,
+.sl-io-devices__piece {
+  overflow: hidden;
+  background-color: var(--sl-color-bg-surface);
+  border: 3px solid var(--c);
+  border-radius: 7px;
+  color: var(--sl-color-text-primary);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-weight: var(--sl-font-weight-bold);
+}
+
+.sl-io-devices__chip::before,
+.sl-io-devices__piece::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: var(--band);
+}
+
+.sl-io-devices__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 28px;
+  padding: 6px 4px 0;
+  animation: sl-io-in 0.4s both;
+  font-size: 11px;
+}
+
+@keyframes sl-io-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* position:absolute è già dato da __obj (coordinate di mondo): non ridichiararlo "relative". */
+.sl-io-devices__piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--w, 34) * 1px);
+  height: calc(var(--h, 34) * 1px);
+  padding-top: 6px;
+  opacity: 0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+  line-height: 1.15;
+  transition: transform calc(0.9s * var(--k)) cubic-bezier(0.5, 0, 0.2, 1), width calc(0.7s * var(--k)), height calc(0.7s * var(--k)), opacity calc(0.5s * var(--k));
+}
+
+.sl-io-devices__piece span {
+  font-size: 11px;
+  font-weight: var(--sl-font-weight-semibold);
+}
+
+.sl-io-devices__bits {
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+/* --- Tesseratto (disegno SVG: geometria in utils/tesseract.js) ---------------------------------- */
+
+.sl-io-devices__tess {
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  transition: transform calc(0.9s * var(--k)) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.sl-io-devices__tess svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sl-io-devices-tess__part {
+  transition: opacity calc(0.5s * var(--k));
+}
+
+.sl-io-devices-tess__edge {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Trasferimenti tra dispositivi: più lenti, la camera è zoomata indietro. */
+.sl-io-devices__world.is-flying .sl-io-devices__tess {
+  transition-duration: calc(1.6s * var(--k));
+}
+
+/* --- Didascalia sulla scena --------------------------------------------------------------------- */
+
+.sl-io-devices__caption {
+  position: absolute;
+  left: var(--sl-space-2);
+  right: var(--sl-space-2);
+  bottom: var(--sl-space-2);
+  margin: 0;
+  padding: 6px 12px;
+  background-color: var(--sl-color-bg-surface);
+  border: 1px solid var(--sl-color-border-strong);
+  border-radius: var(--sl-radius-full);
+  color: var(--sl-color-text-primary);
+  font-size: var(--sl-font-size-sm);
+  font-weight: var(--sl-font-weight-semibold);
+  text-align: center;
+}
+
+.sl-io-devices__caption:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-io-devices__cpu.is-busy .sl-io-devices__die {
+    animation: none;
+  }
+}
+body{padding:12px;overflow-x:clip}#root{max-width:920px;margin:auto}#root,.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.panel[hidden]{display:none}
+h1{font-size:1.25rem}.tabs{display:flex;gap:8px;flex-wrap:wrap}.sl-button{min-height:44px}
+.stage{--k:1;position:relative;background:var(--sl-color-bg-surface);border-radius:16px;overflow:hidden}.stage>svg{width:100%;height:auto;display:block}
+.stage *{transition:all calc(.6s*var(--k)) ease}.nt *{transition:none!important}@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+.stage text{fill:var(--sl-color-text-primary)}.cap{text-align:center;min-height:2.6em;font-weight:600}.text p{line-height:1.55;margin-top:6px}
+.belt{stroke:#cbd0d8;stroke-width:3;stroke-dasharray:8 8;fill:none}.on-run .belt{animation:b .5s linear infinite}@keyframes b{to{stroke-dashoffset:-16}}
+.p1{transform:translateX(96px)}.on-at .p1{transform:translateX(212px)}.on-take .p1{transform:translate(300px,-30px);opacity:0}.p2{transform:translateX(64px)}.on-next .p2{transform:translateX(212px)}.on-scan1 .p2{transform:translate(224px,-6px)}
+.beam,.sig,.sig2,.laser,.net,.zoom,.pk,.tag,.def,.dig,.info,.mon text{opacity:0}
+.on-beam .beam,.on-sig .sig,.on-sig2 .sig2,.on-net .net,.on-zm .zoom,.on-pk .pk,.on-ti .ti,.on-tc .tc,.on-tt .tt,.on-def .def,.on-dig .dig,.on-info .info,.on-mon .mon text,.on-bip .laser{opacity:1}
+.beam path{stroke:#e1483d;stroke-width:1.5;stroke-dasharray:4 3}.on-cut .beam path{stroke-dasharray:4 40}
+.link{fill:none;stroke:#4f6bff;stroke-width:2;stroke-dasharray:5 4}.laser{fill:#e1483d88}.scan{stroke:#e1483d;stroke-width:2;opacity:0}.on-scanning .scan{opacity:1;animation:s calc(1.2s*var(--k)) ease-in-out infinite alternate}@keyframes s{from{transform:translateY(-26px)}to{transform:translateY(30px)}}
+.on-sense .sens,.on-bip .reader,.on-h-sens .sens,.on-h-reader .reader,.on-h-mon .mon,.on-h-net .net{filter:drop-shadow(0 0 6px #4f6bff)}
+.pk{transform:translate(326px,88px)}.on-pk1 .pk{transform:translate(190px,28px)}.on-pk2 .pk{transform:translate(334px,36px)}.on-pk3 .pk{transform:translate(326px,88px)}
+.w2{display:grid;gap:8px;padding:12px}.phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:800px}
+.ph{display:flex;flex-direction:column;gap:6px;min-width:0;border:5px solid #2c3038;border-radius:22px;padding:8px;font-size:.8rem;background:var(--sl-color-bg-canvas)}.ph svg{width:100%;border-radius:8px}
+.tx{transform:rotateY(8deg)}.rx{transform:rotateY(-8deg)}.on-one .tx{display:none}.on-one .phones{grid-template-columns:minmax(0,260px);justify-content:center}
+.msg,.foto,.conn,.app,.infra{opacity:0}.on-rmsg .rx .msg,.on-rfoto .rx .foto,.on-tmsg .tx .msg,.on-tfoto .tx .foto,.on-conn .conn,.on-app .app,.on-infra .infra{opacity:1}
+.on-sender .rx,.on-rx .tx{opacity:.35}.on-z1 .rx .msg{transform:scale(1.08)}.on-z2 .rx .foto{transform:scale(1.14)}.on-send .send{outline:3px solid #4f6bff;transform:scale(1.2)}.send{align-self:end}
+.on-far .phones{gap:56px}.on-hc .conn{outline:2px solid #4f6bff}.app{text-align:center}.infra{display:none;gap:6px;text-align:center;font-size:.8rem}.on-infra .infra{display:grid}
+.row{display:flex;gap:8px;justify-content:space-around}.row span,.cloud{border:1px solid var(--sl-color-border-strong);border-radius:10px;padding:6px}.cloud{border-radius:40px}.cloud i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4f6bff;margin:4px 14px 0}
+.on-hn .cloud,.on-lk .infra>*{box-shadow:0 0 0 2px #4f6bff}.tags{display:flex;justify-content:space-around;font-weight:700}
+.tesseract__edge{stroke-width:1.5;vector-effect:non-scaling-stroke}
+</style></head><body><div id="root"></div><script>const m1=(()=>{/**
+ * dom.js
+ * -----------------------------------------------------------------------
+ * Helper minimale per la creazione di nodi DOM nei componenti factory.
+ * Senza questo helper, ogni componente ripeterebbe la stessa sequenza
+ * createElement + classList.add + setAttribute (violazione DRY, come da
+ * regola esplicita di progetto). Ogni componente in js/components/
+ * dipende da questo file, non il contrario.
+ */
+
+/**
+ * @param {string} tag
+ * @param {{ classNames?: string|string[], attrs?: Record<string, string|boolean>, dataset?: Record<string,string>, text?: string }} [options]
+ * @param {Node[]} [children]
+ */
+function createElement(tag, options = {}, children = []) {
+  const el = document.createElement(tag);
+  const { classNames, attrs, dataset, text } = options;
+
+  if (classNames) {
+    (Array.isArray(classNames) ? classNames : [classNames])
+      .filter(Boolean)
+      .forEach((cls) => el.classList.add(cls));
+  }
+
+  if (attrs) {
+    Object.entries(attrs).forEach(([key, value]) => {
+      if (value === false || value === null || value === undefined) return;
+      el.setAttribute(key, value === true ? "" : value);
+    });
+  }
+
+  if (dataset) {
+    Object.entries(dataset).forEach(([key, value]) => {
+      el.dataset[key] = value;
+    });
+  }
+
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+
+  children.filter(Boolean).forEach((child) => el.appendChild(child));
+
+  return el;
+}
+
+/** Rimuove tutti i figli di un nodo senza passare da innerHTML. */
+function clearChildren(el) {
+  while (el.firstChild) {
+    el.removeChild(el.firstChild);
+  }
+}
+
+return{createElement,clearChildren}})();
+const m2=(()=>{const { createElement }=m1;
+/**
+ * Button.js
+ * -----------------------------------------------------------------------
+ * Azione cliccabile. Varianti: primary, secondary, ghost, icon.
+ *
+ * Emette "sl:click" (invece di lasciare che i consumer ascoltino il
+ * "click" nativo) per due motivi: uniformità del vocabolario di eventi
+ * usato in tutto il Design System (§3 naming, "sl:nome-evento"), e per
+ * poter allegare un detail strutturato (qui: la variante) senza che il
+ * consumer debba leggerlo dal DOM.
+ *
+ * Interfaccia: create(props) → { element, update(props), destroy() }
+ *
+ * Estensioni Fase 2 / Step 6 (per le azioni di PostCard — like/commenta/
+ * condividi, icona+contatore su variante "ghost"):
+ *   - prop "pressed" {boolean} opzionale: quando definita, riflette il
+ *     pattern ARIA "toggle button" (aria-pressed="true|false"). Quando
+ *     omessa (default, tutti i consumer esistenti), l'attributo non
+ *     viene nemmeno scritto: zero cambi di comportamento per Modal/
+ *     style-guide, che non la passano. Il COLORE dello stato "premuto"
+ *     non è opinione di Button (che resta generico, riusabile per
+ *     qualunque toggle futuro, non solo "mi piace") — è responsabilità
+ *     del consumer tramite una propria classe modificatrice aggiunta
+ *     sull'elemento restituito, stesso pattern già usato da AppHeader
+ *     su Input (".sl-app-header__search-field").
+ *   - "ariaLabel" ora si applica a QUALUNQUE variante, non solo "icon":
+ *     serve quando la label VISIBILE (es. un contatore numerico, "128")
+ *     non è di per sé un nome accessibile sufficiente ("128, pulsante"
+ *     non comunica l'azione). Prima di questa estensione ariaLabel era
+ *     ignorata fuori dalla variante icon — nessun consumer esistente la
+ *     passava in quel caso, quindi l'aggiunta è additiva.
+ */
+
+
+
+const VARIANTS = ["primary", "secondary", "ghost", "icon"];
+
+function resolveVariant(variant) {
+  return VARIANTS.includes(variant) ? variant : "primary";
+}
+
+function render(el, props) {
+  const { label, variant, disabled, icon, ariaLabel, pressed } = props;
+  const safeVariant = resolveVariant(variant);
+
+  // BUG TROVATO in Fase 2 / Step 6 (Playwright, durante il test di
+  // PostCard): "el.className = ..." sovrascriveva l'INTERO attributo
+  // class ad ogni render, cancellando qualunque classe aggiunta
+  // dall'esterno sull'elemento restituito (pattern già usato altrove,
+  // es. AppHeader su Input: ".sl-app-header__search-field") non appena
+  // il consumer richiamava update(). Mai emerso prima perché nessun
+  // consumer esistente (Modal: closeButton/cancelButton/confirmButton)
+  // aggiungeva classi extra E chiamava update() sulla stessa istanza.
+  // Fix: gestire SOLO le classi di cui Button è proprietario (base +
+  // variante) con classList.add/remove, lasciando intatta qualunque
+  // altra classe presente sull'elemento.
+  el.classList.add("sl-button");
+  VARIANTS.forEach((v) => el.classList.remove(`sl-button--${v}`));
+  el.classList.add(`sl-button--${safeVariant}`);
+
+  el.disabled = Boolean(disabled);
+  el.setAttribute("aria-disabled", String(Boolean(disabled)));
+
+  if (typeof pressed === "boolean") {
+    el.setAttribute("aria-pressed", String(pressed));
+  } else {
+    el.removeAttribute("aria-pressed");
+  }
+
+  while (el.firstChild) el.removeChild(el.firstChild);
+  el.removeAttribute("aria-label");
+
+  if (icon) {
+    const iconWrapper = createElement("span", {
+      classNames: "sl-button__icon",
+      attrs: { "aria-hidden": "true" },
+    });
+    iconWrapper.appendChild(icon.cloneNode(true));
+    el.appendChild(iconWrapper);
+  }
+
+  if (safeVariant === "icon") {
+    // Bottone icona-solo: nessuna label visibile, nome accessibile obbligatorio.
+    const accessibleName = ariaLabel || label;
+    if (accessibleName) el.setAttribute("aria-label", accessibleName);
+  } else if (label) {
+    el.appendChild(createElement("span", { classNames: "sl-button__label", text: label }));
+    // Variante con label visibile: ariaLabel resta opzionale e, se
+    // presente, SOVRASCRIVE il nome accessibile che il browser
+    // deriverebbe altrimenti dal testo visibile (vedi rationale sopra).
+    if (ariaLabel) el.setAttribute("aria-label", ariaLabel);
+  }
+}
+
+function create(props = {}) {
+  const element = createElement("button", { attrs: { type: props.type || "button" } });
+  render(element, props);
+
+  element.addEventListener("click", () => {
+    if (element.disabled) return;
+    element.dispatchEvent(
+      new CustomEvent("sl:click", {
+        bubbles: true,
+        detail: { variant: resolveVariant(props.variant) },
+      })
+    );
+  });
+
+  function update(nextProps) {
+    props = { ...props, ...nextProps };
+    render(element, props);
+  }
+
+  function destroy() {
+    element.remove();
+  }
+
+  return { element, update, destroy };
+}
+
+return{create}})();
+const m5=(()=>{/**
+ * svg.js
+ * -----------------------------------------------------------------------
+ * Costruttore condiviso di un nodo SVG con il namespace corretto
+ * (createElementNS, non createElement: gli elementi SVG richiedono il
+ * proprio namespace per essere renderizzati come tali —
+ * document.createElement produrrebbe un elemento HTML anonimo, non un
+ * vero nodo SVG, e il browser non lo disegnerebbe). Estratto in Fase 9
+ * perché la stessa identica funzione viveva duplicata in tre componenti
+ * (Loader.js, PostCard.js, MediaViewer.js) — stesso principio DRY già
+ * seguito per focusTrap.js (Fase 2), dateFormat.js (Fase 6) e
+ * fallbackMessage.js (Fase 9, stesso step).
+ *
+ * Resta un'utility minima, non un builder di icone: costruisce UN nodo
+ * SVG con i propri attributi, non un albero. Ogni componente continua a
+ * comporre i propri nodi con appendChild espliciti, esattamente come
+ * faceva prima — questo intervento elimina la duplicazione della
+ * funzione, non introduce una nuova astrazione più ampia (es. un
+ * parametro "children" come quello di createElement in dom.js): sarebbe
+ * un secondo intervento distinto (ridurre il boilerplate ai call site),
+ * da valutare separatamente se un giorno servisse davvero (YAGNI).
+ *
+ * Prerequisito ancora assente per l'icon sprite (assets/icons/icons.svg,
+ * debito tecnico noto da Fase 2): quando lo sprite esisterà, le funzioni
+ * che oggi chiamano svgNode per costruire icone verranno sostituite con
+ * <use href="#icon-...">, e questo file potrà restringersi o sparire —
+ * nel frattempo riduce da tre a un solo punto la funzione da mantenere.
+ *
+ * @param {string} tag es. "svg", "path", "circle", "rect", "line"
+ * @param {Record<string, string>} attrs attributi impostati via setAttribute
+ * @returns {SVGElement}
+ */
+function svgNode(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+  return el;
+}
+
+return{svgNode}})();
+const m4=(()=>{const { svgNode }=m5;
+/**
+ * settingsIcon.js
+ * -----------------------------------------------------------------------
+ * Icona "ingranaggio a corona" per i bottoni Impostazioni, condivisa da
+ * Oversharing (profileTimelineRenderer.js, dove nacque) e dallo scenario
+ * "Viaggio dei dati" (packetJourneyRenderer.js). Nessuna dipendenza dallo
+ * sprite (assets/icons/icons.svg), ancora assente (debito tecnico noto).
+ *
+ * UN SOLO TRACCIATO PIENO CON FORO — la corona di 8 denti trapezoidali e il
+ * foro centrale sono un unico <path> con fill-rule "evenodd". È la forma
+ * giusta per il contesto in cui l'icona vive: button.css imposta
+ * fill:currentColor sugli svg dei bottoni, quindi un ingranaggio disegnato
+ * "a contorno" (anello + denti separati, la versione precedente) si
+ * riempiva e si leggeva come un sole. Un solido con il foro invece si
+ * legge come ingranaggio, con qualunque riempimento. Gli spigoli sono
+ * arrotondati da un tratto dello stesso colore (stroke-linejoin round),
+ * quindi i raggi sono ridotti di mezzo spessore.
+ *
+ * Il tracciato si calcola una volta al caricamento del modulo: i parametri
+ * (denti, raggi, larghezze angolari) sono leggibili e ritoccabili qui,
+ * invece di un `d` di decine di coordinate scritte a mano.
+ *
+ * @returns {SVGElement}
+ */
+
+
+
+const CENTER = 12;
+const TEETH = 8;
+const TIP_RADIUS = 10.4;
+const ROOT_RADIUS = 7.9;
+const TIP_HALF_ANGLE = 9; // gradi, metà larghezza del dente in punta
+const ROOT_HALF_ANGLE = 14.5; // gradi, metà larghezza del dente alla base
+const HOLE_RADIUS = 3.3;
+
+function point(radius, degrees) {
+  const rad = (degrees * Math.PI) / 180;
+  return `${(CENTER + radius * Math.cos(rad)).toFixed(2)} ${(CENTER + radius * Math.sin(rad)).toFixed(2)}`;
+}
+
+function buildGearPath() {
+  const step = 360 / TEETH;
+  let d = "";
+  for (let i = 0; i < TEETH; i += 1) {
+    const angle = i * step - 90; // il primo dente guarda in alto
+    d += `${i === 0 ? "M" : "L"}${point(ROOT_RADIUS, angle - ROOT_HALF_ANGLE)}`;
+    d += `L${point(TIP_RADIUS, angle - TIP_HALF_ANGLE)}L${point(TIP_RADIUS, angle + TIP_HALF_ANGLE)}`;
+    d += `L${point(ROOT_RADIUS, angle + ROOT_HALF_ANGLE)}`;
+    // arco lungo il cerchio di base fino all'inizio del dente successivo
+    d += `A${ROOT_RADIUS} ${ROOT_RADIUS} 0 0 1 ${point(ROOT_RADIUS, angle + step - ROOT_HALF_ANGLE)}`;
+  }
+  d += "Z";
+  // foro centrale: due semicerchi, "evenodd" lo scava
+  d += `M${CENTER + HOLE_RADIUS} ${CENTER}`;
+  d += `A${HOLE_RADIUS} ${HOLE_RADIUS} 0 1 0 ${CENTER - HOLE_RADIUS} ${CENTER}`;
+  d += `A${HOLE_RADIUS} ${HOLE_RADIUS} 0 1 0 ${CENTER + HOLE_RADIUS} ${CENTER}Z`;
+  return d;
+}
+
+const GEAR_PATH = buildGearPath();
+
+function buildSettingsIcon() {
+  const svg = svgNode("svg", { viewBox: "0 0 24 24" });
+  svg.appendChild(
+    svgNode("path", {
+      d: GEAR_PATH,
+      "fill-rule": "evenodd",
+      fill: "currentColor",
+      stroke: "currentColor",
+      "stroke-width": "1",
+      "stroke-linejoin": "round",
+    })
+  );
+  return svg;
+}
+
+return{buildSettingsIcon}})();
+const m6=(()=>{const { svgNode }=m5;
+/**
+ * stateIcons.js
+ * -----------------------------------------------------------------------
+ * Icone dei controlli di scenario condivise da HDD vs SSD
+ * (diskCompareRenderer.js, dove nacquero come funzioni locali) e da
+ * "Dispositivi di input e output" (ioDevicesRenderer.js) — estratte al
+ * secondo consumo reale, stesso principio di svg.js e settingsIcon.js.
+ * Nessuno sprite (assets/icons/icons.svg ancora assente, debito noto).
+ *
+ *   buildInfoIcon()        cerchio con "i" (bottone Informazioni)
+ *   buildStateIcon(kind)   "done" = spunta, altro = lucchetto (barra dei
+ *                          passaggi: stato non affidato al solo colore)
+ */
+
+
+
+function buildInfoIcon() {
+  const svg = svgNode("svg", { viewBox: "0 0 24 24", fill: "none" });
+  svg.appendChild(svgNode("circle", { cx: "12", cy: "12", r: "9", stroke: "currentColor", "stroke-width": "1.6", fill: "none" }));
+  svg.appendChild(svgNode("path", { d: "M12 11v6M12 7.5v.5", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", fill: "none" }));
+  return svg;
+}
+
+function buildStateIcon(kind) {
+  const svg = svgNode("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true" });
+  const attrs = { stroke: "currentColor", "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" };
+  if (kind === "done") {
+    svg.appendChild(svgNode("path", { ...attrs, d: "M5 12l5 5 9-10", "stroke-width": "3" }));
+  } else {
+    svg.appendChild(svgNode("rect", { ...attrs, x: "5", y: "11", width: "14", height: "9", rx: "2", "stroke-width": "2.4" }));
+    svg.appendChild(svgNode("path", { ...attrs, d: "M8 11V8a4 4 0 0 1 8 0v3", "stroke-width": "2.4" }));
+  }
+  return svg;
+}
+
+return{buildInfoIcon,buildStateIcon}})();
+const m3=(()=>{const { createElement, clearChildren }=m1;
+const { create: createButton }=m2;
+const { buildSettingsIcon }=m4;
+const { buildStateIcon }=m6;
+/**
+ * StepFlow.js
+ * -----------------------------------------------------------------------
+ * Logica condivisa degli scenari "a passaggi": barra dei passaggi con
+ * sblocco progressivo, comandi Prosegui / Rivedi / Ricomincia e ingranaggio
+ * della velocità (0.5x / 1x / 2x). Estratta da diskCompareRenderer.js e
+ * ioDevicesRenderer.js, che oggi la ripetono quasi identica (~100 righe
+ * ciascuno): questo è il terzo consumatore reale, il momento giusto per
+ * estrarla (regola di progetto: si estrae al secondo/terzo uso reale).
+ *
+ * NESSUNA MIGRAZIONE degli scenari esistenti: HDD vs SSD e Dispositivi di
+ * input e output continuano a usare il proprio codice, invariato e
+ * funzionante. Il componente produce lo STESSO markup e le STESSE classi
+ * `sl-disk-compare__*` (prefisso configurabile con `classPrefix`), così il
+ * CSS esistente vale senza duplicare una riga. Migrarli in futuro sarà
+ * una sostituzione meccanica, da fare uno scenario per volta con la
+ * relativa suite di test.
+ *
+ * REGOLE DI BASE (identiche a quelle già in uso):
+ *   - all'avvio è raggiungibile solo il passaggio 1;
+ *   - un passaggio si sblocca quando il precedente è COMPLETATO
+ *     naturalmente (complete()); interromperlo (interrupt(), un altro
+ *     passaggio, Rivedi, Ricomincia) non lo completa mai;
+ *   - i passaggi già completati restano selezionabili;
+ *   - Rivedi riproduce il passaggio corrente senza cancellare lo storico;
+ *   - Prosegui è disabilitato durante l'animazione, se il passaggio
+ *     corrente non è completato, se è l'ultimo o se il successivo è
+ *     bloccato;
+ *   - Ricomincia azzera lo storico (il consumatore chiama reset()).
+ *
+ * BLOCCHI IMPOSTI DAL CONSUMATORE (`lockedSteps`): un elenco di indici che
+ * restano bloccati qualunque sia lo storico. Le regole specifiche di un
+ * singolo scenario (es. "i passaggi 3 e 4 si sbloccano solo scegliendo una
+ * modalità") vivono nel renderer di quello scenario e arrivano qui come
+ * semplice dato: il componente non le conosce. clearDone(indici) permette
+ * al consumatore di dimenticare il completamento di passaggi richiusi.
+ *
+ * Il componente NON esegue animazioni: il consumatore avvia la propria
+ * run, chiama begin(i) all'inizio e complete(i) alla fine naturale. La
+ * velocità è un moltiplicatore globale letto con getSpeed() (da passare a
+ * createMotion in utils/animationTimeline.js).
+ *
+ * Interfaccia (estesa rispetto al solito create/update/destroy, perché le
+ * tre parti vanno posizionate in punti diversi della pagina):
+ *   create(props) → {
+ *     element,   <nav> con contatore e barra dei passaggi
+ *     actions,   <div> con Prosegui / Rivedi / Ricomincia
+ *     settings,  <div> con l'ingranaggio e il pannello velocità
+ *     toolbarButtons, <div> dei pulsanti della barra (per aggiungerne altri)
+ *     update(props), begin(i), complete(i), interrupt(), reset(),
+ *     clearDone(indices), getState(), getSpeed(), destroy()
+ *   }
+ *
+ * Props:
+ *   - steps         {Array<{ title: string }>}   richiesto
+ *   - labels        {object} testi (tutti da JSON): stepperAria,
+ *     stepCounter ("Passaggio {n} di {total}"), stepLocked, stepLockedSr,
+ *     stepDone, settings, speedGroup, proceedBusy, next, replay, restart
+ *   - speeds        {Array<{ value: number, label: string }>}
+ *   - defaultSpeed  {number} default: 1
+ *   - lockedSteps   {number[]} default: []
+ *   - classPrefix   {string} default: "sl-disk-compare"
+ *
+ * Eventi emessi su `element` (bubbling):
+ *   - sl:step-select   detail: { index }   click su un passaggio sbloccato
+ *   - sl:step-proceed  detail: { index }   Prosegui (index = corrente + 1)
+ *   - sl:step-replay   detail: { index }   Rivedi (index = corrente)
+ *   - sl:step-restart  detail: {}          Ricomincia
+ *   - sl:speed-change  detail: { speed }   cambio velocità
+ */
+
+
+
+
+
+
+const DEFAULT_PREFIX = "sl-disk-compare";
+let instanceCounter = 0;
+
+function fill(template, values) {
+  return String(template || "").replace(/\{(\w+)\}/g, (_, key) => (key in values ? values[key] : ""));
+}
+
+function create(props = {}) {
+  const instanceId = `sl-step-flow-${(instanceCounter += 1)}`;
+  const ui = (name) => `${props.classPrefix || DEFAULT_PREFIX}__${name}`;
+  const components = [];
+  const make = (component) => {
+    components.push(component);
+    return component;
+  };
+
+  // --- Stato ------------------------------------------------------------------
+  let cur = 0;
+  let done = new Set();
+  let playing = false;
+  let speed = props.defaultSpeed ?? 1;
+  let settingsOpen = false;
+  let destroyed = false;
+
+  const steps = () => props.steps || [];
+  const L = () => props.labels || {};
+  const locked = (i) => (props.lockedSteps || []).includes(i);
+
+  // --- Barra dei passaggi -------------------------------------------------------
+  const counter = createElement("p", { classNames: ui("counter") });
+  const stepList = createElement("ol", { classNames: ui("steps") });
+  const element = createElement("nav", { classNames: ui("stepper") }, [counter, stepList]);
+
+  // --- Comandi ----------------------------------------------------------------
+  const proceedButton = make(createButton({ variant: "primary", label: L().next }));
+  const replayButton = make(createButton({ variant: "secondary", label: L().replay }));
+  const restartButton = make(createButton({ variant: "secondary", label: L().restart }));
+  const actions = createElement("div", { classNames: ui("actions") }, [
+    proceedButton.element,
+    replayButton.element,
+    restartButton.element,
+  ]);
+
+  // --- Ingranaggio e velocità -----------------------------------------------------
+  const settingsButton = make(createButton({ variant: "icon", ariaLabel: L().settings, icon: buildSettingsIcon() }));
+  settingsButton.element.classList.add(ui("settings-trigger"));
+  settingsButton.element.title = L().settings || "";
+  settingsButton.element.setAttribute("aria-haspopup", "true");
+  settingsButton.element.setAttribute("aria-expanded", "false");
+  settingsButton.element.setAttribute("aria-controls", `${instanceId}-settings`);
+
+  const speedOptions = (props.speeds || []).map((option) => {
+    const input = createElement("input", {
+      classNames: ui("speed-input"),
+      attrs: { type: "radio", name: `${instanceId}-speed`, value: String(option.value) },
+    });
+    input.checked = option.value === speed;
+    const chip = createElement("label", { classNames: ui("speed-chip") }, [
+      input,
+      createElement("span", { classNames: ui("speed-label"), text: option.label }),
+    ]);
+    return { input, chip, value: option.value };
+  });
+  const speedGroup = createElement("fieldset", { classNames: ui("speed-group") }, [
+    createElement("legend", { classNames: ui("speed-legend"), text: L().speedGroup || "" }),
+    createElement("div", { classNames: ui("speed-options") }, speedOptions.map((o) => o.chip)),
+  ]);
+  const settingsPanel = createElement("div", { classNames: ui("settings-panel"), attrs: { id: `${instanceId}-settings` } }, [
+    speedGroup,
+  ]);
+  settingsPanel.hidden = true;
+  const settings = createElement("div", { classNames: ui("toolbar") }, [
+    createElement("div", { classNames: ui("toolbar-buttons") }, [settingsButton.element]),
+    settingsPanel,
+  ]);
+
+  // --- Rendering -------------------------------------------------------------------
+  function statusOf(i) {
+    if (locked(i)) return "locked";
+    if (i === cur) return "current";
+    if (done.has(i)) return "done";
+    return i === 0 || done.has(i - 1) ? "open" : "locked";
+  }
+
+  function render() {
+    const total = steps().length;
+    const labels = L();
+    counter.textContent = fill(labels.stepCounter, { n: cur + 1, total });
+    clearChildren(stepList);
+    steps().forEach((step, i) => {
+      const status = statusOf(i);
+      const isDone = done.has(i) && status !== "locked";
+      const badge = createElement("span", { classNames: ui("step-icon"), attrs: { "aria-hidden": "true" } });
+      if (isDone) badge.appendChild(buildStateIcon("done"));
+      else if (status === "locked") badge.appendChild(buildStateIcon("lock"));
+      const text = createElement("span", {}, [createElement("b", { text: String(i + 1) }), document.createTextNode(` ${step.title}`)]);
+      if (status === "locked") {
+        text.appendChild(createElement("span", { classNames: "sl-visually-hidden", text: `, ${labels.stepLockedSr}. ${labels.stepLocked}` }));
+      }
+      if (isDone) text.appendChild(createElement("span", { classNames: "sl-visually-hidden", text: `, ${labels.stepDone}` }));
+      const button = createElement(
+        "button",
+        {
+          classNames: [ui("step"), `${ui("step")}--${status}`, isDone ? `${ui("step")}--done` : ""],
+          attrs: {
+            type: "button",
+            "data-index": String(i),
+            ...(status === "current" ? { "aria-current": "step" } : {}),
+            ...(status === "locked" ? { "aria-disabled": "true", title: labels.stepLocked } : {}),
+          },
+        },
+        [badge, text]
+      );
+      stepList.appendChild(createElement("li", {}, [button]));
+    });
+
+    const last = cur >= total - 1;
+    const nextLocked = !last && locked(cur + 1);
+    proceedButton.update({ label: labels.next, disabled: playing || !done.has(cur) || last || nextLocked });
+    proceedButton.element.title = playing ? labels.proceedBusy || "" : nextLocked ? labels.stepLocked || "" : "";
+    replayButton.update({ label: labels.replay });
+    restartButton.update({ label: labels.restart });
+    element.dataset.step = String(cur);
+    element.dataset.animating = String(playing);
+    element.dataset.done = String(done.size);
+  }
+
+  const emit = (name, detail) => element.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+
+  // --- Eventi ----------------------------------------------------------------------
+  const onStepClick = (event) => {
+    const button = event.target.closest("button[data-index]");
+    if (!button || button.getAttribute("aria-disabled") === "true") return;
+    emit("sl:step-select", { index: Number(button.dataset.index) });
+  };
+  const onProceed = () => emit("sl:step-proceed", { index: cur + 1 });
+  const onReplay = () => emit("sl:step-replay", { index: cur });
+  const onRestart = () => emit("sl:step-restart", {});
+
+  const onDocumentClick = (event) => {
+    if (!settings.contains(event.target)) setSettingsOpen(false);
+  };
+  const onDocumentKeydown = (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    setSettingsOpen(false, true);
+  };
+  function setSettingsOpen(open, restoreFocus = false) {
+    if (open === settingsOpen) return;
+    settingsOpen = open;
+    settingsPanel.hidden = !open;
+    settingsButton.element.setAttribute("aria-expanded", String(open));
+    if (open) {
+      document.addEventListener("click", onDocumentClick);
+      document.addEventListener("keydown", onDocumentKeydown);
+    } else {
+      document.removeEventListener("click", onDocumentClick);
+      document.removeEventListener("keydown", onDocumentKeydown);
+      if (restoreFocus) settingsButton.element.focus();
+    }
+  }
+  const onSettingsToggle = () => {
+    setSettingsOpen(!settingsOpen);
+    if (settingsOpen) speedOptions.find((o) => o.input.checked)?.input.focus();
+  };
+  const speedHandlers = speedOptions.map((option) => {
+    const onChange = () => {
+      if (!option.input.checked) return;
+      speed = option.value;
+      emit("sl:speed-change", { speed });
+    };
+    option.input.addEventListener("change", onChange);
+    return { input: option.input, onChange };
+  });
+
+  stepList.addEventListener("click", onStepClick);
+  proceedButton.element.addEventListener("sl:click", onProceed);
+  replayButton.element.addEventListener("sl:click", onReplay);
+  restartButton.element.addEventListener("sl:click", onRestart);
+  settingsButton.element.addEventListener("sl:click", onSettingsToggle);
+
+  render();
+
+  // --- API per il consumatore -------------------------------------------------------
+  return {
+    element,
+    actions,
+    settings,
+    /** Contenitore dei pulsanti della barra (ingranaggio): il consumatore può aggiungerne altri. */
+    toolbarButtons: settings.querySelector(`.${ui("toolbar-buttons")}`),
+    /** Aggiorna steps / labels / lockedSteps; ridisegna. */
+    update(nextProps = {}) {
+      props = { ...props, ...nextProps };
+      render();
+    },
+    /** Il consumatore sta avviando il passaggio i. */
+    begin(i) {
+      cur = i;
+      playing = true;
+      render();
+    },
+    /** Fine NATURALE dell'animazione del passaggio i: lo completa. */
+    complete(i) {
+      playing = false;
+      done.add(i);
+      render();
+    },
+    /** Animazione interrotta: nessun completamento. */
+    interrupt() {
+      playing = false;
+      render();
+    },
+    /** Ricomincia: azzera storico e posizione. */
+    reset() {
+      cur = 0;
+      done = new Set();
+      playing = false;
+      render();
+    },
+    /** Dimentica il completamento di passaggi richiusi dal consumatore. */
+    clearDone(indices = []) {
+      indices.forEach((i) => done.delete(i));
+      render();
+    },
+    getState: () => ({ current: cur, done: [...done], playing, speed }),
+    getSpeed: () => speed,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      setSettingsOpen(false);
+      stepList.removeEventListener("click", onStepClick);
+      proceedButton.element.removeEventListener("sl:click", onProceed);
+      replayButton.element.removeEventListener("sl:click", onReplay);
+      restartButton.element.removeEventListener("sl:click", onRestart);
+      settingsButton.element.removeEventListener("sl:click", onSettingsToggle);
+      speedHandlers.forEach(({ input, onChange }) => input.removeEventListener("change", onChange));
+      components.forEach((component) => component.destroy());
+      element.remove();
+      actions.remove();
+      settings.remove();
+    },
+  };
+}
+
+return{create}})();
+const m7=(()=>{/**
+ * animationTimeline.js
+ * -----------------------------------------------------------------------
+ * Motore di animazione a "esecuzioni" interrompibili, con un unico
+ * moltiplicatore globale del tempo. Nessuna libreria: setTimeout per le
+ * attese e requestAnimationFrame per i fotogrammi continui.
+ *
+ * Ogni passaggio animato è una funzione async che riceve una "run":
+ *   const run = motion.begin();
+ *   if (!(await run.wait(400))) return;   // false = interrotta, esci subito
+ * begin() annulla l'esecuzione precedente: le sue attese pendenti si
+ * risolvono subito con false (nessun timer orfano) e il suo codice esce
+ * senza toccare più nulla. Questo rende pulita l'interruzione (salto a un
+ * altro passaggio, Ripristina, Ricomincia, cambio scenario, destroy) e
+ * garantisce che il passaggio interrotto NON risulti completato: lo
+ * sblocco avviene solo dopo l'ultimo wait/frames che torna true.
+ *
+ * VELOCITÀ E MOVIMENTO RIDOTTO in un solo punto: factor() = (ridotto ?
+ * 0.1 : 1) / velocità. Le durate (ms) passano da qui e le animazioni CSS
+ * della scena leggono lo stesso valore dalla variabile --k, quindi la
+ * velocità cambia i tempi ma mai la sequenza né lo stato finale. Con
+ * prefers-reduced-motion i tempi si riducono drasticamente ma la
+ * sequenza resta comprensibile e "Procedi" funziona con le stesse regole.
+ * Il fattore è letto a ogni attesa: un cambio di velocità durante la
+ * simulazione vale dall'attesa successiva.
+ */
+
+function createMotion({ getSpeed = () => 1, isReduced = () => false } = {}) {
+  let current = null;
+  const factor = () => (isReduced() ? 0.1 : 1) / (getSpeed() || 1);
+
+  function makeRun() {
+    let alive = true;
+    let frameId = 0;
+    const pending = new Set();
+    const run = {
+      get alive() {
+        return alive;
+      },
+      /** Attende "ms" (scalati dal fattore). Risolve true se la run è ancora valida. */
+      wait(ms) {
+        return new Promise((resolve) => {
+          if (!alive) return resolve(false);
+          const entry = { resolve };
+          entry.timer = setTimeout(() => {
+            pending.delete(entry);
+            resolve(alive);
+          }, ms * factor());
+          pending.add(entry);
+        });
+      },
+      /** Chiama onFrame(p) con p in [0,1] per "ms" (scalati). Risolve true a fine naturale. */
+      frames(ms, onFrame) {
+        return new Promise((resolve) => {
+          if (!alive) return resolve(false);
+          const duration = ms * factor();
+          const start = performance.now();
+          const tick = (now) => {
+            if (!alive) return resolve(false);
+            const p = duration <= 0 ? 1 : Math.min(1, (now - start) / duration);
+            onFrame(p);
+            if (p < 1) frameId = requestAnimationFrame(tick);
+            else resolve(true);
+          };
+          frameId = requestAnimationFrame(tick);
+        });
+      },
+      cancel() {
+        alive = false;
+        cancelAnimationFrame(frameId);
+        pending.forEach((entry) => {
+          clearTimeout(entry.timer);
+          entry.resolve(false);
+        });
+        pending.clear();
+      },
+    };
+    return run;
+  }
+
+  return {
+    begin() {
+      if (current) current.cancel();
+      current = makeRun();
+      return current;
+    },
+    cancel() {
+      if (current) current.cancel();
+      current = null;
+    },
+    factor,
+  };
+}
+
+return{createMotion}})();
+const m9=(()=>{/**
+ * tesseract.js
+ * -----------------------------------------------------------------------
+ * Geometria PURA (nessun DOM) del "dato" dello scenario "Viaggio dei dati":
+ * un tesseratto, cioè l'ipercubo a 4 dimensioni, che ruota su sé stesso. È
+ * la forma scelta al posto dell'anello a 4 archi — più "digitale" — e
+ * separata dal renderer per lo stesso motivo di packetRoute.js: ingressi e
+ * uscite chiari, ragionabile senza il browser.
+ *
+ * LE 4 PARTI SONO I 4 ASSI — un tesseratto ha 16 vertici (±1 su 4
+ * coordinate) e 32 spigoli, ciascuno parallelo a uno dei 4 assi (x, y, z,
+ * w): 8 spigoli per asse. La divisione in 4 pacchetti è quindi naturale,
+ * non disegnata a mano: ogni pacchetto è il "fascio" di 8 spigoli di un
+ * asse. Gli assi non hanno un ordine proprio: l'ordine 1..4 è quello dei
+ * numeri d'ordine dei pacchetti (asse x = pacchetto 1, … asse w = 4).
+ *
+ * PROIEZIONE — 4D → 3D con prospettiva sulla coordinata w (un vertice con
+ * w maggiore si avvicina e ingrandisce: è ciò che dà l'effetto del cubo
+ * "dentro il cubo" che si rovescia), poi rotazione 3D (attorno a Y e a X)
+ * e prospettiva verso lo schermo. Le due rotazioni 4D sono nei piani XW e
+ * ZW (a1, a2); ay/ax sono le rotazioni 3D. Una "posa" è { ay, ax, a1, a2 }.
+ *
+ * POSA CANONICA — quella di riposo, in cui la divisione e la ricomposizione
+ * avvengono sempre alla stessa inquadratura: prima che il dato si apra, la
+ * posa di rotazione libera viene portata alla canonica (settlePose) per il
+ * più breve percorso in avanti, così le posizioni dei 4 pacchetti nel
+ * ventaglio non dipendono da quando il docente ha premuto "Prosegui".
+ */
+
+const TAU = Math.PI * 2;
+
+/** I 4 assi del tesseratto = le 4 parti = i 4 pacchetti. */
+const TESSERACT_AXES = 4;
+
+const CANONICAL_POSE = Object.freeze({ ay: 0.5, ax: -0.38, a1: 0.7, a2: 0.4 });
+
+/** 16 vertici (±1)^4: il bit k dell'indice dice il segno della coordinata k. */
+const TESSERACT_VERTICES = Array.from({ length: 16 }, (_, i) => [
+  i & 1 ? 1 : -1,
+  i & 2 ? 1 : -1,
+  i & 4 ? 1 : -1,
+  i & 8 ? 1 : -1,
+]);
+
+/** 32 spigoli: coppie di vertici che differiscono in UNA coordinata (l'"asse" dello spigolo). */
+const TESSERACT_EDGES = (() => {
+  const edges = [];
+  for (let axis = 0; axis < TESSERACT_AXES; axis += 1) {
+    const bit = 1 << axis;
+    for (let i = 0; i < 16; i += 1) {
+      if (!(i & bit)) edges.push({ a: i, b: i | bit, axis });
+    }
+  }
+  return edges;
+})();
+
+/**
+ * Posa di rotazione libera "a riposo": parte dalla canonica e ruota in
+ * modo continuo (velocità in rad/s: Y 0,55 · XW 0,45 · ZW 0,30) con un
+ * leggero beccheggio. A ms = 0 coincide con la posa canonica.
+ * @param {number} ms millisecondi trascorsi dall'inizio della rotazione
+ */
+function idlePose(ms) {
+  const s = ms / 1000;
+  return {
+    ay: CANONICAL_POSE.ay + 0.55 * s,
+    ax: CANONICAL_POSE.ax + 0.07 * Math.sin(ms / 1100),
+    a1: CANONICAL_POSE.a1 + 0.45 * s,
+    a2: CANONICAL_POSE.a2 + 0.3 * s,
+  };
+}
+
+/**
+ * Porta una posa qualunque alla canonica, per t01 da 0 a 1. Gli angoli
+ * che crescono senza limite (ay, a1, a2) vanno al prossimo multiplo di 2π
+ * sopra la canonica — mai all'indietro, per non invertire il senso di
+ * rotazione —, il beccheggio ax torna direttamente al valore canonico.
+ */
+function settlePose(from, t01) {
+  const wrapTo = (value, base) => value + (base + TAU * Math.ceil((value - base) / TAU) - value) * t01;
+  return {
+    ay: wrapTo(from.ay, CANONICAL_POSE.ay),
+    ax: from.ax + (CANONICAL_POSE.ax - from.ax) * t01,
+    a1: wrapTo(from.a1, CANONICAL_POSE.a1),
+    a2: wrapTo(from.a2, CANONICAL_POSE.a2),
+  };
+}
+
+/**
+ * Proietta il tesseratto sullo schermo.
+ * @param {{ay:number, ax:number, a1:number, a2:number}} pose
+ * @param {{ center:{x:number,y:number}, radius:number, hyperDistance:number, focal:number, cameraZ:number }} view
+ *   radius: raggio (px) del cubo; hyperDistance: distanza della "camera 4D"
+ *   (più è piccola, più la deformazione prospettica in w è marcata);
+ *   focal/cameraZ: prospettiva 3D → 2D.
+ * @returns {{ points: Array<{x:number,y:number,z:number}>, centres: Array<{x:number,y:number}> }}
+ *   points: i 16 vertici proiettati (z = profondità, minore = più vicino);
+ *   centres: baricentro schermo di ciascuna delle 4 parti (punto medio
+ *   degli spigoli del proprio asse). Per simmetria i 4 baricentri cadono
+ *   (quasi) sul centro del dato: sono il perno di spostamento e riduzione
+ *   delle parti, che si distinguono per la DIREZIONE in cui si allontanano.
+ */
+function projectTesseract(pose, view) {
+  const cosY = Math.cos(pose.ay);
+  const sinY = Math.sin(pose.ay);
+  const cosX = Math.cos(pose.ax);
+  const sinX = Math.sin(pose.ax);
+  const cos1 = Math.cos(pose.a1);
+  const sin1 = Math.sin(pose.a1);
+  const cos2 = Math.cos(pose.a2);
+  const sin2 = Math.sin(pose.a2);
+
+  const points = TESSERACT_VERTICES.map(([x, y, z, w]) => {
+    // rotazioni 4D nei piani XW e ZW
+    const x1 = x * cos1 - w * sin1;
+    const w1 = x * sin1 + w * cos1;
+    const z1 = z * cos2 - w1 * sin2;
+    const w2 = z * sin2 + w1 * cos2;
+    // 4D → 3D: prospettiva su w
+    const k = (view.hyperDistance / (view.hyperDistance - w2)) * view.radius;
+    const px = x1 * k;
+    const py = y * k;
+    const pz = z1 * k;
+    // rotazioni 3D (Y, poi X)
+    const rx = px * cosY + pz * sinY;
+    const rz = -px * sinY + pz * cosY;
+    const ry = py * cosX - rz * sinX;
+    const rz2 = py * sinX + rz * cosX;
+    // 3D → 2D
+    const scale = view.focal / (rz2 + view.cameraZ);
+    return { x: view.center.x + rx * scale, y: view.center.y - ry * scale, z: rz2 };
+  });
+
+  const sums = Array.from({ length: TESSERACT_AXES }, () => ({ x: 0, y: 0, n: 0 }));
+  TESSERACT_EDGES.forEach((edge) => {
+    const sum = sums[edge.axis];
+    sum.x += (points[edge.a].x + points[edge.b].x) / 2;
+    sum.y += (points[edge.a].y + points[edge.b].y) / 2;
+    sum.n += 1;
+  });
+  const centres = sums.map((sum) => ({ x: sum.x / sum.n, y: sum.y / sum.n }));
+
+  return { points, centres };
+}
+
+return{TESSERACT_AXES,CANONICAL_POSE,TESSERACT_VERTICES,TESSERACT_EDGES,idlePose,settlePose,projectTesseract}})();
+const m8=(()=>{const { svgNode }=m5;
+const { CANONICAL_POSE, TESSERACT_EDGES, TESSERACT_AXES, projectTesseract }=m9;
+/**
+ * tesseractView.js
+ * -----------------------------------------------------------------------
+ * Disegno SVG del tesseratto, condiviso: usa la geometria PURA di
+ * tesseract.js (vertici, spigoli, proiezione, posa) e aggiunge solo ciò
+ * che serve per metterlo in una scena — 32 <line> raggruppate nelle 4
+ * parti (una per asse, 8 spigoli ciascuna), colorate con i 4 token -500, e
+ * render(pose, explode, alpha) che li riposiziona per fotogramma.
+ *
+ * ESTRATTO PER "Dispositivi di input e output": il disegno esisteva solo
+ * dentro packetJourneyRenderer.js (drawShape, con la stessa logica di
+ * spigoli/profondità/spostamento delle parti). Qui nasce come modulo
+ * proprio SENZA toccare il renderer di "Viaggio dei dati" (scenario già
+ * verificato): migrarlo a questo modulo è il passo successivo, da fare
+ * con la sua suite (packet.spec.js) — vedi debito tecnico nell'handover.
+ * Nessuna proiezione è riscritta qui: tutto passa da projectTesseract().
+ *
+ * RESA — la geometria (raggio, distanza iperspaziale, focale) è quella di
+ * "Viaggio dei dati" scalata sul raggio: l'aspetto è lo stesso, solo più
+ * piccolo. La profondità attenua gli spigoli lontani (stessa formula).
+ *
+ * @param {{ parent: SVGElement, colors: string[], shape?: object }} options
+ *   colors: 4 valori CSS (uno per asse/parte), nell'ordine delle parti
+ * @returns {{ render: Function, centres: Array<{x:number,y:number}>, shape: object }}
+ */
+
+
+
+
+/** Spazio del disegno: l'SVG è 200 × 200 con il centro in (100, 100). */
+const TESSERACT_SHAPE = Object.freeze({
+  center: { x: 100, y: 100 },
+  radius: 30,
+  hyperDistance: 2.4,
+  focal: 620,
+  cameraZ: 620,
+  detach: 56,
+});
+
+// Direzione di allontanamento di ciascuna parte (gradi, 0° = destra, senso
+// orario sullo schermo): in basso a sinistra, in alto a sinistra, in alto a
+// destra, in basso a destra — gli stessi di "Viaggio dei dati".
+const PART_DIRECTIONS = [135, 225, 315, 45].map((deg) => ({
+  x: Math.cos((deg * Math.PI) / 180),
+  y: Math.sin((deg * Math.PI) / 180),
+}));
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+function createTesseractView({ parent, colors, shape = TESSERACT_SHAPE, className = "tesseract" }) {
+  const groups = Array.from({ length: TESSERACT_AXES }, (_, k) =>
+    parent.appendChild(svgNode("g", { class: `${className}__part`, "data-part": String(k + 1) }))
+  );
+  const lines = TESSERACT_EDGES.map((edge) => {
+    const line = svgNode("line", { class: `${className}__edge` });
+    line.style.stroke = colors[edge.axis];
+    groups[edge.axis].appendChild(line);
+    return line;
+  });
+  const centres = projectTesseract(CANONICAL_POSE, shape).centres;
+
+  /**
+   * @param {{ay:number,ax:number,a1:number,a2:number}} pose
+   * @param {number} explode 0 = dato intero, 1 = parti allontanate
+   * @param {number[]} alpha opacità di ciascuna parte
+   */
+  function render(pose, explode, alpha) {
+    const { points } = projectTesseract(pose, shape);
+    TESSERACT_EDGES.forEach((edge, i) => {
+      const a = points[edge.a];
+      const b = points[edge.b];
+      const line = lines[i];
+      line.setAttribute("x1", a.x.toFixed(1));
+      line.setAttribute("y1", a.y.toFixed(1));
+      line.setAttribute("x2", b.x.toFixed(1));
+      line.setAttribute("y2", b.y.toFixed(1));
+      line.style.opacity = clamp(0.95 - ((a.z + b.z) / 2) * 0.006, 0.4, 1);
+    });
+    groups.forEach((group, k) => {
+      group.style.opacity = String(alpha[k]);
+      const dx = PART_DIRECTIONS[k].x * explode * shape.detach;
+      const dy = PART_DIRECTIONS[k].y * explode * shape.detach;
+      if (Math.abs(dx) + Math.abs(dy) < 0.01) group.removeAttribute("transform");
+      else group.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+    });
+  }
+
+  return { render, centres, shape };
+}
+
+return{TESSERACT_SHAPE,PART_DIRECTIONS,createTesseractView}})();
+const m0=(()=>{const {createElement: h}=m1;
+const {create: Btn}=m2;
+const {create: Flow}=m3;
+const {createMotion}=m7;
+const {createTesseractView}=m8;
+const {CANONICAL_POSE}=m9;
+
+
+
+
+
+
+const ean=b=>b+(10-[...b].reduce((s,d,i)=>s+d*(i%2?3:1),0)%10)%10;
+const CODE=ean("200000001234");
+const bars=()=>{const L="0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011".split(" "),R=L.map(c=>c.replace(/./g,x=>1-x)),G=R.map(c=>[...c].reverse().join("")),P="LLGGLG";
+const bits="101"+[...CODE.slice(1,7)].map((d,i)=>(P[i]=="L"?L:G)[d]).join("")+"01010"+[...CODE.slice(7)].map(d=>R[d]).join("")+"101";
+return [...bits].map((b,i)=>+b?`<rect x="${i}" width="1.05" height="44"/>`:"").join("")};
+const R=(c,x,y,w,hh,f,x2="")=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${f}" ${x2}/>`;
+const T=(c,x,y,t,s=8)=>`<text class="${c}" x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${t}</text>`;
+const box=(x,y,w,hh,f)=>`${R("",x,y,w,hh,f)}<path d="M${x} ${y}l7 -7h${w}l-7 7z" fill="${f}" opacity=".75"/><path d="M${x+w} ${y}l7 -7v${hh}l-7 7z" fill="${f}" opacity=".5"/>`;
+const man=(x,c,n)=>`<circle cx="${x}" cy="62" r="11" fill="#e8b894"/>${R("",x-14,75,28,48,c)}${T("",x,46,n)}`;
+const link=(c,d)=>`<path class="link ${c}" d="${d}"/>`;
+const SVG=`<svg viewBox="0 0 360 220" role="img">
+<g class="world">${man(30,"#5b6272","Prof. Erasmo")}<g>${man(285,"#0f6b44","Cassiera")}</g>
+${box(60,140,190,14,"#434957")}<path class="belt" d="M62 147H248"/>${box(70,156,28,18,"#7a8190")}${T("",84,185,"Motore")}
+${box(108,162,52,18,"#2c3eb8")}${T("",134,192,"Controllo")}
+<g class="sens">${box(196,112,8,26,"#b8760a")}${R("",196,157,8,8,"#b8760a")}${T("",200,101,"Sensore")}</g>
+<g class="beam">${[120,130].map(y=>`<path d="M204 ${y}H240"/>`).join("")}${R("",238,112,6,26,"#7a8190")}${T("",222,210,"Raggi infrarossi: invisibili, mostrati solo per capire",7)}</g>
+${link("sig","M200 138V172H160")}${link("sig2","M108 172H98")}
+<g class="p1">${box(0,112,22,28,"#e8b800")}</g><g class="p2">${box(0,112,22,28,"#e1483d")}</g>
+<g class="reader">${box(250,128,18,14,"#1a1c21")}<path class="laser" d="M250 134L228 122v24z"/></g>
+<g class="mon">${box(300,88,52,36,"#101216")}${T("m1",326,103,"Succo di frutta 1 L",5)}${T("m2",326,116,"€ 1,89",9)}${box(300,140,52,14,"#5b6272")}${T("",326,166,"Cassa")}</g>
+<g class="net">${link("l1","M326 88C320 40 240 20 190 28")}${link("l2","M190 28C240 4 290 8 322 30")}${link("l3","M190 28C200 70 260 80 300 100")}${[[190,28],[240,14],[262,52]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#4f6bff"/>`).join("")}${T("",190,16,"Rete")}${box(322,20,24,34,"#434957")}${T("",334,66,"Sistema centrale",6)}</g></g>
+<g class="zoom">${R("",40,22,280,176,"var(--sl-color-bg-surface)",'stroke="var(--sl-color-border-strong)"')}${R("",88,42,116,76,"#fff")}<g transform="translate(98 50) scale(1)" fill="#000">${bars()}</g><text x="146" y="111" font-size="10" text-anchor="middle" style="fill:#000">${CODE}</text><path class="scan" d="M84 72H208"/>
+${T("dig",262,66,"Dato",10)}${T("dig",262,82,CODE,9)}${T("info",180,146,"Informazione: Succo di frutta 1 L, € 1,89",10)}${T("",180,184,"Prodotto inventato, codice a uso interno",7)}</g>
+<g class="pk"></g>
+${T("tag ti",70,16,"Information",13)}${T("tag tc",180,212,"Communication",13)}${T("tag tt",300,194,"Technology",13)}
+${T("def",180,212,"ICT: Information and Communication Technology",11)}</svg>`;
+const car=`<svg viewBox="0 0 120 64" role="img" aria-label="Auto riparata, senza marchio né targa">${R("",0,0,120,64,"#dce3ff")}<path d="M10 46V34l20-3 14-14h34l17 15 16 4v10z" fill="#3951e0"/><path d="M47 21h13v11H36zM64 21h13l11 11H64z" fill="#eaf6ff"/>${[32,88].map(x=>`<circle cx="${x}" cy="47" r="9" fill="#1a1c21"/><circle cx="${x}" cy="47" r="3" fill="#cbd0d8"/>`).join("")}</svg>`;
+const MSG="Ciao, sono il carrozziere. Ecco la foto della riparazione dell'auto, passa nel pomeriggio per ritirarla.";
+const phone=(c,title,me,conn)=>`<div class="ph ${c}"><b>${title}</b><div class="sl-io-devices__bubble ${me} msg">${MSG}</div><div class="foto">${car}</div><span class="send">Invia ➤</span><span class="conn">${conn}</span></div>`;
+const HTML2=`<div class="w2"><div class="prof">👤 Prof. Erasmo osserva</div><div class="phones">${phone("tx","Telefono del carrozziere","sl-io-devices__bubble--me","📶 Wi-Fi")}${phone("rx","Carrozziere","","▮▮▮ Rete mobile")}</div>
+<div class="app">App di messaggistica: il servizio con cui si comunica</div>
+<div class="infra"><div class="row"><span>Router Wi-Fi</span><span>Antenna e rete dell'operatore</span></div><div class="cloud"><b>Internet: tante reti collegate</b><i></i><i></i><i></i><i></i><i></i></div><div class="row"><span>Server del servizio di messaggistica 🔒 contenuti cifrati</span></div></div>
+<div class="tags"><span class="tag ti">Information</span><span class="tag tc">Communication</span><span class="tag tt">Technology</span></div></div>`;
+/* passo: [titolo, descrizione, spiegazione, [[didascalia, classi +/-, inquadratura]]] */
+const A="0 0 360 220",P=[
+[["Il nastro si ferma da solo","Il prodotto avanza fino al sensore.","Il sensore rileva: il prodotto interrompe il raggio infrarosso. Il circuito di controllo riceve il segnale e decide. Il motore muove il nastro e riceve il comando di arresto.",[["Il nastro si muove","run"],["Il prodotto avanza","at"],["Compaiono i due raggi","beam"],["Il prodotto li interrompe","cut"],["Il sensore rileva la variazione","sense"],["Il segnale arriva al controllo","sig"],["Il motore riceve il comando: stop","sig2 -run"],["Primo piano del sensore","","140 80 130 80"]]],
+["Un semplice bip","La cassiera passa il secondo prodotto sul lettore.","Il lettore ottico acquisisce il codice a barre: è un dispositivo di acquisizione dei dati. Il bip conferma la lettura; il sistema identifica il prodotto e lo mostra sul monitor.",[["Stessa inquadratura","-beam -sig -sig2 -sense"],["La cassiera preleva il primo prodotto","take"],["Il nastro porta il secondo","run next"],["Il nastro si ferma","-run sense"],["Il prodotto passa sul lettore","scan1 -sense"],["Bip!","bip"],["Il prodotto compare sul monitor","mon"],["Primo piano del lettore","","200 90 120 74"]]],
+["L'informazione viene acquisita","Il codice diventa un dato.","Barre e spazi rappresentano un identificativo. Il lettore li converte in un dato; con quel dato il sistema recupera nome e prezzo, cioè l'informazione sul prodotto.",[["Ci avviciniamo al codice","-bip -mon zm"],["Il lettore legge barre e spazi","scanning"],["Ecco il dato identificativo","-scanning dig"],["Il sistema recupera nome e prezzo","info"],["Dato e informazione: Information","ti"]]],
+["L'informazione viaggia","Il dato percorre la rete.","Il dato è ciò che si trasmette; la comunicazione è il trasferimento; l'informazione è ciò che il sistema ricava e usa. Il percorso mostrato è solo un esempio: la rete ne offre diversi.",[["Il dato identificativo","-zm -dig -info -ti"],["Diventa un pacchetto","net pk"],["Lascia la cassa e attraversa la rete","pk1"],["Raggiunge il sistema centrale","pk2"],["Le informazioni tornano alla cassa","pk3"],["Il monitor mostra i dettagli: Communication","-pk mon tc"]]],
+["La tecnologia entra in azione","Tutti i dispositivi, insieme.","L'ICT non è un solo dispositivo: sensori, lettori, computer, software, reti e server collaborano. Questo insieme è la componente Technology.",[["La camera si allontana","-tc","-20 -12 400 244"],["Il sensore rileva","h-sens","-20 -12 400 244"],["Il lettore acquisisce","-h-sens h-reader","-20 -12 400 244"],["Computer e software elaborano","-h-reader h-mon","-20 -12 400 244"],["La rete fa comunicare","-h-mon h-net","-20 -12 400 244"],["Tutto collegato: Technology","-h-net net sig sig2 tt","-20 -12 400 244"]]],
+["ICT: tutto lavora insieme","L'intero processo in sintesi.","ICT: tecnologie dell'informazione e della comunicazione, cioè dispositivi, software e infrastrutture usati per acquisire, elaborare, archiviare e trasmettere informazioni.",[["Il sensore rileva, il nastro si ferma","-tt -mon -net -sig -sig2 sense"],["La cassiera passa il prodotto","-sense scan1"],["Il codice è acquisito","bip"],["Il sistema recupera le informazioni","-bip sig2"],["I dati viaggiano in rete","net"],["Il monitor mostra prodotto e prezzo","mon"],["Le tre componenti","ti tc tt"],["La definizione di ICT","-tc def"]]]],
+[["Un messaggio dal carrozziere (Information)","Sul telefono arrivano testo e foto.","Ricevere un messaggio non significa ricevere solo parole: testo e foto sono informazioni che si possono acquisire, elaborare, archiviare e trasmettere. Smartphone, app e connessione sono gli strumenti.",[["La chat è aperta","one"],["Arriva il messaggio","rmsg"],["Poi l'allegato: la foto","rfoto"],["Primo piano del messaggio","z1"],["Primo piano della foto","-z1 z2"],["Contenuto: testo e immagine","-z2 ti"]]],
+["Comunicare attraverso un'app","Due persone, la stessa conversazione.","L'app di messaggistica offre le funzioni per scambiare messaggi, foto e video. L'app è il servizio con cui si comunica; Internet è l'infrastruttura di rete su cui viaggiano i dati.",[["Il telefono del carrozziere","-one -ti -rmsg -rfoto sender tmsg tfoto"],["Il pulsante di invio","send"],["Invio","-send"],["La camera passa al destinatario","rx"],["La conversazione compare","rmsg rfoto"],["Il ruolo dell'app: Communication","-sender -rx app tc"]]],
+["La tecnologia che ci collega","Due luoghi diversi, una sola conversazione.","Servono un dispositivo e una connessione: Wi-Fi o rete mobile. I dati passano dalle reti e dai sistemi del servizio, non direttamente da telefono a telefono. Technology: smartphone, app, reti, infrastrutture.",[["Due telefoni in luoghi diversi","-tc -app far"],["Ognuno ha una connessione","conn"],["Wi-Fi da una parte, rete mobile dall'altra","hc"],["La camera si allontana","-hc infra"],["Internet collega tanti sistemi","hn"],["Dispositivi, reti e servizio collegati","-hn lk"],["La foto completa sul destinatario","z2"],["Technology","-z2 tt"]]]]];
+const L={stepCounter:"Passaggio {n} di {total}",stepLocked:"Completa prima il passaggio precedente",stepLockedSr:"bloccato",stepDone:"completato",stepperAria:"Passaggi",settings:"Velocità",speedGroup:"Velocità dell'animazione",next:"Prosegui",replay:"Rivedi",restart:"Ricomincia"};
+const root=document.getElementById("root"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const tabs=["Il bip alla cassa","Foto con app di messaggistica"].map((label,i)=>{const b=Btn({label,variant:"secondary",pressed:!i});b.element.onclick=()=>show(i);return b});
+const theme=Btn({label:"Tema",variant:"ghost"});theme.element.onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=="dark"?"light":"dark"};
+const panels=P.map((steps,p)=>{
+ const stage=h("div",{classNames:"stage"});stage.innerHTML=p?HTML2:SVG;
+ const cap=h("p",{classNames:"cap",attrs:{role:"status"}}),text=h("div",{classNames:"text"});
+ const flow=Flow({steps:steps.map((s,i)=>({id:String(i),title:s[0],label:s[0]})),labels:L,speeds:[.5,1,2].map(v=>({value:v,label:v+"x"})),defaultSpeed:1});
+ let speed=1,view=[0,0,360,220];const motion=createMotion({getSpeed:()=>speed,isReduced:()=>reduced.matches});
+ const svg=p?null:stage.firstElementChild;let tv;
+ if(!p){const g=svg.querySelector(".pk"),inner=g.appendChild(document.createElementNS("http://www.w3.org/2000/svg","g"));
+  tv=createTesseractView({parent:inner,colors:["#4f6bff","#1fa971","#b8760a","#e1483d"]});tv.render(CANONICAL_POSE,0,[1,1,1,1]);
+  requestAnimationFrame(()=>{g.style.display="inline";const b=inner.getBBox();g.style.display="";if(b.width)inner.setAttribute("transform",`scale(${34/b.width}) translate(${-b.x-b.width/2} ${-b.y-b.height/2})`)})}
+ const apply=s=>s.split(" ").filter(Boolean).forEach(c=>c[0]=="-"?stage.classList.remove("on-"+c.slice(1)):stage.classList.add("on-"+c));
+ const cam=v=>{view=v;svg&&svg.setAttribute("viewBox",v.join(" "))};
+ async function play(n){const run=motion.begin();flow.begin(n);const [t,d,e,beats]=steps[n];
+  text.innerHTML=`<h2>${n+1}. ${t}</h2><p>${d}</p><p>${e}</p>`;
+  stage.className="stage nt";steps.slice(0,n).forEach(s=>s[3].forEach(b=>apply(b[1])));
+  const prev=n?steps[n-1][3].at(-1)[2]||A:A;cam(prev.split(" ").map(Number));stage.offsetWidth;
+  if(!await run.wait(80))return;stage.classList.remove("nt");
+  for(const [k,[c,cls,v]] of beats.entries()){cap.textContent=`${k+1}/${beats.length} · ${c}`;apply(cls);
+   const from=view,to=(v||A).split(" ").map(Number);
+   if(!await run.frames(700,q=>cam(from.map((x,i)=>x+(to[i]-x)*q))))return;
+   if(!await run.wait(700))return}
+  flow.complete(n)}
+ flow.element.addEventListener("sl:step-select",e=>play(e.detail.index));
+ flow.element.addEventListener("sl:step-proceed",e=>play(e.detail.index));
+ flow.element.addEventListener("sl:step-replay",e=>play(e.detail.index));
+ flow.element.addEventListener("sl:step-restart",()=>{motion.cancel();flow.reset();play(0)});
+ flow.element.addEventListener("sl:speed-change",e=>{speed=e.detail.speed;stage.style.setProperty("--k",1/speed)});
+ const el=h("section",{classNames:["sl-disk-compare","panel"]},[flow.element,flow.settings,stage,cap,flow.actions,text]);
+ return {el,flow,play,motion,cur:0,started:false}});
+let act=-1;
+function show(i){if(act==i)return;if(act>=0){const o=panels[act];o.cur=+o.flow.element.dataset.step;o.motion.cancel();o.flow.interrupt();o.el.hidden=true}
+ act=i;const n=panels[i];n.el.hidden=false;tabs.forEach((b,j)=>b.update({pressed:i==j,variant:i==j?"primary":"secondary"}));n.play(n.started?n.cur:0);n.started=true}
+panels.forEach(x=>x.el.hidden=true);
+const notes=h("details");notes.innerHTML="<summary>Riuso, novità e semplificazioni</summary><p>Riusati dal repository: Button, barra dei passaggi con velocità (StepFlow), motore di animazione, tesseratto di Viaggio dei dati, fumetti della chat di Input e output, token e temi. Nuovi: scena della cassa, codice EAN-13 calcolato, telefoni, infrastruttura, auto illustrata. Semplificazioni: fotocellula a emettitore e ricevitore separati, con due raggi; percorso di rete d'esempio; prezzo di esempio. Il bip è solo visivo.</p>";
+root.append(h("h1",{text:"ICT: Information and Communication Technology"}),h("div",{classNames:"tabs"},[...tabs.map(b=>b.element),theme.element]),...panels.map(x=>x.el),notes);
+show(0);
+
+return{}})();
+</script></body></html>
