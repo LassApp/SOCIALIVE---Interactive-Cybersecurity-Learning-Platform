@@ -165,6 +165,18 @@ async function run() {
     await page.click(`${SEC} ${btn("Verifica il risultato")}`);
   };
 
+  const assertJumpInRow = async (count) => {
+    const size = page.viewportSize();
+    for (const width of [1280, 393, 375, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tops = await page.locator(`${SEC} .sl-binary-code__jumpb`).evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+      assert.equal(tops.length, count);
+      assert.equal(new Set(tops).size, 1, `a ${width}px i pulsanti 1…${count} non sono su una sola riga: ${tops.join(", ")}`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false, `scorrimento orizzontale a ${width}px`);
+    }
+    await page.setViewportSize(size);
+  };
+
   // --- 2. Struttura e navigazione ---------------------------------------------------------------
   await suite.test("apertura dalla Sidebar: area Computer Essentials, titolo e quattro selettori con i nomi esatti", async () => {
     assert.equal((await page.locator(".sl-disk-compare__title").textContent()).trim(), "Codice binario: il gioco dei cinque fogli");
@@ -222,6 +234,7 @@ async function run() {
     await gotoTable(1);
     assert.equal(await page.locator(`${SEC} ${btn("Precedente")}`).isDisabled(), true);
   });
+  await suite.test("pulsanti 1…5 in orizzontale, anche su telefono", async () => assertJumpInRow(5));
   await suite.test("clic sul primo valore evidenziato: accende e spegne (aria-checked, illuminazione, nome accessibile)", async () => {
     await keyCell().click();
     assert.equal(await keyCell().getAttribute("aria-checked"), "true");
@@ -502,6 +515,7 @@ async function run() {
     assert.equal(await keyCell().textContent(), "32");
     assert.ok(!/sesto|aggiung/i.test(SELECTORS[2]));
   });
+  await suite.test("pulsanti 1…6 in orizzontale, anche su telefono", async () => assertJumpInRow(6));
   await suite.test("S3: le sei tabelle mostrate coincidono con gli elenchi del documento", async () => {
     for (const [i, w] of [1, 2, 4, 8, 16, 32].entries()) {
       await gotoTable(i + 1);

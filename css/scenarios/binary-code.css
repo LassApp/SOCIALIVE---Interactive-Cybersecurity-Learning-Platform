@@ -225,10 +225,12 @@ table.sl-binary-code__t{width:100%;border-collapse:collapse;font-size:var(--sl-f
 .sl-binary-code__room{border:1px solid var(--sl-color-border-subtle)}
 .sl-binary-code__spread{justify-content:space-between}
 
-.sl-binary-code__sw--sm
-.sl-binary-code__sw--sm
-.sl-binary-code__jump{display:flex;gap:var(--sl-space-2);flex-wrap:wrap;list-style:none;padding:0}
-.sl-binary-code__jumpb{min-width:44px;min-height:44px;padding:0 10px;border-radius:var(--sl-radius-full);border:1.5px solid var(--sl-color-border-strong);font-weight:700;font-size:var(--sl-font-size-md);color:var(--sl-color-text-primary);background:transparent}
+/* Salto tra le tabelle: sempre su una sola riga (1…5 o 1…6). Sui telefoni
+   stretti i pulsanti si restringono in larghezza invece di andare a capo. */
+.sl-binary-code__jump{display:flex;gap:var(--sl-space-2);list-style:none;padding:0}
+.sl-binary-code__jump>li{flex:0 1 44px;min-width:0}
+@media(max-width:420px){.sl-binary-code__jump{gap:var(--sl-space-1)}}
+.sl-binary-code__jumpb{width:100%;min-height:44px;padding:0;text-align:center;border-radius:var(--sl-radius-full);border:1.5px solid var(--sl-color-border-strong);font-weight:700;font-size:var(--sl-font-size-md);color:var(--sl-color-text-primary);background:transparent}
 .sl-binary-code__jumpb:hover{background:var(--sl-color-bg-hover)}
 .sl-binary-code__jumpb[aria-current="true"]{background:var(--sl-color-primary-600);border-color:var(--sl-color-primary-600);color:var(--sl-color-text-inverse)}
 button.sl-binary-code__cell{cursor:pointer;font-family:inherit}
