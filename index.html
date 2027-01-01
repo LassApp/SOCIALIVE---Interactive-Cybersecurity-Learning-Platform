@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="css/scenarios/display-pixels.css" />
   <link rel="stylesheet" href="css/components/menu-toggle.css" />
   <link rel="stylesheet" href="css/scenarios/binary-code.css" />
+  <link rel="stylesheet" href="css/scenarios/componenti-interni.css" />
   <link rel="stylesheet" href="css/layouts/login-page.css" />
   <link rel="stylesheet" href="css/layouts/home-page.css" />
   <link rel="stylesheet" href="css/layouts/scenario-page.css" />
@@ -104,6 +105,8 @@
     import { renderDisplayPixels } from "./js/scenarios/renderers/displayRenderer.js";
     import { renderBinaryCode } from "./js/scenarios/renderers/binaryRenderer.js";
 
+    import { renderComponenti } from "./js/scenarios/renderers/componentiRenderer.js";
+
     initTheme();
 
     registerRenderer("profile-timeline", renderProfileTimeline);
@@ -122,6 +125,8 @@
     registerRenderer("cookie-journey", renderCookie);
     registerRenderer("home-network", renderHomeNetwork);
     registerRenderer("net-scales", renderNetScales);
+
+    registerRenderer("internal-components", renderComponenti);
 
     registerRoute("#/login", createLoginPageController, { protected: false, title: "Accedi" });
     registerRoute("#/home", createHomePageController, { protected: true, title: "Home" });
