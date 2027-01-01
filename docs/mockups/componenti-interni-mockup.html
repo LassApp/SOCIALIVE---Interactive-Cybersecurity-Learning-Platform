@@ -1,0 +1,3091 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup — Componenti interni (CPU, Hard Disk, RAM, ROM, Scheda madre)</title>
+<style>/**
+ * colors.css
+ * -----------------------------------------------------------------------
+ * PALETTE PRIMITIVA (theme-agnostic).
+ *
+ * Nota architetturale: il documento di Fase 1 elenca "colors.css" tra i
+ * token "comuni ai due temi", ma i colori semantici (bg, text, border...)
+ * per definizione CAMBIANO tra Light e Dark. Per risolvere la tensione
+ * senza duplicare valori, questo file contiene SOLO i colori primitivi
+ * (la tinta grezza, es. "che blu è il blu di brand"), mentre
+ * css/themes/theme-light.css e theme-dark.css mappano questi primitivi
+ * sui token *semantici* (--sl-color-bg-surface, --sl-color-text-primary...)
+ * usati realmente dai componenti.
+ *
+ * Nessun componente deve MAI referenziare direttamente un --sl-palette-*.
+ * I componenti usano esclusivamente i token semantici definiti nei theme.
+ *
+ * Ogni combinazione qui sotto è stata verificata per contrasto WCAG AA
+ * (vedi commenti nei file theme-light.css / theme-dark.css per i risultati).
+ */
+
+:root {
+  /* Grigi neutri — sfondi, testo, bordi */
+  --sl-palette-gray-0: #ffffff;
+  --sl-palette-gray-50: #f7f8fa;
+  --sl-palette-gray-100: #eef0f3;
+  --sl-palette-gray-200: #e2e5ea;
+  --sl-palette-gray-300: #cbd0d8;
+  --sl-palette-gray-400: #a6acb8;
+  --sl-palette-gray-500: #7a8190;
+  --sl-palette-gray-600: #5b6272;
+  --sl-palette-gray-700: #434957;
+  --sl-palette-gray-800: #2c3038;
+  --sl-palette-gray-900: #1a1c21;
+  --sl-palette-gray-950: #101216;
+
+  /* Brand primario */
+  --sl-palette-primary-50: #eef1ff;
+  --sl-palette-primary-100: #dce3ff;
+  --sl-palette-primary-200: #b9c7ff;
+  --sl-palette-primary-300: #8fa3ff;
+  --sl-palette-primary-400: #6b85ff;
+  --sl-palette-primary-500: #4f6bff;
+  --sl-palette-primary-600: #3951e0;
+  --sl-palette-primary-700: #2c3eb8;
+  --sl-palette-primary-800: #232f8c;
+  --sl-palette-primary-900: #1c2569;
+
+  /* Stati semantici: successo, avviso, errore, informazione.
+     Scala a 5 passi (50/300/500/700/900) per coprire sia l'uso
+     "soft" (tinta chiara + testo scuro) sia l'uso su sfondo scuro
+     (tinta scura + testo chiaro), entrambi verificati AA. */
+  --sl-palette-success-50: #eafbf0;
+  --sl-palette-success-300: #7fe3b4;
+  --sl-palette-success-500: #1fa971;
+  --sl-palette-success-700: #0f6b44;
+  --sl-palette-success-900: #123024;
+
+  /* Nota: il valore -500 originario (#e3a008) non raggiungeva il rapporto
+     3:1 nemmeno per uso decorativo/icona (2.26:1, verificato con script di
+     controllo contrasto). Sostituito con una tonalità più scura a parità
+     di intento cromatico (ambra). */
+  --sl-palette-warning-50: #fff7e6;
+  --sl-palette-warning-300: #f5cb6b;
+  --sl-palette-warning-500: #b8760a;
+  --sl-palette-warning-700: #7a5206;
+  --sl-palette-warning-900: #332404;
+
+  --sl-palette-error-50: #fdeeee;
+  --sl-palette-error-300: #f3a39c;
+  --sl-palette-error-500: #e1483d;
+  --sl-palette-error-700: #8e2e27;
+  --sl-palette-error-900: #341613;
+
+  --sl-palette-info-50: #eaf6ff;
+  --sl-palette-info-300: #8ad1f5;
+  --sl-palette-info-500: #1e9de3;
+  --sl-palette-info-700: #12628f;
+  --sl-palette-info-900: #0f2c3d;
+}
+
+/**
+ * spacing.css
+ * -----------------------------------------------------------------------
+ * Grid di spaziatura a 4px. Valori in px (non rem) perché qui l'obiettivo
+ * è l'allineamento pixel-perfect alla grid, non la scalabilità col
+ * font-size dell'utente (quella è demandata a typography.css, dove i
+ * valori sono in rem per rispetto dell'accessibilità / zoom testo).
+ */
+
+:root {
+  --sl-space-0: 0px;
+  --sl-space-1: 4px;
+  --sl-space-2: 8px;
+  --sl-space-3: 12px;
+  --sl-space-4: 16px;
+  --sl-space-5: 20px;
+  --sl-space-6: 24px;
+  --sl-space-7: 28px;
+  --sl-space-8: 32px;
+  --sl-space-9: 36px;
+  --sl-space-10: 40px;
+  --sl-space-11: 44px;
+  --sl-space-12: 48px;
+}
+
+/**
+ * typography.css
+ * -----------------------------------------------------------------------
+ * Font di sistema (zero download, massimo realismo e performance).
+ * Dimensioni in rem: rispettano le preferenze di zoom/font-size del
+ * browser dell'utente (requisito di accessibilità, WCAG 1.4.4 / 1.4.10).
+ */
+
+:root {
+  --sl-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Scala modulare, rapporto ~1.2, arrotondata a valori puliti */
+  --sl-font-size-xs: 0.75rem; /* 12px */
+  --sl-font-size-sm: 0.875rem; /* 14px */
+  --sl-font-size-base: 1rem; /* 16px */
+  --sl-font-size-md: 1.125rem; /* 18px */
+  --sl-font-size-lg: 1.25rem; /* 20px */
+  --sl-font-size-xl: 1.5rem; /* 24px */
+  --sl-font-size-2xl: 1.75rem; /* 28px */
+  --sl-font-size-3xl: 2rem; /* 32px */
+
+  --sl-font-weight-regular: 400;
+  --sl-font-weight-medium: 500;
+  --sl-font-weight-semibold: 600;
+  --sl-font-weight-bold: 700;
+
+  --sl-line-height-tight: 1.2;
+  --sl-line-height-base: 1.5;
+  --sl-line-height-relaxed: 1.65;
+}
+
+/**
+ * radius.css
+ * -----------------------------------------------------------------------
+ * Raggi di bordo condivisi. --sl-radius-full è pensato per avatar/pill.
+ */
+
+:root {
+  --sl-radius-sm: 6px;
+  --sl-radius-md: 10px;
+  --sl-radius-lg: 16px;
+  --sl-radius-full: 9999px;
+}
+
+/**
+ * shadows.css
+ * -----------------------------------------------------------------------
+ * Tre livelli di elevazione. Volutamente sobri (nessun glow, nessun
+ * effetto "futuristico"): l'obiettivo è credibilità da prodotto reale.
+ *
+ * Nota per il tema Dark: un'ombra nera è poco percepibile su sfondo
+ * scuro. Per questo, nel tema Dark l'elevazione è comunicata
+ * PRINCIPALMENTE tramite superfici via via più chiare
+ * (--sl-color-bg-surface → --sl-color-bg-elevated, vedi theme-dark.css)
+ * e queste ombre restano un rinforzo secondario, non l'unico segnale.
+ */
+
+:root {
+  --sl-shadow-1: 0 1px 2px rgba(16, 18, 20, 0.06), 0 1px 3px rgba(16, 18, 20, 0.08);
+  --sl-shadow-2: 0 2px 4px rgba(16, 18, 20, 0.06), 0 4px 10px rgba(16, 18, 20, 0.1);
+  --sl-shadow-3: 0 4px 10px rgba(16, 18, 20, 0.08), 0 12px 32px rgba(16, 18, 20, 0.16);
+}
+
+/**
+ * motion.css
+ * -----------------------------------------------------------------------
+ * Durate ed easing condivisi. La riduzione per chi richiede
+ * prefers-reduced-motion è centralizzata QUI (unica fonte di verità:
+ * chi consuma --sl-duration-* ottiene automaticamente animazioni
+ * quasi istantanee, senza dover gestire la media query altrove).
+ *
+ * Un secondo livello di sicurezza, più aggressivo, è comunque presente
+ * in css/base/global.css per i pochi casi che non passano da questi
+ * token (difesa in profondità, non duplicazione: vedi commento lì).
+ */
+
+:root {
+  --sl-duration-fast: 120ms;
+  --sl-duration-base: 200ms;
+  --sl-duration-slow: 320ms;
+  --sl-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sl-duration-fast: 0ms;
+    --sl-duration-base: 0ms;
+    --sl-duration-slow: 0ms;
+  }
+}
+
+/**
+ * theme-light.css
+ * -----------------------------------------------------------------------
+ * Token SEMANTICI del tema chiaro. Ogni componente usa esclusivamente
+ * questi nomi (mai i --sl-palette-* direttamente).
+ *
+ * Convenzione per il brand (--sl-color-primary-500 / -600), fissata dopo
+ * verifica di contrasto reale (vedi script di controllo eseguito in fase
+ * di progettazione):
+ *   - primary-500 → uso decorativo/icone/controlli UI (soglia 3:1, es.
+ *     icona attiva, spunta di una checkbox, anello di focus adiacente).
+ *     Testo piccolo su questo colore NON garantisce 4.5:1: da evitare.
+ *   - primary-600 → testo/link su sfondo pagina E riempimenti solidi
+ *     (bottoni primari) con testo bianco/inverso: garantisce 6.1:1,
+ *     valido in entrambi i contesti.
+ *
+ * Stessa logica per i colori di stato: la variante "-500" resta per
+ * icone/accenti (verificata ≥3:1 su bg-surface), mentre per badge/toast
+ * con testo si usa la coppia bg-subtle + text (verificata ≥6:1).
+ */
+
+[data-theme="light"] {
+  /* Sfondi */
+  --sl-color-bg-canvas: var(--sl-palette-gray-50);
+  --sl-color-bg-surface: var(--sl-palette-gray-0);
+  --sl-color-bg-elevated: var(--sl-palette-gray-0);
+  --sl-color-bg-hover: rgba(26, 28, 33, 0.04);
+  --sl-color-bg-active: rgba(26, 28, 33, 0.08);
+
+  /* Testo — text-primary/-surface: 17.05:1, text-secondary: 6.11:1 */
+  --sl-color-text-primary: var(--sl-palette-gray-900);
+  --sl-color-text-secondary: var(--sl-palette-gray-600);
+  --sl-color-text-inverse: var(--sl-palette-gray-50);
+
+  /* Bordi — subtle è puramente decorativo (non l'unico segnale di
+     confine, es. una card ha anche sfondo/ombra propri); strong è
+     usato per confini funzionali (input, ecc.) ed è verificato 3.91:1 */
+  --sl-color-border-subtle: var(--sl-palette-gray-200);
+  --sl-color-border-strong: var(--sl-palette-gray-500);
+
+  /* Brand */
+  --sl-color-primary-500: var(--sl-palette-primary-500);
+  --sl-color-primary-600: var(--sl-palette-primary-600);
+
+  /* Colore di brand per TESTO (wordmark, link): distinto da primary-600.
+     In Light coincidono (6.13:1, vedi sopra), ma NON vanno confusi come
+     interscambiabili — in Dark theme-dark.css li separa (bug trovato e
+     corretto in Fase 2 / Step 5, vedi commento lì). Introdotto qui per
+     coerenza di significato tra i due file tema, anche se in Light il
+     valore è lo stesso di primary-600. */
+  --sl-color-primary-text: var(--sl-color-primary-600);
+
+  /* Stati semantici */
+  --sl-color-success-500: var(--sl-palette-success-500);
+  --sl-color-success-bg-subtle: var(--sl-palette-success-50);
+  --sl-color-success-text: var(--sl-palette-success-700);
+
+  --sl-color-warning-500: var(--sl-palette-warning-500);
+  --sl-color-warning-bg-subtle: var(--sl-palette-warning-50);
+  --sl-color-warning-text: var(--sl-palette-warning-700);
+
+  --sl-color-error-500: var(--sl-palette-error-500);
+  --sl-color-error-bg-subtle: var(--sl-palette-error-50);
+  --sl-color-error-text: var(--sl-palette-error-700);
+
+  --sl-color-info-500: var(--sl-palette-info-500);
+  --sl-color-info-bg-subtle: var(--sl-palette-info-50);
+  --sl-color-info-text: var(--sl-palette-info-700);
+
+  /* Overlay dietro le modali */
+  --sl-color-overlay: rgba(16, 18, 20, 0.5);
+
+  /* Focus ring — 6.13:1 su surface, 5.77:1 su canvas */
+  --sl-color-focus-ring: var(--sl-palette-primary-600);
+
+  /* Media Viewer (Fase 7) — FISSI in entrambi i temi, non un valore che
+     si inverte con data-theme: un visualizzatore immersivo di foto è per
+     convenzione sempre scuro, in Light come in Dark (stesso comportamento
+     di Instagram/Facebook/X) — stesso principio già seguito da
+     --sl-color-text-inverse (valore fisso duplicato nei due file tema,
+     non un'eccezione nuova introdotta qui).
+     --sl-color-media-focus-ring usa il primitivo -300 anche in Light:
+     verificato numericamente 7.90:1 su gray-950, contro 3.06:1 che darebbe
+     invece primary-600 (il focus ring che Light usa ovunque altrove) sullo
+     stesso sfondo — margine troppo sottile su un fondo fisso scuro per
+     essere lasciato al valore teme-per-tema.
+     --sl-color-media-bg-hover/-active: overlay bianco translucido per il
+     feedback di hover/active dei bottoni icona (chiusura, navigazione) —
+     stessa natura puramente decorativa di --sl-color-bg-hover/-active
+     esistenti (mai stati soggetti a verifica di contrasto numerica, sono
+     rinforzi di stato non testuali). */
+  --sl-color-media-backdrop: var(--sl-palette-gray-950);
+  --sl-color-media-focus-ring: var(--sl-palette-primary-300);
+  --sl-color-media-bg-hover: rgba(247, 248, 250, 0.12);
+  --sl-color-media-bg-active: rgba(247, 248, 250, 0.2);
+}
+
+/**
+ * theme-dark.css
+ * -----------------------------------------------------------------------
+ * Token SEMANTICI del tema scuro. Stessi nomi di theme-light.css: nessun
+ * componente deve mai sapere quale tema è attivo, cambia solo il valore
+ * risolto dalla custom property.
+ *
+ * Scelte diverse dal Light, motivate:
+ *   - bg-elevated più chiaro di bg-surface (invece che uguale + ombra
+ *     come in Light): su sfondo scuro l'ombra nera è poco percepibile,
+ *     quindi l'elevazione è comunicata soprattutto con la luminosità
+ *     della superficie (pattern standard nei sistemi dark, es. Material).
+ *   - primary-500 punta al primitivo -400 (più chiaro) invece di -500:
+ *     usato come colore decorativo/icona su sfondo scuro, -400 resta
+ *     ben leggibile (5.21:1) mentre -500 sarebbe più spento.
+ *   - primary-600 resta IDENTICO al Light (stesso primitivo -600): è il
+ *     colore di riempimento dei bottoni solidi, un blocco autosufficiente
+ *     il cui contrasto con il testo bianco (6.13:1) non dipende dal tema
+ *     della pagina; tenerlo fisso garantisce inoltre continuità di brand.
+ */
+
+[data-theme="dark"] {
+  /* Sfondi */
+  --sl-color-bg-canvas: var(--sl-palette-gray-950);
+  --sl-color-bg-surface: var(--sl-palette-gray-900);
+  --sl-color-bg-elevated: var(--sl-palette-gray-800);
+  --sl-color-bg-hover: rgba(247, 248, 250, 0.06);
+  --sl-color-bg-active: rgba(247, 248, 250, 0.1);
+
+  /* Testo — text-primary/-surface: 16.04:1, text-secondary: 7.48:1.
+     text-inverse è FISSO su gray-50 in entrambi i temi (non un flip
+     "opposto al tema" come gli altri token di questo blocco): è usato
+     esclusivamente per testo sopra riempimenti a colore fisso
+     (primary-600 nel Button primario, nel fallback di Avatar), che non
+     cambiano con il tema. Il valore precedente (gray-900) dava 2.78:1
+     su primary-600 in Dark — sotto la soglia AA 4.5:1 per testo normale.
+     Bug trovato e corretto in Fase 2 Step 3 durante la verifica dei
+     nuovi accostamenti per ThemeSwitch/Input. Ora: 5.77:1 in entrambi
+     i temi (invariato in Light, corretto in Dark). */
+  --sl-color-text-primary: var(--sl-palette-gray-50);
+  --sl-color-text-secondary: var(--sl-palette-gray-400);
+  --sl-color-text-inverse: var(--sl-palette-gray-50);
+
+  /* Bordi — strong verificato 4.36:1 su bg-surface */
+  --sl-color-border-subtle: var(--sl-palette-gray-800);
+  --sl-color-border-strong: var(--sl-palette-gray-500);
+
+  /* Brand */
+  --sl-color-primary-500: var(--sl-palette-primary-400);
+  --sl-color-primary-600: var(--sl-palette-primary-600);
+
+  /* BUG TROVATO E CORRETTO in Fase 2 / Step 5, durante la verifica
+     numerica per lo stato "attivo" di Sidebar: il commento originario di
+     questo file diceva che primary-600 "resta identico al Light" ed è
+     sicuro per bottoni pieni con testo bianco (6.13:1) — VERO, ma questo
+     NON implica che primary-600 sia leggibile come TESTO PIENO su sfondo
+     scuro (un uso diverso: colore-di-sfondo-con-testo-bianco-sopra contro
+     colore-di-testo-su-sfondo-scuro sono due pairing distinti anche
+     quando il valore esadecimale è identico). Verificato numericamente:
+     primary-600 come testo su bg-surface Dark è 2.78:1 — ben sotto la
+     soglia AA 4.5:1, e sotto perfino la soglia 3:1 per elementi non
+     testuali. L'errore si era già insinuato nel brand mark di AppHeader
+     (app-header.css), corretto in questo stesso step.
+     Fix: nuovo token --sl-color-primary-text, distinto da primary-600,
+     che punta a primary-500 in Dark (qui = primitivo -400, già
+     verificato 5.21:1 per uso "decorativo/icona" — il margine è in
+     realtà ampio abbastanza da coprire anche il testo pieno, soglia
+     4.5:1). primary-600 resta riservato SOLO ai riempimenti solidi con
+     testo bianco sopra (Button, Avatar fallback, thumb ThemeSwitch):
+     mai più usato come colore di testo diretto su sfondo. */
+  --sl-color-primary-text: var(--sl-color-primary-500);
+
+  /* Stati semantici */
+  --sl-color-success-500: var(--sl-palette-success-500);
+  --sl-color-success-bg-subtle: var(--sl-palette-success-900);
+  --sl-color-success-text: var(--sl-palette-success-300);
+
+  --sl-color-warning-500: var(--sl-palette-warning-500);
+  --sl-color-warning-bg-subtle: var(--sl-palette-warning-900);
+  --sl-color-warning-text: var(--sl-palette-warning-300);
+
+  --sl-color-error-500: var(--sl-palette-error-500);
+  --sl-color-error-bg-subtle: var(--sl-palette-error-900);
+  --sl-color-error-text: var(--sl-palette-error-300);
+
+  --sl-color-info-500: var(--sl-palette-info-500);
+  --sl-color-info-bg-subtle: var(--sl-palette-info-900);
+  --sl-color-info-text: var(--sl-palette-info-300);
+
+  /* Overlay — leggermente più opaco: lo sfondo è già scuro, serve più
+     scurimento per distinguere il layer della modale */
+  --sl-color-overlay: rgba(0, 0, 0, 0.7);
+
+  /* Focus ring — primitivo dedicato (-300), non alias di primary-500/600:
+     serve il massimo contrasto possibile su sfondo scuro (7.18–7.90:1) */
+  --sl-color-focus-ring: var(--sl-palette-primary-300);
+
+  /* Media Viewer (Fase 7) — stessi valori FISSI di theme-light.css (vedi
+     commento lì per il rationale completo): un backdrop immersivo scuro
+     non dipende dal tema dell'app. In Dark coincidono già con
+     focus-ring/valori esistenti, ma restano token dedicati (non alias)
+     per lo stesso motivo per cui --sl-color-primary-text non è un alias
+     "a volte" di primary-600: un componente non deve mai dover sapere se
+     il proprio token coincide per caso con un altro in un tema specifico. */
+  --sl-color-media-backdrop: var(--sl-palette-gray-950);
+  --sl-color-media-focus-ring: var(--sl-palette-primary-300);
+  --sl-color-media-bg-hover: rgba(247, 248, 250, 0.12);
+  --sl-color-media-bg-active: rgba(247, 248, 250, 0.2);
+}
+
+/**
+ * reset.css
+ * -----------------------------------------------------------------------
+ * Reset moderno e minimale. Deliberatamente agnostico rispetto al design
+ * system: nessuna custom property --sl-* qui dentro. Le scelte
+ * specifiche di SOCIALIVE (colori, focus ring, utility) vivono in
+ * global.css, un livello sopra.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Rimosso lo stile lista di default: i componenti che presentano
+   contenuto realmente enumerativo (fuori dal design system, es. testo
+   generato dallo scenario) devono reintrodurre list-style esplicitamente. */
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/**
+ * global.css
+ * -----------------------------------------------------------------------
+ * Baseline visiva di SOCIALIVE applicata sopra il reset. Usa solo token
+ * (--sl-*), mai valori hardcoded: qualunque cambiamento del design
+ * system si propaga automaticamente da qui.
+ */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--sl-font-family-base);
+  font-size: var(--sl-font-size-base);
+  line-height: var(--sl-line-height-base);
+  color: var(--sl-color-text-primary);
+  background-color: var(--sl-color-bg-canvas);
+  /* Transizione leggera solo su questa proprietà, per un cambio tema
+     percepito come morbido invece che a scatto. Non generalizzato con
+     un "transition: all" per non introdurre costi di repaint su
+     proprietà che non cambiano mai con il tema. */
+  transition: background-color var(--sl-duration-base) var(--sl-ease-standard),
+    color var(--sl-duration-base) var(--sl-ease-standard);
+}
+
+/* Focus visibile solo da tastiera (:focus-visible), non al click da
+   mouse — requisito esplicito WCAG 2.4.7 del piano di Fase 1. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--sl-radius-sm);
+}
+
+::selection {
+  background-color: var(--sl-color-primary-500);
+  color: var(--sl-color-text-inverse);
+}
+
+/* Utility per contenuti destinati solo agli screen reader
+   (es. label di icon-button, skip-link). Va nel livello globale perché
+   è trasversale a moltissimi componenti futuri, non specifica di uno. */
+.sl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Rete di sicurezza per prefers-reduced-motion.
+ * I token --sl-duration-* in motion.css sono già azzerati per chi lo
+ * richiede: questa regola è un secondo livello di difesa per eventuali
+ * animazioni che in futuro venissero scritte senza passare dai token
+ * (es. un @keyframes con durata hardcoded). Non è duplicazione della
+ * logica: è protezione contro il caso in cui la disciplina di progetto
+ * (§ regole) venga violata da un componente scritto in una fase futura.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Transizione tra pagine (Fase 9): applicata da router.js a qualunque
+ * elemento radice gli venga passato in init() — vive qui e non nel CSS
+ * di un componente perché è un concern generico del router, non di una
+ * pagina specifica (stesso principio già seguito dalla rete di
+ * sicurezza reduced-motion qui sopra). Solo opacity: nessun nuovo colore
+ * introdotto, nessuna verifica di contrasto necessaria. Rispetta
+ * prefers-reduced-motion senza bisogno di codice dedicato:
+ * --sl-duration-base è già azzerato dal token (motion.css) per chi lo
+ * richiede, e la rete di sicurezza qui sopra lo garantirebbe comunque.
+ */
+.sl-route-transition {
+  transition: opacity var(--sl-duration-base) var(--sl-ease-standard);
+}
+
+.sl-route-transition--hidden {
+  opacity: 0;
+}
+
+/*
+ * Fade-in immagini al caricamento (Fase 9, intervento 🟢 #11 —
+ * DICHIARATO in quella fase ma non applicato al codice: implementato
+ * realmente solo ora, in Fase 10, dopo che l'audit finale ha eseguito
+ * per la prima volta la suite Playwright persistita e trovato 2
+ * controlli falliti su un'assunzione mai scritta — vedi handover di
+ * Fase 10 per il dettaglio). Vive qui, non nel CSS di PostCard/
+ * profile-timeline, per lo stesso motivo già documentato sopra per
+ * .sl-route-transition: è un concern trasversale a QUALUNQUE immagine
+ * futura del progetto, applicato via classe da js/utils/imageFadeIn.js,
+ * non da un componente specifico.
+ *
+ * Nessun rischio di layout shift aggiunto: le due immagini che oggi la
+ * usano (PostCard, aspect-ratio già riservato dall'intervento #2 della
+ * stessa fase; copertina del profilo, altezza fissa in
+ * profile-timeline.css) hanno già lo spazio riservato PRIMA che questa
+ * transizione entri in gioco — qui si anima solo l'opacità, mai
+ * dimensioni/posizione.
+ *
+ * --sl-duration-slow (320ms, non -base): una rivelazione di contenuto
+ * percepibile beneficia di un ritmo leggermente più lento delle
+ * transizioni di interfaccia (overlay, route change), che restano su
+ * -base altrove nel progetto — stessa distinzione semantica già
+ * esistente nei token di motion.css, qui usata per la prima volta.
+ * Rispetta prefers-reduced-motion senza codice dedicato: la rete di
+ * sicurezza generale qui sopra azzera comunque animation/transition-
+ * duration per chi lo richiede.
+ */
+.sl-fade-in-image {
+  opacity: 0;
+  transition: opacity var(--sl-duration-slow) var(--sl-ease-standard);
+}
+
+.sl-fade-in-image--loaded {
+  opacity: 1;
+}
+
+/* ===== MOCKUP — Componenti interni · stili propri (usa solo i token --sl-* del repository) ===== */
+:root{
+  --m-sky1:#cfe0ff; --m-sky2:#eef3fb; --m-ground:#dfe6e0; --m-road:#434a57; --m-road2:#565e6c; --m-line:#f4f6fa;
+  --m-side:#c9ced8; --m-wall:#e8e2d6; --m-wood:#b98a5a; --m-wood2:#8f6740; --m-metal:#aeb6c4; --m-metal2:#8c95a6;
+  --m-dark:#232831; --m-dark2:#343b47; --m-glass:#2b3a55; --m-pcb:#1f6f5c; --m-gold:#d9b24c; --m-skin:#e2b48c; --m-white:#f4f5f7;
+  --m-cap-bg:color-mix(in srgb,var(--sl-color-bg-surface) 92%,transparent);
+}
+[data-theme="dark"]{
+  --m-sky1:#11182b; --m-sky2:#1b2336; --m-ground:#262c36; --m-road:#2c313b; --m-road2:#3a414e; --m-line:#cfd5e0;
+  --m-side:#4a5160; --m-wall:#3a3a40; --m-wood:#8a6540; --m-wood2:#6a4a2e; --m-metal:#8d96a8; --m-metal2:#6e778a;
+  --m-dark:#14171d; --m-dark2:#232831; --m-glass:#1c2840;
+}
+html{background:var(--sl-color-bg-canvas)}
+body{font-family:var(--sl-font-family-base);color:var(--sl-color-text-primary);background:var(--sl-color-bg-canvas);line-height:1.5}
+.mk-banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:10px 16px;background:var(--sl-color-warning-50,#fff7e6);color:#332404;border-bottom:2px solid var(--sl-color-warning-500);font-size:.875rem}
+[data-theme="dark"] .mk-banner{background:#332404;color:#f5cb6b}
+.mk-banner__ctl{display:flex;gap:8px;flex-wrap:wrap}
+.mk-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:var(--sl-radius-md);border:2px solid var(--sl-color-border-strong);background:var(--sl-color-bg-surface);color:var(--sl-color-text-primary);font-weight:600;font-size:.9375rem;cursor:pointer}
+.mk-btn:hover:not(:disabled){background:var(--sl-color-bg-hover)}
+.mk-btn:disabled{opacity:.5;cursor:not-allowed}
+.mk-btn--primary{background:var(--sl-color-primary-600);border-color:var(--sl-color-primary-600);color:#fff}
+.mk-btn--primary:hover:not(:disabled){background:var(--sl-color-primary-700,#2c3eb8)}
+.mk-btn--sm{min-height:36px;padding:4px 12px;font-size:.8125rem}
+.mk-btn[aria-pressed="true"]{background:var(--sl-color-primary-600);color:#fff;border-color:var(--sl-color-primary-600)}
+.mk-app{max-width:1180px;margin:0 auto;padding:20px 16px 8px}
+h1.mk-title{font-size:var(--sl-font-size-2xl);letter-spacing:.04em;margin:8px 0 4px}
+.mk-lead{color:var(--sl-color-text-secondary);margin:0 0 20px;max-width:70ch}
+/* home */
+.mk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.mk-card{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-lg);background:var(--sl-color-bg-surface);padding:0 0 14px;overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+.mk-card:hover{transform:translateY(-3px);border-color:var(--sl-color-primary-500);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.mk-card__vis{position:relative;height:170px;background:linear-gradient(var(--m-sky1),var(--m-sky2));perspective:700px;overflow:hidden}
+.mk-card__vis .mk-world{top:62%}
+.mk-card__n{font-size:var(--sl-font-size-xl);font-weight:800;letter-spacing:.05em;padding:6px 16px 0}
+.mk-card__m{padding:0 16px;color:var(--sl-color-text-secondary);font-size:.9375rem}
+.mk-card__p{padding:2px 16px 0;display:flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:600}
+.mk-dots{display:inline-flex;gap:4px}
+.mk-dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--sl-color-border-strong);background:transparent}
+.mk-dots i.on{background:var(--sl-color-success-500);border-color:var(--sl-color-success-500)}
+.mk-dots i.cur{border-color:var(--sl-color-primary-500);box-shadow:0 0 0 2px var(--sl-color-primary-500)}
+/* percorso */
+.mk-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+.mk-head h2{font-size:var(--sl-font-size-xl);margin:0;flex:1 1 220px}
+.mk-head h2 small{display:block;font-size:.8125rem;font-weight:500;color:var(--sl-color-text-secondary)}
+.mk-prog{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.mk-prog__bar{flex:1;height:10px;border-radius:99px;background:var(--sl-color-bg-active);overflow:hidden}
+.mk-prog__bar i{display:block;height:100%;background:var(--sl-color-primary-500);border-radius:99px;transition:width .4s}
+.mk-prog__t{font-weight:700;font-size:.9375rem;white-space:nowrap}
+.mk-stepper{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 12px}
+.mk-stepper button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:var(--sl-radius-full);border:2px solid var(--sl-color-border-strong);background:var(--sl-color-bg-surface);color:var(--sl-color-text-primary);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.mk-stepper button b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sl-color-bg-active);font-size:.8125rem}
+.mk-stepper button[aria-current="step"]{border-color:var(--sl-color-primary-500);box-shadow:0 0 0 2px var(--sl-color-primary-500)}
+.mk-stepper button[aria-current="step"] b{background:var(--sl-color-primary-600);color:#fff}
+.mk-stepper button.done b{background:var(--sl-color-success-500);color:#fff}
+.mk-stepper button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.mk-stepper .mk-st-t{max-width:20ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-stage{position:relative;aspect-ratio:16/9;min-height:300px;max-height:72vh;width:100%;border:2px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-lg);overflow:hidden;background:linear-gradient(var(--m-sky1),var(--m-sky2));isolation:isolate}
+.mk-view{position:absolute;inset:0;perspective:900px;perspective-origin:50% 42%}
+.mk-world{position:absolute;left:50%;top:55%;width:0;height:0;transform-style:preserve-3d}
+.mk-cap{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;padding:8px 14px;border-radius:var(--sl-radius-md);background:var(--m-cap-bg);border:1px solid var(--sl-color-border-subtle);font-size:.9375rem;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.12);min-height:40px}
+.mk-cap.pop{animation:mk-pop .45s}
+@keyframes mk-pop{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mk-tag{position:absolute;left:10px;top:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;max-width:60%}
+.mk-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--m-cap-bg);border:1px solid var(--sl-color-border-strong);font-size:.8125rem;font-weight:700}
+.mk-chip--hi{border-color:var(--sl-color-error-500);color:var(--sl-color-error-700,#8e2e27)}
+[data-theme="dark"] .mk-chip--hi{color:var(--sl-color-error-300,#f3a39c)}
+.mk-ov{position:absolute;right:10px;top:10px;z-index:5;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.mk-chrono{font:800 1.9rem/1 ui-monospace,Menlo,Consolas,monospace;padding:8px 14px;border-radius:var(--sl-radius-md);background:var(--sl-color-bg-surface);border:3px solid var(--sl-color-text-primary);min-width:7.2ch;text-align:center}
+.mk-chrono small{display:block;font:600 .6875rem var(--sl-font-family-base);letter-spacing:.06em;color:var(--sl-color-text-secondary)}
+.mk-flash{position:absolute;inset:0;z-index:4;background:var(--sl-color-bg-surface);opacity:0;pointer-events:none;transition:opacity .35s}
+.mk-flash.on{opacity:.92}
+.mk-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.mk-ctl__sp{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mk-seg{display:inline-flex;border:2px solid var(--sl-color-border-strong);border-radius:var(--sl-radius-md);overflow:hidden}
+.mk-seg label{position:relative;display:block}
+.mk-seg input{position:absolute;opacity:0;inset:0}
+.mk-seg span{display:block;padding:9px 14px;font-size:.875rem;font-weight:600;cursor:pointer;background:var(--sl-color-bg-surface)}
+.mk-seg input:checked+span{background:var(--sl-color-primary-600);color:#fff}
+.mk-seg input:focus-visible+span{outline:3px solid var(--sl-color-focus-ring);outline-offset:-3px}
+.mk-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px}
+@media(max-width:820px){.mk-cols{grid-template-columns:1fr}}
+.mk-panel{border:2px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-lg);background:var(--sl-color-bg-surface);padding:14px 18px}
+.mk-panel h3{margin:0 0 6px;font-size:var(--sl-font-size-lg)}
+.mk-panel p{margin:0 0 8px}
+.mk-note{margin-top:10px;padding:8px 12px;border-left:5px solid var(--sl-color-info-500);background:var(--sl-color-bg-hover);font-size:.9rem;border-radius:0 var(--sl-radius-sm) var(--sl-radius-sm) 0}
+.mk-note b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.mk-leg{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mk-leg li{display:flex;align-items:center;gap:8px;padding:6px 10px;border:2px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-md);font-size:.875rem;opacity:.45;transition:opacity .3s,border-color .3s}
+.mk-leg li.on{opacity:1;border-color:var(--sl-color-primary-500)}
+.mk-leg li s{text-decoration:none;font-weight:800}
+.mk-leg li em{font-style:normal;color:var(--sl-color-text-secondary)}
+.mk-leg li span{margin-left:auto;font-weight:700}
+.mk-beats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mk-beats button{padding:4px 10px;border-radius:99px;border:2px solid var(--sl-color-border-subtle);background:var(--sl-color-bg-surface);color:inherit;font:inherit;font-size:.78rem;cursor:pointer}
+.mk-beats button.cur{border-color:var(--sl-color-primary-500);font-weight:700}
+details.mk-reg{margin-top:14px;border:2px dashed var(--sl-color-border-strong);border-radius:var(--sl-radius-md);padding:8px 14px}
+details.mk-reg summary{cursor:pointer;font-weight:700}
+.mk-notes{max-width:1180px;margin:30px auto;padding:0 16px 60px}
+.mk-notes h2{font-size:var(--sl-font-size-xl)}
+.mk-notes details{border:2px solid var(--sl-color-border-subtle);border-radius:var(--sl-radius-md);background:var(--sl-color-bg-surface);padding:10px 16px;margin:10px 0}
+.mk-notes summary{font-weight:700;cursor:pointer}
+.mk-notes table{border-collapse:collapse;width:100%;font-size:.875rem;margin-top:8px;display:block;overflow-x:auto}
+.mk-notes th,.mk-notes td{border:1px solid var(--sl-color-border-subtle);padding:6px 10px;text-align:left;vertical-align:top}
+.mk-notes code{font-size:.8125rem;background:var(--sl-color-bg-active);padding:0 4px;border-radius:4px}
+.mk-notes li{margin:6px 0}
+.mk-tbadge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.72rem;font-weight:800;border:2px solid}
+.mk-tbadge.r{border-color:var(--sl-color-success-500);color:var(--sl-color-success-700,#0f6b44)}
+.mk-tbadge.n{border-color:var(--sl-color-primary-500);color:var(--sl-color-primary-text,#2c3eb8)}
+.mk-tbadge.x{border-color:var(--sl-color-warning-500);color:var(--sl-color-warning-700,#7a5206)}
+[data-theme="dark"] .mk-tbadge.r{color:var(--sl-color-success-300)}[data-theme="dark"] .mk-tbadge.x{color:var(--sl-color-warning-300)}
+/* ===== 3D ===== */
+.t3{transition-property:transform,opacity;transition-timing-function:ease}
+.g3,.bx,.bbp{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.fc{position:absolute;backface-visibility:hidden;background:linear-gradient(var(--sh,transparent),var(--sh,transparent)),var(--c,#888);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16);transition:opacity .45s,background-color .5s;display:grid;place-items:center;overflow:hidden}
+.fc.fr{--sh:rgba(0,0,0,0)}.fc.bk{--sh:rgba(0,0,0,.32)}.fc.r{--sh:rgba(0,0,0,.2)}.fc.l{--sh:rgba(0,0,0,.3)}.fc.t{--sh:rgba(255,255,255,.2)}
+.hide .fc,.hide .bbi{opacity:0!important}
+.ghost .fc{opacity:.22}
+.glow .fc{filter:brightness(1.35) saturate(1.3);box-shadow:inset 0 0 0 2px #fff}
+.bbi{position:absolute;left:0;top:0;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateY(calc(var(--yaw,0)*-1deg)) rotateX(calc(var(--pitch,0)*1deg));white-space:nowrap}
+.bbi.mid{transform-origin:50% 50%;transform:translate(-50%,-50%) rotateY(calc(var(--yaw,0)*-1deg)) rotateX(calc(var(--pitch,0)*1deg))}
+.bbi.t3{transition:opacity .4s}
+.lbl{display:inline-block;padding:3px 9px;border-radius:8px;background:var(--sl-color-bg-surface);border:2px solid var(--sl-color-text-primary);font-size:12px;font-weight:800;color:var(--sl-color-text-primary);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.lbl.hi{border-color:var(--sl-color-error-500)}
+.lbl.sm{font-size:11px;padding:1px 6px}
+.num{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sl-color-text-primary);color:var(--sl-color-bg-surface);font:800 12px var(--sl-font-family-base)}
+.tess{width:110px;height:110px;overflow:visible;display:block}
+.tess .tesseract__edge{fill:none;stroke-width:3.4;stroke-linecap:round}
+.tessb{display:flex;flex-direction:column;align-items:center}
+.tbadge{margin-top:-14px;display:grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:6px;background:var(--sl-color-bg-surface);border:2px solid var(--sl-color-text-primary);font:800 12px var(--sl-font-family-base);color:var(--sl-color-text-primary)}
+.blink .fc{animation:mk-blink .5s steps(2) infinite}
+@keyframes mk-blink{50%{filter:brightness(2.2)}}
+.spin3{animation:mk-spin 2.2s linear infinite}
+@keyframes mk-spin{to{transform:rotateZ(360deg)}}
+.pulse .fc{animation:mk-pulse .8s ease-in-out infinite alternate}
+@keyframes mk-pulse{to{filter:brightness(1.5)}}
+.ring{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:4px solid var(--sl-color-primary-500);opacity:0;transform:rotateX(90deg)}
+.ring.go{animation:mk-ring 1.2s ease-out}
+@keyframes mk-ring{from{opacity:.9;transform:rotateX(90deg) scale(.4)}to{opacity:0;transform:rotateX(90deg) scale(2.6)}}
+.scr{width:100%;height:100%;font-family:var(--sl-font-family-base);color:#fff;position:relative;overflow:hidden;background:#0d1117;text-align:left}
+.scr *{box-sizing:border-box}
+.scr .ui{position:absolute;display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion:reduce){.ring.go,.blink .fc,.spin3,.pulse .fc,.mk-cap.pop{animation:none}}
+
+.ring.v{transform:none;border-width:3px}
+.ring.v.go{animation:mk-ringv 1.1s ease-out}
+@keyframes mk-ringv{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2.4)}}
+.turn{animation:mk-turn 9s linear infinite}
+@keyframes mk-turn{to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.turn{animation:none}}
+
+.bbi svg,.tess{max-width:none}
+
+.mk-units{border-collapse:collapse;margin:8px 0;font-size:.9rem}.mk-units caption{text-align:left;font-weight:800;padding-bottom:4px}.mk-units td{padding:3px 12px 3px 0;border-bottom:1px solid rgba(128,128,128,.35);font-variant-numeric:tabular-nums}
+.mk-card--sum{grid-column:1/-1}.mk-card--sum .mk-card__vis{height:200px}
+</style></head>
+<body>
+<div class="mk-banner" role="note"><span><b>MOCKUP per approvazione — non fa parte dell'app.</b> Nessun file del repository è stato modificato. Il tesseratto e la geometria 4D sono i moduli reali <code>tesseract.js</code> e <code>tesseractView.js</code>.</span>
+<span class="mk-banner__ctl"><button type="button" id="mk-review" class="mk-btn mk-btn--sm" aria-pressed="false">Sblocca tutti gli step (solo revisione)</button><button type="button" id="mk-theme" class="mk-btn mk-btn--sm" aria-pressed="false">Tema scuro</button></span></div>
+<main class="mk-app"><section id="home"></section><section id="path" hidden></section></main>
+<section class="mk-notes" aria-label="Note di progetto per l'approvazione">
+<h2>Note per l'approvazione</h2>
+<details open><summary>Fase 0 — cosa ho trovato nel progetto e cosa è riusato</summary>
+<table><thead><tr><th>Elemento richiesto</th><th>Esito dell'analisi del repository</th><th>Stato</th></tr></thead><tbody>
+<tr><th>Tesseratto</th><td><code>js/utils/tesseract.js</code> (geometria 4D pura, proiezione, posa) e <code>tesseractView.js</code> (disegno SVG: 32 spigoli in 4 parti, colori <code>--sl-color-primary/warning/success/error-500</code>). Già condivisi da «Viaggio dei dati», «Dispositivi di input e output», «HTTP vs HTTPS» e «La rete di casa».</td><td><span class="mk-tbadge r">RIUSATO</span> identico; nel mockup è incorporato il codice reale, senza varianti. Le categorie dei file sono indicate da un piccolo simbolo accanto al tesseratto, non cambiandone i colori.</td></tr>
+<tr><th>Personaggio di spalle (CODICE BINARIO)</th><td><code>js/utils/binaryRoom.js</code>: gruppo SVG con busto, collo e testa (stessi path e proporzioni).</td><td><span class="mk-tbadge r">RIUSATO</span> nel mockup come sprite SVG con gli stessi path; nell'app si importerebbe da <code>binaryRoom.js</code> (richiede di estrarre il solo personaggio in una funzione: vedi criticità 2).</td></tr>
+<tr><th>CPU «già realizzata» in HARDWARE VS SOFTWARE</th><td><b>Lo scenario «Hardware vs Software» non esiste nel repository</b> (le aree contengono HDD vs SSD, Input/Output, Monitor, Codice binario). L'unica CPU esistente è la piastrina 2D di «Dispositivi di input e output» (<code>.sl-io-devices__die</code>, CSS).</td><td><span class="mk-tbadge n">NUOVO</span> modello 3D della CPU, ispirato alla piastrina esistente (quadrato con bordo e quadrato tratteggiato interno). Non ho inventato asset: se esiste una CPU altrove, indicami il file.</td></tr>
+<tr><th>Modelli 3D di Hard Disk</th><td><code>js/utils/diskScene3d.js</code> contiene l'HDD 3D (piatto, braccio, testina) di «HDD vs SSD».</td><td><span class="mk-tbadge x">DA RIUSARE</span> in implementazione. Nel mockup una versione semplificata equivalente, per non incorporare l'intero motore CSS 3D del disco.</td></tr>
+<tr><th>Barra step, Prosegui/Rivedi/Ricomincia, velocità 0,5×/1×/2×</th><td><code>js/components/StepFlow.js</code>, <code>createMotion</code> in <code>animationTimeline.js</code>, classi <code>sl-disk-compare__*</code>.</td><td><span class="mk-tbadge r">RIUSATO</span> in implementazione (stesse regole di sblocco). Nel mockup riprodotto nell'aspetto e nel comportamento.</td></tr>
+<tr><th>Token di colore, temi chiaro/scuro</th><td><code>css/tokens/*</code>, <code>css/themes/*</code>.</td><td><span class="mk-tbadge r">RIUSATI</span> (incorporati nel mockup; prova il pulsante «Tema scuro»).</td></tr>
+<tr><th>Incrocio, vigile, auto, ambulanza, magazzino, scaffali, cucina, centralina, chip, moduli 3D</th><td>Nessun asset equivalente nel repository.</td><td><span class="mk-tbadge n">NUOVI</span> scene a blocchi in CSS 3D, nello stile dei modelli 3D già usati nel progetto.</td></tr>
+</tbody></table></details>
+<details open><summary>Verifica automatica dell'indipendenza dei percorsi (CPU, Hard Disk, RAM, ROM)</summary>
+<p>Calcolata dal mockup su tutti i testi visibili (titoli, spiegazioni, precisazioni, legende, didascalie) cercando nomi di altri componenti o delle loro metafore.</p>
+<table id="indep"></table></details>
+<details open><summary>Decisioni: quelle precedenti sono approvate; in fondo le nuove da confermare</summary><ol>
+<li><b>«Hardware vs Software» assente.</b> Realizzo una CPU 3D nuova (vedi sopra). Conferma o indicami l'asset esistente.</li>
+<li><b>Marchi.</b> Il prompt indica «YouTube»: coerentemente con gli altri scenari (nessun marchio reale, app «Chiacchierio» inventata) propongo un player generico, «VideoPlay». Se vuoi il marchio reale, è una modifica di soli testi e grafica.</li>
+<li><b>CPU, step 3 — non è un semplice smistatore.</b> I dati arrivano alla CPU, che esegue le istruzioni; i flussi verso schermo e casse partono come elaborazione, non come «instradamento». La precisazione dichiara che nella realtà intervengono anche circuiti dedicati e sistema operativo, <u>senza nominarli</u> (vincolo di indipendenza).</li>
+<li><b>CPU, step 4 — contemporaneità senza collisioni.</b> Con 2, 4 e 8 vigili in un incrocio a quattro bracci le auto si scontrerebbero. Propongo una strada a corsie parallele (un vigile per corsia, su due portali) e dichiaro la semplificazione nella precisazione. Le code E-O non compaiono in questo step.</li>
+<li><b>RAM, step 2 — conflitto nel prompt.</b> Si chiede di «mostrare la chiusura di un'applicazione» ma anche di «non rappresentarla come conseguenza automatica e inevitabile». Soluzione: il sistema operativo <i>sceglie</i> cosa spostare (si evidenzia «usato meno di recente»), i dati lasciano il modulo, e la precisazione esplicita che non è automatico né inevitabile chiudere un'applicazione.</li>
+<li><b>Percorsi dei singoli componenti.</b> Ogni percorso mostra solo il proprio componente su un frammento di scheda neutro, senza citare gli altri. <i>(approvata)</i></li>
+<li><b>HARD DISK, step 3.</b> Nella revisione dei testi ho tolto il cuoco: chi scrive il documento è ora un autore generico alla scrivania, così il percorso non richiama la metafora della RAM.</li>
+<li><b>ROM.</b> Il firmware è indicato come «ROM / Flash»; il chip riporta «FLASH · non volatile». La precisazione chiarisce il significato storico di «ROM».</li>
+<li><b>Controlli.</b> Prosegui si abilita al termine dell'animazione; gli step visitati restano selezionabili, i successivi sono bloccati (icona 🔒 e testo, non solo colore); i quattro percorsi sono sempre liberi e conservano i propri progressi. «Sblocca tutti gli step» nel banner serve solo a te in revisione.</li>
+<li><b>NUOVO — percorso «La scheda madre» (5 step).</b> Metafora proposta: <i>la pianta della città</i> (strade = piste di rame; edifici = componenti). Step: 1 pianta → scheda madre; 2 CPU nel socket; 3 RAM negli slot (con secondo modulo); 4 chip del firmware; 5 Hard Disk collegato con cavo al connettore SATA e vista d'insieme con i dati che viaggiano sulle piste. Ogni step parte con i componenti già inseriti nei precedenti e mostra la trasformazione metafora → componente. Conferma metafora e numero di step.</li>
+<li><b>NUOVO — la scheda madre è un percorso di sintesi.</b> Richiama per forza gli altri componenti, quindi non è soggetta al controllo di indipendenza. Resta però sempre apribile: nessuno step dei quattro percorsi è prerequisito e non sblocca nulla. Conferma.</li>
+<li><b>NUOVO — Hard Disk fuori dalla scheda.</b> Il disco non va in uno slot: è mostrato accanto alla scheda e collegato con un cavo a un connettore (SATA). Il firmware è mostrato come chip fissato alla scheda. I circuiti di controllo (chipset) non sono mostrati e sono dichiarati nelle precisazioni.</li>
+<li><b>NUOVO — unità di misura (HDD, step 5).</b> 8 bit = 1 byte; 1024 byte = 1 KB; 1024 KB = 1 MB; 1024 MB = 1 GB; 1024 GB = 1 TB. Nel messaggio c'era «1024 byte = 1 megabyte»: ho corretto in kilobyte. Una precisazione ricorda che i produttori indicano spesso le capacità in multipli di 1000.</li>
+</ol></details>
+<details open><summary>Criticità emerse dall'analisi del codice reale</summary><ol>
+<li>Il personaggio di spalle è disegnato <b>dentro</b> <code>createRoom()</code> in <code>binaryRoom.js</code>: non è esportato da solo. Per riusarlo senza duplicarlo serve estrarre una piccola funzione <code>createPerson()</code>, <b>modificando un file di CODICE BINARIO</b>. Non lo faccio senza il tuo consenso: in alternativa lo importo così com'è e ne uso solo l'aspetto.</li>
+<li><code>tesseractView.js</code> è dichiarato «estratto» ma «Viaggio dei dati» usa ancora il proprio disegno inline (debito tecnico già noto): il mockup usa il modulo condiviso, che ha lo stesso aspetto.</li>
+<li>Gli altri scenari non usano ancora <code>StepFlow</code> in tutto: lo userei per i quattro percorsi, come HTTP vs HTTPS e Cookie.</li>
+<li>Prestazioni: scene con molti solidi 3D (magazzino con ~54 scatole, 24 auto nello step 4 della CPU). In implementazione: creazione una sola volta, animazioni solo su <code>transform</code>/<code>opacity</code>, <code>prefers-reduced-motion</code> rispettato.</li>
+<li>Il cronometro dello step 5 conta <b>secondi simulati</b> (9 s contro 3 s) anche cambiando la velocità: il rapporto resta 3:1.</li>
+</ol></details>
+<details><summary>Copertura dei punti richiesti per il mockup (§11)</summary>
+<p>Schermata iniziale con i 5 selettori e progresso · interfaccia dei percorsi (step, titolo, avanzamento, Prosegui/Rivedi/Ricomincia, velocità, ritorno) · tutti gli step animati: 18 dei quattro componenti (5+5+4+4: il prompt indicava 20 in totale, ma la somma delle sezioni è 18) e 5 della scheda madre · stati iniziale/intermedi/finale richiamabili da «Regia dello step» · tesseratto reale · transizioni metafora → componente · navigazione tra step e tra percorsi indipendenti · tema chiaro/scuro e layout adattivo.</p></details>
+</section>
+
+<script>/**
+ * tesseract.js
+ * -----------------------------------------------------------------------
+ * Geometria PURA (nessun DOM) del "dato" dello scenario "Viaggio dei dati":
+ * un tesseratto, cioè l'ipercubo a 4 dimensioni, che ruota su sé stesso. È
+ * la forma scelta al posto dell'anello a 4 archi — più "digitale" — e
+ * separata dal renderer per lo stesso motivo di packetRoute.js: ingressi e
+ * uscite chiari, ragionabile senza il browser.
+ *
+ * LE 4 PARTI SONO I 4 ASSI — un tesseratto ha 16 vertici (±1 su 4
+ * coordinate) e 32 spigoli, ciascuno parallelo a uno dei 4 assi (x, y, z,
+ * w): 8 spigoli per asse. La divisione in 4 pacchetti è quindi naturale,
+ * non disegnata a mano: ogni pacchetto è il "fascio" di 8 spigoli di un
+ * asse. Gli assi non hanno un ordine proprio: l'ordine 1..4 è quello dei
+ * numeri d'ordine dei pacchetti (asse x = pacchetto 1, … asse w = 4).
+ *
+ * PROIEZIONE — 4D → 3D con prospettiva sulla coordinata w (un vertice con
+ * w maggiore si avvicina e ingrandisce: è ciò che dà l'effetto del cubo
+ * "dentro il cubo" che si rovescia), poi rotazione 3D (attorno a Y e a X)
+ * e prospettiva verso lo schermo. Le due rotazioni 4D sono nei piani XW e
+ * ZW (a1, a2); ay/ax sono le rotazioni 3D. Una "posa" è { ay, ax, a1, a2 }.
+ *
+ * POSA CANONICA — quella di riposo, in cui la divisione e la ricomposizione
+ * avvengono sempre alla stessa inquadratura: prima che il dato si apra, la
+ * posa di rotazione libera viene portata alla canonica (settlePose) per il
+ * più breve percorso in avanti, così le posizioni dei 4 pacchetti nel
+ * ventaglio non dipendono da quando il docente ha premuto "Prosegui".
+ */
+
+const TAU = Math.PI * 2;
+
+/** I 4 assi del tesseratto = le 4 parti = i 4 pacchetti. */
+const TESSERACT_AXES = 4;
+
+const CANONICAL_POSE = Object.freeze({ ay: 0.5, ax: -0.38, a1: 0.7, a2: 0.4 });
+
+/** 16 vertici (±1)^4: il bit k dell'indice dice il segno della coordinata k. */
+const TESSERACT_VERTICES = Array.from({ length: 16 }, (_, i) => [
+  i & 1 ? 1 : -1,
+  i & 2 ? 1 : -1,
+  i & 4 ? 1 : -1,
+  i & 8 ? 1 : -1,
+]);
+
+/** 32 spigoli: coppie di vertici che differiscono in UNA coordinata (l'"asse" dello spigolo). */
+const TESSERACT_EDGES = (() => {
+  const edges = [];
+  for (let axis = 0; axis < TESSERACT_AXES; axis += 1) {
+    const bit = 1 << axis;
+    for (let i = 0; i < 16; i += 1) {
+      if (!(i & bit)) edges.push({ a: i, b: i | bit, axis });
+    }
+  }
+  return edges;
+})();
+
+/**
+ * Posa di rotazione libera "a riposo": parte dalla canonica e ruota in
+ * modo continuo (velocità in rad/s: Y 0,55 · XW 0,45 · ZW 0,30) con un
+ * leggero beccheggio. A ms = 0 coincide con la posa canonica.
+ * @param {number} ms millisecondi trascorsi dall'inizio della rotazione
+ */
+function idlePose(ms) {
+  const s = ms / 1000;
+  return {
+    ay: CANONICAL_POSE.ay + 0.55 * s,
+    ax: CANONICAL_POSE.ax + 0.07 * Math.sin(ms / 1100),
+    a1: CANONICAL_POSE.a1 + 0.45 * s,
+    a2: CANONICAL_POSE.a2 + 0.3 * s,
+  };
+}
+
+/**
+ * Porta una posa qualunque alla canonica, per t01 da 0 a 1. Gli angoli
+ * che crescono senza limite (ay, a1, a2) vanno al prossimo multiplo di 2π
+ * sopra la canonica — mai all'indietro, per non invertire il senso di
+ * rotazione —, il beccheggio ax torna direttamente al valore canonico.
+ */
+function settlePose(from, t01) {
+  const wrapTo = (value, base) => value + (base + TAU * Math.ceil((value - base) / TAU) - value) * t01;
+  return {
+    ay: wrapTo(from.ay, CANONICAL_POSE.ay),
+    ax: from.ax + (CANONICAL_POSE.ax - from.ax) * t01,
+    a1: wrapTo(from.a1, CANONICAL_POSE.a1),
+    a2: wrapTo(from.a2, CANONICAL_POSE.a2),
+  };
+}
+
+/**
+ * Proietta il tesseratto sullo schermo.
+ * @param {{ay:number, ax:number, a1:number, a2:number}} pose
+ * @param {{ center:{x:number,y:number}, radius:number, hyperDistance:number, focal:number, cameraZ:number }} view
+ *   radius: raggio (px) del cubo; hyperDistance: distanza della "camera 4D"
+ *   (più è piccola, più la deformazione prospettica in w è marcata);
+ *   focal/cameraZ: prospettiva 3D → 2D.
+ * @returns {{ points: Array<{x:number,y:number,z:number}>, centres: Array<{x:number,y:number}> }}
+ *   points: i 16 vertici proiettati (z = profondità, minore = più vicino);
+ *   centres: baricentro schermo di ciascuna delle 4 parti (punto medio
+ *   degli spigoli del proprio asse). Per simmetria i 4 baricentri cadono
+ *   (quasi) sul centro del dato: sono il perno di spostamento e riduzione
+ *   delle parti, che si distinguono per la DIREZIONE in cui si allontanano.
+ */
+function projectTesseract(pose, view) {
+  const cosY = Math.cos(pose.ay);
+  const sinY = Math.sin(pose.ay);
+  const cosX = Math.cos(pose.ax);
+  const sinX = Math.sin(pose.ax);
+  const cos1 = Math.cos(pose.a1);
+  const sin1 = Math.sin(pose.a1);
+  const cos2 = Math.cos(pose.a2);
+  const sin2 = Math.sin(pose.a2);
+
+  const points = TESSERACT_VERTICES.map(([x, y, z, w]) => {
+    // rotazioni 4D nei piani XW e ZW
+    const x1 = x * cos1 - w * sin1;
+    const w1 = x * sin1 + w * cos1;
+    const z1 = z * cos2 - w1 * sin2;
+    const w2 = z * sin2 + w1 * cos2;
+    // 4D → 3D: prospettiva su w
+    const k = (view.hyperDistance / (view.hyperDistance - w2)) * view.radius;
+    const px = x1 * k;
+    const py = y * k;
+    const pz = z1 * k;
+    // rotazioni 3D (Y, poi X)
+    const rx = px * cosY + pz * sinY;
+    const rz = -px * sinY + pz * cosY;
+    const ry = py * cosX - rz * sinX;
+    const rz2 = py * sinX + rz * cosX;
+    // 3D → 2D
+    const scale = view.focal / (rz2 + view.cameraZ);
+    return { x: view.center.x + rx * scale, y: view.center.y - ry * scale, z: rz2 };
+  });
+
+  const sums = Array.from({ length: TESSERACT_AXES }, () => ({ x: 0, y: 0, n: 0 }));
+  TESSERACT_EDGES.forEach((edge) => {
+    const sum = sums[edge.axis];
+    sum.x += (points[edge.a].x + points[edge.b].x) / 2;
+    sum.y += (points[edge.a].y + points[edge.b].y) / 2;
+    sum.n += 1;
+  });
+  const centres = sums.map((sum) => ({ x: sum.x / sum.n, y: sum.y / sum.n }));
+
+  return { points, centres };
+}
+
+/**
+ * svg.js
+ * -----------------------------------------------------------------------
+ * Costruttore condiviso di un nodo SVG con il namespace corretto
+ * (createElementNS, non createElement: gli elementi SVG richiedono il
+ * proprio namespace per essere renderizzati come tali —
+ * document.createElement produrrebbe un elemento HTML anonimo, non un
+ * vero nodo SVG, e il browser non lo disegnerebbe). Estratto in Fase 9
+ * perché la stessa identica funzione viveva duplicata in tre componenti
+ * (Loader.js, PostCard.js, MediaViewer.js) — stesso principio DRY già
+ * seguito per focusTrap.js (Fase 2), dateFormat.js (Fase 6) e
+ * fallbackMessage.js (Fase 9, stesso step).
+ *
+ * Resta un'utility minima, non un builder di icone: costruisce UN nodo
+ * SVG con i propri attributi, non un albero. Ogni componente continua a
+ * comporre i propri nodi con appendChild espliciti, esattamente come
+ * faceva prima — questo intervento elimina la duplicazione della
+ * funzione, non introduce una nuova astrazione più ampia (es. un
+ * parametro "children" come quello di createElement in dom.js): sarebbe
+ * un secondo intervento distinto (ridurre il boilerplate ai call site),
+ * da valutare separatamente se un giorno servisse davvero (YAGNI).
+ *
+ * Prerequisito ancora assente per l'icon sprite (assets/icons/icons.svg,
+ * debito tecnico noto da Fase 2): quando lo sprite esisterà, le funzioni
+ * che oggi chiamano svgNode per costruire icone verranno sostituite con
+ * <use href="#icon-...">, e questo file potrà restringersi o sparire —
+ * nel frattempo riduce da tre a un solo punto la funzione da mantenere.
+ *
+ * @param {string} tag es. "svg", "path", "circle", "rect", "line"
+ * @param {Record<string, string>} attrs attributi impostati via setAttribute
+ * @returns {SVGElement}
+ */
+function svgNode(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+  return el;
+}
+
+/**
+ * tesseractView.js
+ * -----------------------------------------------------------------------
+ * Disegno SVG del tesseratto, condiviso: usa la geometria PURA di
+ * tesseract.js (vertici, spigoli, proiezione, posa) e aggiunge solo ciò
+ * che serve per metterlo in una scena — 32 <line> raggruppate nelle 4
+ * parti (una per asse, 8 spigoli ciascuna), colorate con i 4 token -500, e
+ * render(pose, explode, alpha) che li riposiziona per fotogramma.
+ *
+ * ESTRATTO PER "Dispositivi di input e output": il disegno esisteva solo
+ * dentro packetJourneyRenderer.js (drawShape, con la stessa logica di
+ * spigoli/profondità/spostamento delle parti). Qui nasce come modulo
+ * proprio SENZA toccare il renderer di "Viaggio dei dati" (scenario già
+ * verificato): migrarlo a questo modulo è il passo successivo, da fare
+ * con la sua suite (packet.spec.js) — vedi debito tecnico nell'handover.
+ * Nessuna proiezione è riscritta qui: tutto passa da projectTesseract().
+ *
+ * RESA — la geometria (raggio, distanza iperspaziale, focale) è quella di
+ * "Viaggio dei dati" scalata sul raggio: l'aspetto è lo stesso, solo più
+ * piccolo. La profondità attenua gli spigoli lontani (stessa formula).
+ *
+ * @param {{ parent: SVGElement, colors: string[], shape?: object }} options
+ *   colors: 4 valori CSS (uno per asse/parte), nell'ordine delle parti
+ * @returns {{ render: Function, centres: Array<{x:number,y:number}>, shape: object }}
+ */
+
+
+
+/** Spazio del disegno: l'SVG è 200 × 200 con il centro in (100, 100). */
+const TESSERACT_SHAPE = Object.freeze({
+  center: { x: 100, y: 100 },
+  radius: 30,
+  hyperDistance: 2.4,
+  focal: 620,
+  cameraZ: 620,
+  detach: 56,
+});
+
+// Direzione di allontanamento di ciascuna parte (gradi, 0° = destra, senso
+// orario sullo schermo): in basso a sinistra, in alto a sinistra, in alto a
+// destra, in basso a destra — gli stessi di "Viaggio dei dati".
+const PART_DIRECTIONS = [135, 225, 315, 45].map((deg) => ({
+  x: Math.cos((deg * Math.PI) / 180),
+  y: Math.sin((deg * Math.PI) / 180),
+}));
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+function createTesseractView({ parent, colors, shape = TESSERACT_SHAPE, className = "tesseract" }) {
+  const groups = Array.from({ length: TESSERACT_AXES }, (_, k) =>
+    parent.appendChild(svgNode("g", { class: `${className}__part`, "data-part": String(k + 1) }))
+  );
+  const lines = TESSERACT_EDGES.map((edge) => {
+    const line = svgNode("line", { class: `${className}__edge` });
+    line.style.stroke = colors[edge.axis];
+    groups[edge.axis].appendChild(line);
+    return line;
+  });
+  const centres = projectTesseract(CANONICAL_POSE, shape).centres;
+
+  /**
+   * @param {{ay:number,ax:number,a1:number,a2:number}} pose
+   * @param {number} explode 0 = dato intero, 1 = parti allontanate
+   * @param {number[]} alpha opacità di ciascuna parte
+   */
+  function render(pose, explode, alpha) {
+    const { points } = projectTesseract(pose, shape);
+    TESSERACT_EDGES.forEach((edge, i) => {
+      const a = points[edge.a];
+      const b = points[edge.b];
+      const line = lines[i];
+      line.setAttribute("x1", a.x.toFixed(1));
+      line.setAttribute("y1", a.y.toFixed(1));
+      line.setAttribute("x2", b.x.toFixed(1));
+      line.setAttribute("y2", b.y.toFixed(1));
+      line.style.opacity = clamp(0.95 - ((a.z + b.z) / 2) * 0.006, 0.4, 1);
+    });
+    groups.forEach((group, k) => {
+      group.style.opacity = String(alpha[k]);
+      const dx = PART_DIRECTIONS[k].x * explode * shape.detach;
+      const dy = PART_DIRECTIONS[k].y * explode * shape.detach;
+      if (Math.abs(dx) + Math.abs(dy) < 0.01) group.removeAttribute("transform");
+      else group.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+    });
+  }
+
+  return { render, centres, shape };
+}
+
+/* ===================== MOCKUP — motore 3D e modelli ===================== */
+const CANCEL = Symbol("cancel");
+const ENG = { speed: 1 };
+const K = () => 1 / ENG.speed;
+const el = (tag, cls, kids, attrs) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (attrs) Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+  (kids || []).forEach((c) => e.append(c));
+  return e;
+};
+const txt = (s) => document.createTextNode(s);
+const PAL = {
+  blu: "var(--sl-color-primary-500)", amb: "var(--sl-color-warning-500)",
+  ver: "var(--sl-color-success-500)", ros: "var(--sl-color-error-500)", inf: "var(--sl-color-info-500)",
+};
+const TESS_COLORS = [PAL.blu, PAL.amb, PAL.ver, PAL.ros];
+
+/* ---------- trasformazioni ---------- */
+function put(e, p) {
+  const s = (e._s = Object.assign({ x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, sx: 1, sy: 1, sz: 1 }, e._s || {}, p));
+  e.style.transform = `translate3d(${s.x}px,${s.y}px,${s.z}px) rotateY(${s.ry}deg) rotateX(${s.rx}deg) rotateZ(${s.rz}deg) scale3d(${s.s * s.sx},${s.s * s.sy},${s.s * s.sz})`;
+  if (p.o !== undefined) e.style.opacity = p.o;
+  return e;
+}
+const at = (e, x = 0, y = 0, z = 0, extra = {}) => put(e, { x, y, z, ...extra });
+
+/* ---------- scatola 3D (origine: centro della base; a: 'b' base / 't' alto / 'c' centro) ---------- */
+function box(w, h, d, o = {}) {
+  const a = o.a || "b";
+  const y0 = a === "b" ? -h : a === "t" ? 0 : -h / 2;
+  const g = el("div", "bx t3" + (o.cls ? " " + o.cls : ""));
+  if (o.c) g.style.setProperty("--c", o.c);
+  g.f = {};
+  const face = (k, cls, fw, fh, tf, l, t) => {
+    const f = el("div", "fc " + cls);
+    Object.assign(f.style, { width: fw + "px", height: fh + "px", left: l + "px", top: t + "px", transform: tf });
+    g.append(f);
+    g.f[k] = f;
+  };
+  face("fr", "fr", w, h, `translateZ(${d / 2}px)`, -w / 2, y0);
+  face("bk", "bk", w, h, `rotateY(180deg) translateZ(${d / 2}px)`, -w / 2, y0);
+  face("r", "r", d, h, `rotateY(90deg) translateZ(${w / 2}px)`, -d / 2, y0);
+  face("l", "l", d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, -d / 2, y0);
+  face("t", "t", w, d, `translateY(${y0}px) rotateX(90deg)`, -w / 2, -d / 2);
+  return g;
+}
+const group = (kids = [], cls = "") => el("div", "g3 t3 " + cls, kids);
+/** pavimento piatto centrato in (0,0,0), w sull'asse x, d sull'asse z */
+function plane(w, d, c, y = 0, cls = "") {
+  const p = el("div", "fc " + cls);
+  Object.assign(p.style, { width: w + "px", height: d + "px", left: -w / 2 + "px", top: -d / 2 + "px", transform: `translateY(${y}px) rotateX(90deg)` });
+  p.style.setProperty("--c", c);
+  p.style.position = "absolute";
+  p.style.backfaceVisibility = "visible";
+  const g = el("div", "g3 t3", [p]);
+  g.f = p;
+  return g;
+}
+/** pannello verticale (piano XY) centrato sulla base, largo w, alto h */
+function wallp(w, h, c, y = 0) {
+  const p = el("div", "fc t3");
+  Object.assign(p.style, { width: w + "px", height: h + "px", left: -w / 2 + "px", top: -h + y + "px" });
+  p.style.setProperty("--c", c);
+  p.style.backfaceVisibility = "visible";
+  return p;
+}
+
+/* ---------- sprite sempre rivolti alla camera ---------- */
+function sprite(inner, mid = false) {
+  const w = el("div", "bbp t3");
+  const i = el("div", "bbi" + (mid ? " mid" : ""), [inner]);
+  w.append(i);
+  w._i = i;
+  return w;
+}
+const label = (t, cls = "") => sprite(el("span", "lbl " + cls, [txt(t)]));
+const numTag = (n) => sprite(el("span", "num", [txt(String(n))]));
+
+/* ---------- tesseratto: moduli reali tesseract.js / tesseractView.js ---------- */
+const TESS = new Set();
+function tess(size = 110, o = {}) {
+  const svg = svgNode("svg", { class: "tess", viewBox: "0 0 200 200", "aria-hidden": "true" });
+  svg.style.width = svg.style.height = size + "px";
+  const view = createTesseractView({ parent: svg, colors: TESS_COLORS, className: "tesseract" });
+  let inner = svg;
+  if (o.badge) inner = el("div", "tessb", [svg, el("span", "tbadge", [txt(o.badge)])]);
+  const s = sprite(inner, !o.badge);
+  s._t = { view, ph: Math.random() * 6000, explode: 0, alpha: [1, 1, 1, 1], still: false };
+  TESS.add(s);
+  return s;
+}
+let _last = 0;
+function tessLoop(now) {
+  for (const s of TESS) {
+    if (!s.isConnected) { TESS.delete(s); continue; }
+    const t = s._t;
+    if (s._s && s._s.s < 0.02) continue;
+    t.view.render(idlePose(t.still ? 0 : now + t.ph), t.explode, t.alpha);
+  }
+  requestAnimationFrame(tessLoop);
+}
+requestAnimationFrame(tessLoop);
+
+/* ---------- personaggi a blocchi (fronte verso +z) ---------- */
+function human(o = {}) {
+  const sc = o.sc || 1;
+  const B = (w, h, d, c, a) => box(w * sc, h * sc, d * sc, { c, a });
+  const g = group([], "human");
+  const legL = at(B(5, 14, 5, o.legs || "var(--m-dark2)"), -4 * sc, 0, 0);
+  const legR = at(B(5, 14, 5, o.legs || "var(--m-dark2)"), 4 * sc, 0, 0);
+  const torso = at(B(16, 18, 9, o.torso || PAL.amb), 0, -14 * sc, 0);
+  const head = at(B(10, 10, 9, "var(--m-skin)"), 0, -32 * sc, 0);
+  const hat = at(B(11, 3, 11, o.hat || "var(--m-white)"), 0, -42 * sc, 0);
+  const visor = at(B(11, 1.5, 5, o.hat || "var(--m-white)"), 0, -42 * sc, 7 * sc);
+  const eyeL = at(B(2, 2, 1, "var(--m-dark)"), -2.5 * sc, -37 * sc, 4.6 * sc);
+  const eyeR = at(B(2, 2, 1, "var(--m-dark)"), 2.5 * sc, -37 * sc, 4.6 * sc);
+  const armL = group([at(B(5, 16, 5, o.sleeve || o.torso || PAL.amb, "t"), 0, 0, 0), at(B(5, 4, 5, "var(--m-white)", "t"), 0, 16 * sc, 0)]);
+  const armR = group([at(B(5, 16, 5, o.sleeve || o.torso || PAL.amb, "t"), 0, 0, 0), at(B(5, 4, 5, "var(--m-white)", "t"), 0, 16 * sc, 0)]);
+  at(armL, -10.5 * sc, -30 * sc, 0);
+  at(armR, 10.5 * sc, -30 * sc, 0);
+  const parts = [legL, legR, torso, head, armL, armR, hat, visor, eyeL, eyeR];
+  if (o.stripe) parts.push(at(B(16.4, 3, 9.4, o.stripe), 0, -22 * sc, 0));
+  if (o.apron) parts.push(at(B(14, 14, 1.2, "var(--m-white)"), 0, -14 * sc, 5 * sc));
+  if (o.toque) parts.push(at(B(8, 9, 8, "var(--m-white)"), 0, -42 * sc, 0), at(B(12, 5, 12, "var(--m-white)"), 0, -51 * sc, 0));
+  g.append(...parts);
+  g.p = { armL, armR, head, torso, legL, legR };
+  g.sc = sc;
+  return g;
+}
+const vigile = (sc = 1.5) => human({ sc, torso: PAL.amb, stripe: "var(--m-white)", hat: "var(--m-white)" });
+const worker = (sc = 1.5) => human({ sc, torso: "#e8742c", sleeve: "#e8742c", legs: "var(--m-dark2)", hat: PAL.amb, stripe: "var(--m-white)" });
+const cook = (sc = 1.6) => human({ sc, torso: "var(--m-white)", sleeve: "var(--m-white)", legs: "var(--m-dark2)", apron: true, toque: true });
+/** utente di spalle: il personaggio di binaryRoom.js (stessi path e proporzioni) */
+function personBack(w = 150) {
+  const svg = svgNode("svg", { viewBox: "112 196 256 128", width: w, height: w / 2, "aria-hidden": "true" });
+  svg.append(
+    svgNode("path", { d: "M120 320C120 282 172 268 240 268s120 14 120 52z", fill: "#3b5bdb" }),
+    svgNode("rect", { x: 226, y: 240, width: 28, height: 34, rx: 0, fill: "#e2b48c" }),
+    svgNode("circle", { cx: 240, cy: 232, r: 32, fill: "#3a2a22" })
+  );
+  return sprite(svg);
+}
+
+/* ---------- auto ---------- */
+function car(c, o = {}) {
+  const g = group([], "car");
+  const k = o.sc || 1;
+  const B = (w, h, d, col, a) => box(w * k, h * k, d * k, { c: col, a });
+  const parts = [
+    at(B(64, 12, 30, c), 0, -5 * k, 0),
+    at(B(30, 12, 26, o.amb ? c : "var(--m-glass)"), -6 * k, -17 * k, 0),
+    at(B(31, 2, 27, c), -6 * k, -29 * k, 0),
+  ];
+  [[-20, -15], [20, -15], [-20, 15], [20, 15]].forEach(([x, z]) => parts.push(at(B(10, 8, 5, "var(--m-dark)"), x * k, 0, z * k)));
+  [-9, 9].forEach((z) => { parts.push(at(B(2, 3, 5, "#ffe58a"), 32 * k, -9 * k, z * k)); parts.push(at(B(2, 3, 5, "#ff5a4d"), -32 * k, -9 * k, z * k)); });
+  if (o.amb) {
+    parts.push(at(B(66, 3, 31, PAL.ros), 0, -9 * k, 0));
+    parts.push(at(B(10, 3, 31.5, PAL.ros), -6 * k, -22 * k, 0), at(B(3, 10, 31.5, PAL.ros), -6 * k, -19 * k, 0));
+    const l1 = at(B(5, 3, 8, PAL.blu), -6 * k, -31 * k, -8 * k); l1.classList.add("blink");
+    const l2 = at(B(5, 3, 8, PAL.ros), -6 * k, -31 * k, 8 * k); l2.classList.add("blink");
+    l2.style.animationDelay = ".25s";
+    parts.push(l1, l2);
+    g.lights = [l1, l2];
+  }
+  g.append(...parts);
+  return g;
+}
+
+/* ---------- stage ---------- */
+class Run {
+  constructor() { this.dead = false; this.rej = new Set(); this.inst = false; }
+  wait(ms) {
+    return new Promise((res, rej) => {
+      if (this.dead) return rej(CANCEL);
+      if (this.inst || ms <= 0) return res();
+      let f;
+      const t = setTimeout(() => { this.rej.delete(f); res(); }, ms * K());
+      f = () => { clearTimeout(t); rej(CANCEL); };
+      this.rej.add(f);
+    });
+  }
+  kill() { this.dead = true; this.rej.forEach((f) => f()); this.rej.clear(); }
+}
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+class Stage {
+  constructor(root) {
+    this.root = root;
+    this.view = el("div", "mk-view");
+    this.world = el("div", "mk-world");
+    this.view.append(this.world);
+    this.cap = el("div", "mk-cap", [txt("")], { "aria-live": "polite", role: "status" });
+    this.tags = el("div", "mk-tag");
+    this.ov = el("div", "mk-ov");
+    this.flashEl = el("div", "mk-flash");
+    root.append(this.view, this.flashEl, this.tags, this.ov, this.cap);
+    this.cam = { x: 0, y: 0, z: 0, yaw: 0, pitch: 50, dist: 700 };
+    this._raf = 0;
+  }
+  u() { return Math.max(0.5, Math.min(1.5, this.root.clientWidth / 900)); }
+  applyCam() {
+    const c = this.cam;
+    this.world.style.setProperty("--yaw", c.yaw);
+    this.world.style.setProperty("--pitch", c.pitch);
+    this.world.style.transform = `scale(${this.u()}) translateZ(${-c.dist}px) rotateX(${-c.pitch}deg) rotateY(${c.yaw}deg) translate3d(${-c.x}px,${-c.y}px,${-c.z}px)`;
+  }
+  setCam(c) { Object.assign(this.cam, c); cancelAnimationFrame(this._raf); this.applyCam(); }
+  camTo(run, c, ms) {
+    cancelAnimationFrame(this._raf);
+    if (run.inst || ms <= 0) { this.setCam(c); return Promise.resolve(); }
+    const from = { ...this.cam }, t0 = performance.now(), dur = ms * K();
+    const keys = Object.keys(c);
+    const step = (now) => {
+      if (run.dead) return;
+      const p = Math.min(1, (now - t0) / dur), e = ease(p);
+      keys.forEach((k) => { this.cam[k] = from[k] + (c[k] - from[k]) * e; });
+      this.applyCam();
+      if (p < 1) this._raf = requestAnimationFrame(step);
+    };
+    this._raf = requestAnimationFrame(step);
+    return run.wait(ms);
+  }
+  clear() {
+    cancelAnimationFrame(this._raf);
+    this.world.replaceChildren(); this.tags.replaceChildren(); this.ov.replaceChildren();
+    this.cap.textContent = ""; this.flashEl.classList.remove("on");
+    const gr = plane(9000, 9000, "var(--m-ground)", 1); this.world.append(gr);
+  }
+  sceneBg(kind) { this.root.dataset.bg = kind; }
+}
+
+/** contesto di una run: scorciatoie per le regie dei passi */
+class Ctx {
+  constructor(stage, run, hooks) { this.S = stage; this.run = run; this.hooks = hooks || {}; }
+  wait(ms) { return this.run.wait(ms); }
+  go(e, p, ms = 600, ez = "ease") {
+    e.style.transitionDuration = (this.run.inst ? 0 : ms * K()) + "ms";
+    e.style.transitionTimingFunction = ez;
+    put(e, p);
+    return e;
+  }
+  /** muove e attende */
+  async mv(e, p, ms, ez) { this.go(e, p, ms, ez); await this.wait(ms); }
+  cam(c, ms = 1200) { return this.S.camTo(this.run, c, ms); }
+  say(t) {
+    const c = this.S.cap;
+    if (c.textContent === t) return;
+    c.textContent = t;
+    if (!this.run.inst) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+  }
+  lg(i) { this.hooks.legend && this.hooks.legend(i); }
+  tag(t, hi) { const c = el("span", "mk-chip" + (hi ? " mk-chip--hi" : ""), [txt(t)]); this.S.tags.append(c); return c; }
+  clearTags() { this.S.tags.replaceChildren(); }
+  add(e, p, parent) { (parent || this.S.world).append(e); if (p) put(e, p); return e; }
+  async flash(ms = 350) {
+    this.S.flashEl.classList.add("on");
+    await this.wait(ms);
+  }
+  unflash() { this.S.flashEl.classList.remove("on"); }
+  ring(e, cls) { const r = el("div", "ring"); (e).append(r); void r.offsetWidth; r.classList.add("go"); setTimeout(() => r.remove(), 1400); }
+  /** sposta un tesseratto lungo una spezzata (lista di [x,y,z]) a velocità costante */
+  async path(e, pts, msPerSeg = 500, ez = "linear") {
+    for (const [x, y, z] of pts) { this.go(e, { x, y, z }, msPerSeg, ez); await this.wait(msPerSeg); }
+  }
+}
+
+/* ===================== MOCKUP — ambientazioni e modelli dei componenti ===================== */
+const CAT = {
+  doc: { n: "Documenti", g: "▤", c: PAL.blu },
+  foto: { n: "Fotografie", g: "▣", c: PAL.amb },
+  video: { n: "Video", g: "▶", c: PAL.ver },
+  prog: { n: "Programmi", g: "⚙", c: PAL.ros },
+  altro: { n: "Altri file", g: "◆", c: "var(--m-metal2)" },
+};
+const CATK = Object.keys(CAT);
+const wrapInner = (html) => { const d = el("div"); d.innerHTML = html; return d; };
+
+/* ---------- incrocio ---------- */
+const DIRS = {
+  S: { ry: 90, sp: (i) => ({ x: 36, z: 104 + i * 84 }), ex: { x: 36, z: -430 } },
+  N: { ry: -90, sp: (i) => ({ x: -36, z: -104 - i * 84 }), ex: { x: -36, z: 430 } },
+  E: { ry: 180, sp: (i) => ({ x: 104 + i * 84, z: -36 }), ex: { x: -430, z: -36 } },
+  W: { ry: 0, sp: (i) => ({ x: -104 - i * 84, z: 36 }), ex: { x: 430, z: 36 } },
+};
+function crossing(c, o = {}) {
+  const g = c.add(group(), { x: o.x || 0, z: o.z || 0 });
+  const wide = o.wide ?? 44;
+  g.append(plane(7000, 7000, "var(--m-ground)", 0));
+  g.append(plane(900, 92 + wide, "var(--m-road)", -0.6), plane(92 + wide, 900, "var(--m-road)", -0.6));
+  g.append(plane(92 + wide, 92 + wide, "var(--m-road2)", -0.9));
+  for (let i = -4; i <= 4; i++) {
+    if (Math.abs(i) < 2) continue;
+    g.append(at(plane(22, 3, "var(--m-line)", -1.2), i * 52 + Math.sign(i) * 4, 0, 0), at(plane(3, 22, "var(--m-line)", -1.2), 0, 0, i * 52 + Math.sign(i) * 4));
+  }
+  const half = 46 + wide / 2;
+  [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sz]) => {
+    g.append(at(box(260, 5, 260, { c: "var(--m-side)" }), sx * (half + 130), 0, sz * (half + 130)));
+  });
+  if (!o.noBuildings) {
+    [[-1, -1, 120], [1, -1, 90], [-1, 1, 40], [1, 1, 30]].forEach(([sx, sz, h], i) => {
+      g.append(at(box(130, h, 130, { c: i % 2 ? "var(--m-wall)" : "var(--m-metal)" }), sx * (half + 120), -5, sz * (half + 120)));
+    });
+  }
+  {
+    for (let k = -3; k <= 3; k++) {
+      [[k * 11, half + 14, 7, 22], [k * 11, -half - 14, 7, 22]].forEach(([x, z, w, d]) => g.append(at(plane(w, d, "var(--m-line)", -1.2), x, 0, z)));
+      [[half + 14, k * 11, 22, 7], [-half - 14, k * 11, 22, 7]].forEach(([x, z, w, d]) => g.append(at(plane(w, d, "var(--m-line)", -1.2), x, 0, z)));
+    }
+  }
+  return g;
+}
+const CAR_COLORS = [PAL.blu, PAL.ver, "var(--m-metal)", PAL.amb, "#8e5bd9", PAL.inf, "var(--m-white)", PAL.ros];
+/** crea un'auto in coda; n = numero d'arrivo (etichetta) */
+function queueCar(c, parent, dir, i, color, n, o = {}) {
+  const d = DIRS[dir], p = d.sp(i);
+  const cr = car(color, { sc: 1.15, ...o });
+  const t = numTag(n);
+  at(t, 0, -44, 0);
+  cr.append(t);
+  cr._tag = t;
+  parent.append(cr);
+  put(cr, { x: p.x, z: p.z, ry: d.ry });
+  cr.dr = dir;
+  return cr;
+}
+/** l'auto attraversa e esce; restituisce la fine del movimento */
+async function drive(c, cr, ms = 1500, to) {
+  const d = DIRS[cr.dr];
+  c.go(cr, { ...(to || d.ex) }, ms, "ease-in");
+  await c.wait(ms);
+}
+
+/* ---------- CPU 3D ---------- */
+function cpu3d(sz = 86) {
+  const g = group([], "cpu3d");
+  const pcb = at(box(sz, 6, sz, { c: "var(--m-pcb)" }), 0, 0, 0);
+  const pads = [];
+  for (let i = -3; i <= 3; i++) pads.push(at(box(4, 1.5, sz * 0.92, { c: "var(--m-gold)" }), i * (sz / 8), -6, 0));
+  const die = at(box(sz * 0.62, 5, sz * 0.62, { c: "#2a2f3a" }), 0, -6, 0);
+  g.cores = [];
+  for (let r = 0; r < 2; r++) for (let k = 0; k < 4; k++) {
+    const cw = (sz * 0.62) / 4.6;
+    const cc = at(box(cw, 6, cw * 1.5, { c: "#4a5368" }), (k - 1.5) * (cw * 1.15), -11, (r - 0.5) * (cw * 1.7));
+    g.cores.push(cc);
+  }
+  const lid = at(box(sz * 0.74, 9, sz * 0.74, { c: "var(--m-metal)" }), 0, -6, 0);
+  lid.f.t.append(el("b", "", [txt("CPU")]));
+  lid.f.t.style.cssText += ";font:800 18px var(--sl-font-family-base);color:#2a2f3a;letter-spacing:.1em";
+  g.append(pcb, ...pads, die, ...g.cores, lid);
+  g.lid = lid; g.die = die; g.pcb = pcb;
+  return g;
+}
+/** blocchi che “pulsano” quando il core è acceso */
+function coreOn(c, cc, on, col = PAL.amb) {
+  cc.style.setProperty("--c", on ? col : "#4a5368");
+  cc.classList.toggle("glow", on);
+}
+
+/* ---------- Hard disk 3D ---------- */
+function hdd3d() {
+  const g = group([], "hdd3d");
+  const base = at(box(180, 16, 140, { c: "var(--m-metal2)" }), 0, 0, 0);
+  const rim = at(box(168, 3, 128, { c: "var(--m-dark2)" }), 0, -16, 0);
+  g.append(base, rim);
+  g.discs = [];
+  [0, 1].forEach((i) => {
+    const pivot = group([], "t3");
+    put(pivot, { y: -19 - i * 7, rx: 90 });
+    const d = el("div", "disc spin3");
+    Object.assign(d.style, { position: "absolute", left: "-58px", top: "-58px", width: "116px", height: "116px", borderRadius: "50%", background: "conic-gradient(from 0deg,#cfd6e2,#8a94a6,#e8edf5,#6e788a,#cfd6e2)", boxShadow: "inset 0 0 0 4px rgba(0,0,0,.25),inset 0 0 0 28px rgba(255,255,255,.12)" });
+    d.append(el("div", "", [], {}));
+    pivot.append(d);
+    g.append(pivot); g.discs.push(d);
+  });
+  const hub = at(box(12, 10, 12, { c: "#aab2c0" }), 0, -34, 0);
+  const arm = group([], "arm");
+  at(arm, 66, -30, -46);
+  arm.append(at(box(80, 3, 8, { c: "#d9dee8" }), -38, 0, 0), at(box(7, 5, 12, { c: "var(--m-dark)" }), -80, 0, 0));
+  put(arm, { ry: -24 });
+  g.arm = arm;
+  const lid = at(box(176, 4, 134, { c: "var(--m-glass)" }), 0, -38, 0);
+  lid.classList.add("ghost");
+  g.append(hub, arm, lid);
+  g.lid = lid; g.base = base;
+  return g;
+}
+/** velocità di rotazione dei piatti: rampa graduale verso `to` (1 = regime, 0 = fermo) */
+async function spinRate(c, hd, to, ms = 2800, onRate) {
+  const an = hd.discs.flatMap((d) => d.getAnimations());
+  const from = an.length ? an[0].playbackRate : 1;
+  const apply = (r) => { an.forEach((a) => { a.playbackRate = r; }); onRate && onRate(r); };
+  if (c.run.inst || ms <= 0) { apply(to); return; }
+  const t0 = performance.now(), dur = ms * K();
+  await new Promise((res, rej) => {
+    const step = (now) => {
+      if (c.run.dead) return rej(CANCEL);
+      const p = Math.min(1, (now - t0) / dur), e = to < from ? 1 - (1 - p) * (1 - p) : p * p;
+      apply(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step); else res();
+    };
+    requestAnimationFrame(step);
+  });
+}
+/** posizione sul piatto (settore n su 12) */
+const sector = (n, r = 40) => { const a = (n / 12) * Math.PI * 2; return { x: Math.cos(a) * r, z: Math.sin(a) * r }; };
+
+/* ---------- RAM 3D ---------- */
+function ram3d() {
+  const g = group([], "ram3d");
+  const slot = at(box(150, 10, 14, { c: "var(--m-dark2)" }), 0, 0, 0);
+  const mod = group([], "t3");
+  put(mod, { y: -10 });
+  mod.append(at(box(140, 52, 4, { c: "var(--m-pcb)" }), 0, 0, 0));
+  for (let i = 0; i < 8; i++) mod.append(at(box(11, 12, 2.6, { c: "#14171d" }), -52 + i * 15, -26, 2.2));
+  for (let i = 0; i < 20; i++) mod.append(at(box(3, 7, 4.4, { c: "var(--m-gold)" }), -63 + i * 6.6, -2, 0));
+  g.append(slot, mod);
+  g.mod = mod;
+  return g;
+}
+/** sezione interna del modulo: griglia di slot (cells) */
+function ramPanel(cols, rows, o = {}) {
+  const cw = o.cw || 48, ch = o.ch || 38;
+  const W = cols * cw + (cols + 1) * 6, H = rows * ch + (rows + 1) * 6;
+  const p = wallp(W, H, "#0f1620", 0);
+  p.style.display = "grid";
+  p.style.gridTemplateColumns = `repeat(${cols},${cw}px)`;
+  p.style.gridAutoRows = ch + "px";
+  p.style.gap = "6px"; p.style.padding = "6px"; p.style.placeContent = "center";
+  p.style.borderRadius = "8px"; p.style.boxShadow = "0 0 0 3px var(--m-gold)";
+  p.cells = [];
+  for (let i = 0; i < cols * rows; i++) {
+    const cell = el("div", "cell");
+    Object.assign(cell.style, { border: "2px dashed #5d6b83", borderRadius: "5px", font: "700 10px var(--sl-font-family-base)", color: "#9fb0c8", display: "grid", placeItems: "center", transition: "all .4s" });
+    p.append(cell); p.cells.push(cell);
+  }
+  p.dims = { W, H, cw, ch, cols, rows };
+  return p;
+}
+const cellPos = (p, i) => {
+  const { W, H, cw, ch, cols } = p.dims;
+  const col = i % cols, row = Math.floor(i / cols);
+  return { x: -W / 2 + 6 + cw / 2 + col * (cw + 6), y: -H + 6 + ch / 2 + row * (ch + 6) };
+};
+const APPS = [
+  { k: "mus", n: "Musica", g: "♪" }, { k: "vid", n: "Video", g: "▶" }, { k: "gio", n: "Gioco", g: "◈" },
+  { k: "msg", n: "Messaggi", g: "✉" }, { k: "web", n: "Browser", g: "◎" },
+];
+function appTile(a) {
+  return sprite(el("div", "", [txt(a.g + " " + a.n)]), true);
+}
+
+/* ---------- ROM / chip ---------- */
+function rom3d() {
+  const g = group([], "rom3d");
+  const pcb = at(box(170, 5, 120, { c: "var(--m-pcb)" }), 0, 0, 0);
+  g.append(pcb);
+  for (let i = 0; i < 4; i++) [-1, 1].forEach((s) => g.append(at(box(5, 2.5, 12, { c: "#cfd5df" }), -27 + i * 18, -5, s * 38)));
+  const chip = at(box(90, 10, 60, { c: "#16191f" }), 0, -5, 0);
+  chip.f.t.append(el("b", "", [txt("FIRMWARE")]), el("i", "", [txt("FLASH · non volatile")]));
+  chip.f.t.style.cssText += ";flex-direction:column;font:800 14px var(--sl-font-family-base);color:#e6ecf5;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;text-align:center";
+  chip.f.t.querySelector("i").style.cssText = "font:600 10px var(--sl-font-family-base);letter-spacing:0;color:#9fb0c8;font-style:normal";
+  g.append(chip);
+  g.append(at(box(8, 1, 8, { c: "#2a2f3a" }), -34, -15.2, -20));
+  g.chip = chip;
+  return g;
+}
+function ecu3d() {
+  const g = group([], "ecu3d");
+  const body = at(box(76, 16, 50, { c: "var(--m-metal)" }), 0, 0, 0);
+  body.f.t.append(el("b", "", [txt("CENTRALINA")]));
+  body.f.t.style.cssText += ";font:800 11px var(--sl-font-family-base);color:#232831;letter-spacing:.1em";
+  g.append(body, at(box(16, 10, 50, { c: "var(--m-dark)" }), 44, -3, 0));
+  g.body = body;
+  return g;
+}
+
+/* ---------- postazione con utente di spalle e monitor ---------- */
+function room(c, o = {}) {
+  const g = c.add(group(), { x: o.x || 0, z: o.z || 0 });
+  g.append(plane(560, 440, "var(--m-wall)", -0.5));
+  const top = at(box(300, 6, 110, { c: "var(--m-wood)" }), 0, -54, 0);
+  g.append(top);
+  [[-140, -45], [140, -45], [-140, 45], [140, 45]].forEach(([x, z]) => g.append(at(box(7, 54, 7, { c: "var(--m-wood2)" }), x, 0, z)));
+  g.append(at(box(44, 3, 28, { c: "var(--m-dark2)" }), 0, -60, -22), at(box(9, 24, 7, { c: "var(--m-dark2)" }), 0, -63, -22));
+  const frame = at(box(256, 150, 8, { c: "var(--m-dark)" }), 0, -86, -22);
+  const scrWrap = el("div", "fc t3");
+  Object.assign(scrWrap.style, { width: "240px", height: "134px", left: "-120px", top: "-228px", transform: "translateZ(-17.5px)", backfaceVisibility: "visible", display: "block", padding: "0", background: "#0d1117", overflow: "hidden" });
+  g.append(frame);
+  const scrAnchor = group([]);
+  scrAnchor.append(scrWrap);
+  g.append(scrAnchor);
+  g.scr = scrWrap; g.frame = frame;
+  g.append(at(box(78, 3, 24, { c: "var(--m-dark2)" }), 0, -60, 30));
+  g.speakers = [-1, 1].map((s) => {
+    const sp = at(box(26, 52, 24, { c: "var(--m-dark2)" }), s * 150, -60, -28);
+    sp.append(at(plane(16, 16, "#0a0c10", 0), 0, -22, 12.2));
+    const cone = at(box(16, 16, 1, { c: "#0a0c10" }), 0, -14, 12.4);
+    sp.append(cone);
+    g.append(sp);
+    return sp;
+  });
+  if (!o.noPerson) { g.person = personBack(170); at(g.person, 0, -40, 88); g.append(g.person); }
+  return g;
+}
+function setScreen(g, node) { g.scr.replaceChildren(node); }
+const scrBase = (kids, bg) => { const s = el("div", "scr", kids); if (bg) s.style.background = bg; return s; };
+const U = (css, kids, cls = "ui") => { const d = el("div", cls, kids); d.style.cssText += ";" + css; return d; };
+function scrVideo(o = {}) {
+  const tri = U("left:50%;top:50%;transform:translate(-50%,-50%);width:0;height:0;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent", [], "");
+  const player = U("left:6px;top:6px;width:150px;height:92px;background:linear-gradient(135deg,#4f6bff,#1fa971 60%,#e3a008);border-radius:4px", [], "ui");
+  const mount = U("left:0;bottom:0;width:100%;height:46%;background:#2a3b57;clip-path:polygon(0 100%,18% 30%,34% 70%,55% 10%,78% 60%,100% 30%,100% 100%)", [], "ui");
+  player.append(mount);
+  if (!o.noTri) player.append(tri);
+  const bar = U("left:6px;top:102px;width:150px;height:5px;background:#333;border-radius:3px", [U("left:0;top:0;height:5px;width:" + (o.prog || 38) + "%;background:#e1483d;border-radius:3px", [], "ui")], "ui");
+  const title = U("left:6px;top:112px;font:700 11px var(--sl-font-family-base);color:#e6ecf5", [txt("VideoPlay · Paesaggi dall'alto")], "ui");
+  const chat = U("left:164px;top:6px;width:70px;height:122px;background:#18202d;border-radius:4px", [], "ui");
+  ["Ciao!", "Ci vediamo?", "Sì, alle 6"].forEach((t, i) => chat.append(U(`left:${i % 2 ? 14 : 4}px;top:${6 + i * 24}px;padding:3px 5px;background:${i % 2 ? "#1fa971" : "#3b4a66"};border-radius:6px;font:700 9px var(--sl-font-family-base);color:#fff`, [txt(t)], "ui")));
+  chat.append(U("left:4px;bottom:4px;width:62px;height:14px;background:#2a3446;border-radius:7px;font:600 8px var(--sl-font-family-base);color:#9fb0c8;padding-left:5px;justify-content:flex-start", [txt("Chiacchierio…")], "ui"));
+  const s = scrBase([player, bar, title, chat]);
+  s.player = player; s.chat = chat; s.bar = bar.firstChild;
+  return s;
+}
+function scrBuffer() {
+  const s = scrBase([U("inset:0;background:rgba(0,0,0,.5);flex-direction:column;gap:6px;font:700 12px var(--sl-font-family-base)", [U("position:static;width:30px;height:30px;border-radius:50%;border:4px solid #fff;border-top-color:transparent", [], "spin3"), txt("In arrivo nuove informazioni…")])]);
+  return s;
+}
+const gridWrap = (cls) => el("div", cls);
+function scrFiles(selected) {
+  const s = scrBase([U("left:0;top:0;width:100%;height:18px;background:#2a3446;font:700 10px var(--sl-font-family-base);justify-content:flex-start;padding-left:8px", [txt("Questo computer › Immagini")], "ui")]);
+  ["Vacanze", "Lavoro", "Mare"].forEach((n, i) => s.append(U(`left:${12 + i * 74}px;top:34px;width:64px;height:48px;flex-direction:column;font:700 10px var(--sl-font-family-base)`, [U("position:static;width:40px;height:28px;background:#e3a008;border-radius:3px 3px 5px 5px", [], "ui"), txt(n)], "ui")));
+  s.sel = [];
+  ["foto-1", "foto-2", "foto-mare"].forEach((n, i) => { const t = U(`left:${12 + i * 74}px;top:92px;width:64px;height:40px;flex-direction:column;font:700 9px var(--sl-font-family-base);opacity:0`, [U("position:static;width:50px;height:26px;background:linear-gradient(135deg,#1e9de3,#1fa971);border-radius:3px", [], "ui"), txt(n)], "ui"); s.append(t); s.sel.push(t); });
+  s.cursor = U("left:20px;top:60px;width:0;height:0;border-left:7px solid #fff;border-top:14px solid transparent;transform:rotate(-20deg);filter:drop-shadow(0 1px 1px #000);transition:all .9s", [], "ui");
+  s.append(s.cursor);
+  return s;
+}
+function scrPhoto() {
+  return scrBase([U("inset:8px;background:linear-gradient(#7ec3ff 0 55%,#3b9a6b 55%);border-radius:4px", [U("left:34%;top:18%;width:34px;height:34px;border-radius:50%;background:#ffe58a", [], "ui"), U("left:0;bottom:0;width:100%;height:46%;background:#2a6b8f;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)", [], "ui")], "ui"), U("left:8px;bottom:12px;font:700 10px var(--sl-font-family-base);background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px", [txt("foto-mare")], "ui")]);
+}
+function scrDoc(text, saved) {
+  const s = scrBase([U("left:0;top:0;width:100%;height:18px;background:#2a5bd7;font:700 10px var(--sl-font-family-base);justify-content:flex-start;padding-left:8px", [txt("Scrittura · Ricetta.doc")], "ui")], "#f4f5f7");
+  s.sheet = U("left:20px;top:26px;width:200px;height:100px;background:#fff;color:#1a1c21;font:700 12px var(--sl-font-family-base);justify-content:flex-start;align-items:flex-start;padding:8px;line-height:1.35;text-align:left;flex-direction:column", [], "ui");
+  s.sheet.textContent = text || "";
+  s.save = U("right:8px;top:2px;height:14px;padding:0 8px;background:#fff;color:#2a5bd7;font:800 9px var(--sl-font-family-base);border-radius:3px", [txt("Salva")], "ui");
+  s.append(s.sheet, s.save);
+  return s;
+}
+function scrDesk(withIcons) {
+  const s = scrBase([], "linear-gradient(135deg,#25396b,#4f6bff)");
+  if (withIcons) ["Documenti", "Foto", "Video"].forEach((n, i) => s.append(U(`left:${14 + i * 54}px;top:14px;width:48px;height:42px;flex-direction:column;font:700 9px var(--sl-font-family-base)`, [U("position:static;width:28px;height:22px;background:#fff;border-radius:3px;opacity:.9", [], "ui"), txt(n)], "ui")));
+  return s;
+}
+function scrBoot(stage) {
+  const s = scrBase([], "#000");
+  s.msg = U("inset:0;flex-direction:column;gap:6px;font:700 12px var(--sl-font-family-base);color:#cfe0ff", [], "ui");
+  s.append(s.msg);
+  return s;
+}
+
+/* ---------- magazzino ---------- */
+function rack(levels = 3, bays = 3) {
+  const w = bays * 38 + 10, g = group([], "rack"), lh = 44;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => g.append(at(box(4, levels * lh + 6, 4, { c: "#3b6fd4" }), sx * (w / 2), 0, sz * 18)));
+  for (let l = 0; l <= levels; l++) g.append(at(box(w, 3, 40, { c: "#e8742c" }), 0, -l * lh, 0));
+  g.slots = [];
+  for (let l = 0; l < levels; l++) for (let b = 0; b < bays; b++) g.slots.push({ x: -w / 2 + 24 + b * 38, y: -l * lh - 3, z: 0, l, b });
+  g.w = w;
+  return g;
+}
+function crate(k, sc = 1) {
+  const cat = CAT[k];
+  const b = box(32 * sc, 24 * sc, 28 * sc, { c: cat.c });
+  const lab = (f) => { f.append(el("b", "", [txt(cat.g)])); f.style.cssText += ";font:800 " + 16 * sc + "px var(--sl-font-family-base);color:#fff;text-shadow:0 1px 2px #000"; };
+  lab(b.f.fr); lab(b.f.t); lab(b.f.r);
+  b.k = k;
+  return b;
+}
+function warehouseShell(c, o = {}) {
+  const g = c.add(group(), { x: o.x || 0, z: o.z || 0 });
+  g.append(plane(o.w || 560, o.d || 420, "#b9bfca", 0));
+  g.append(at(wallp(o.w || 560, 110, "var(--m-wall)"), 0, 0, -(o.d || 420) / 2));
+  return g;
+}
+function kitchenShell(c, o = {}) {
+  const g = c.add(group(), { x: o.x || 0, z: o.z || 0 });
+  g.append(plane(o.w || 560, 420, "#c9c2b4", 0));
+  g.append(at(wallp(o.w || 560, 130, "var(--m-wall)"), 0, 0, -200));
+  const cred = at(box(320, 90, 34, { c: "var(--m-wood2)" }), 0, 0, -178);
+  [-1, 0, 1].forEach((i) => cred.append(at(box(2, 70, 1, { c: "#2a1f16" }), i * 100 + 50, -10, 18)));
+  cred.append(at(box(318, 3, 1, { c: "#2a1f16" }), 0, -70, 18));
+  g.append(cred);
+  g.cred = cred;
+  const bank = at(box(300, 56, 80, { c: "var(--m-wood2)" }), 0, 0, -30);
+  const topb = at(box(306, 5, 86, { c: "var(--m-wood)" }), 0, -56, -30);
+  g.append(bank, topb);
+  g.bank = bank;
+  return g;
+}
+/** scrivania neutra (coordinate assolute: il gruppo sta nell'origine) */
+function deskShell(c, o = {}) {
+  const x = o.x || 0, g = c.add(group());
+  g.append(at(plane(o.w || 440, 340, "#c9c2b4", 0), x, 0, 0));
+  g.append(at(wallp(o.w || 440, 120, "var(--m-wall)"), x, 0, -170));
+  g.append(at(box(200, 6, 90, { c: "var(--m-wood)" }), x, -54, -30));
+  [[-90, -60], [90, -60], [-90, 0], [90, 0]].forEach(([dx, dz]) => g.append(at(box(7, 54, 7, { c: "var(--m-wood2)" }), x + dx, 0, dz)));
+  return g;
+}
+/** oggetti della cucina: ognuno con il suo ingresso */
+const ITEMS = [
+  { id: "carta", mk: () => { const b = box(14, 22, 14, { c: "var(--m-white)" }); b.append(at(box(5, 23, 5, { c: "#b7a98a" }), 0, 0, 0)); return b; }, slot: [-125, 8], enter: "roll" },
+  { id: "olio", mk: () => box(9, 28, 9, { c: PAL.amb }), slot: [-98, 0], enter: "hop" },
+  { id: "sale", mk: () => box(9, 14, 9, { c: "var(--m-white)" }), slot: [-80, 6], enter: "hop" },
+  { id: "pepe", mk: () => box(9, 14, 9, { c: "#3a2f2a" }), slot: [-66, 4], enter: "hop" },
+  { id: "ciotola1", mk: () => box(26, 9, 26, { c: PAL.inf }), slot: [-30, 8], enter: "drop" },
+  { id: "ciotola2", mk: () => box(22, 9, 22, { c: PAL.inf }), slot: [-30, 8, 9], enter: "drop" },
+  { id: "mestolo", mk: () => { const b = box(36, 4, 4, { c: "var(--m-metal)" }); b.append(at(box(10, 7, 10, { c: "var(--m-metal)" }), 18, 0, 0)); return b; }, slot: [20, 16], enter: "swing" },
+  { id: "padella", mk: () => { const b = box(32, 5, 32, { c: "#2a2f3a" }); b.append(at(box(26, 3, 5, { c: "#2a2f3a" }), 28, -1, 0)); return b; }, slot: [58, 4], enter: "slide" },
+  { id: "pomodoro", mk: () => box(11, 11, 11, { c: PAL.ros }), slot: [100, 14], enter: "hop" },
+  { id: "zucchina", mk: () => box(26, 7, 7, { c: PAL.ver }), slot: [104, -6], enter: "hop" },
+  { id: "coltello", mk: () => { const b = box(24, 2, 5, { c: "var(--m-metal)" }); b.append(at(box(10, 3, 5, { c: "#2a1f16" }), -16, 0, 0)); return b; }, slot: [128, 14], enter: "swing" },
+];
+
+/* ---------- auto con centralina (ROM) ---------- */
+function bigCar() {
+  const c = car("var(--m-metal)", { sc: 3.1 });
+  return c;
+}
+
+/* ---------- scheda madre ---------- */
+const MB = { cpu: { x: -100, z: -30 }, ram: [{ x: 115, z: -70 }, { x: 115, z: -25 }], fw: { x: -100, z: 135 }, sata: { x: 170, z: 125 }, hd: { x: 440, z: 60 } };
+/** segmento rettilineo (solo assi) di pista o strada */
+const trk = (x1, z1, x2, z2, w = 3, col = "var(--m-gold)", y = -6) => {
+  const horiz = Math.abs(x2 - x1) >= Math.abs(z2 - z1), L = Math.abs(x2 - x1) + Math.abs(z2 - z1) + w;
+  return at(box(horiz ? L : w, 1, horiz ? w : L, { c: col }), (x1 + x2) / 2, y, (z1 + z2) / 2);
+};
+function ramMod() {
+  const mod = group([], "t3");
+  mod.append(at(box(140, 52, 4, { c: "var(--m-pcb)" }), 0, 0, 0));
+  for (let i = 0; i < 8; i++) mod.append(at(box(11, 12, 2.6, { c: "#14171d" }), -52 + i * 15, -26, 2.2));
+  for (let i = 0; i < 20; i++) mod.append(at(box(3, 7, 4.4, { c: "var(--m-gold)" }), -63 + i * 6.6, -2, 0));
+  return mod;
+}
+function fwChip() {
+  const g = group([], "fw");
+  const chip = at(box(70, 8, 46, { c: "#16191f" }), 0, 0, 0);
+  chip.f.t.append(el("b", "", [txt("FIRMWARE")]), el("i", "", [txt("FLASH")]));
+  chip.f.t.style.cssText += ";flex-direction:column;font:800 11px var(--sl-font-family-base);color:#e6ecf5;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;text-align:center";
+  chip.f.t.querySelector("i").style.cssText = "font:600 9px var(--sl-font-family-base);letter-spacing:0;color:#9fb0c8;font-style:normal";
+  g.append(chip);
+  for (let i = 0; i < 4; i++) [-1, 1].forEach((s) => g.append(at(box(4, 2, 9, { c: "#cfd5df" }), -21 + i * 14, 0, s * 27)));
+  return g;
+}
+/** scheda madre vuota: PCB, alloggiamenti, piste. */
+function mb3d() {
+  const g = group([], "mb3d");
+  g.append(at(box(540, 6, 400, { c: "var(--m-pcb)" }), 0, 0, 0));
+  g.sock = at(box(124, 4, 124, { c: "#2a2f3a" }), MB.cpu.x, -6, MB.cpu.z);
+  g.slots = MB.ram.map((p) => at(box(150, 10, 14, { c: "var(--m-dark2)" }), p.x, -6, p.z));
+  g.pad = at(box(80, 2, 56, { c: "#13161c" }), MB.fw.x, -6, MB.fw.z);
+  g.sata = group([at(box(34, 10, 16, { c: "var(--m-dark2)" }), 0, 0, 0), ...[-12, -4, 4, 12].map((dx) => at(box(2, 11, 3, { c: "var(--m-gold)" }), dx, 0, 0))]);
+  at(g.sata, MB.sata.x, -6, MB.sata.z);
+  g.append(g.sock, ...g.slots, g.pad, g.sata);
+  /* piste: bus CPU-RAM (3), CPU-firmware (3), CPU-connettore (2 tratti) */
+  g.bus = [-70, -47, -25].map((z) => trk(-45, z, 40, z, 3));
+  g.tfw = [-115, -100, -85].map((x) => trk(x, 25, x, 110, 3));
+  g.tsata = [trk(-55, 25, -55, 125, 4), trk(-55, 125, 153, 125, 4)];
+  g.tracks = [...g.bus, ...g.tfw, ...g.tsata];
+  g.append(...g.tracks);
+  /* elementi decorativi */
+  g.append(at(box(150, 8, 14, { c: "var(--m-dark2)" }), 40, -6, 165), at(box(20, 36, 150, { c: "var(--m-metal2)" }), -258, -6, -30), at(box(50, 10, 16, { c: "#e8e2d6" }), -150, -6, -178));
+  [-60, -30, 0, 30].forEach((z) => g.append(at(box(10, 14, 10, { c: "#2a2f3a" }), -200, -6, z), at(box(10, 2, 10, { c: "var(--m-gold)" }), -200, -20, z)));
+  return g;
+}
+/** metafore in miniatura (coordinate locali, origine sul piano della scheda) */
+function miniCross() {
+  const g = group(), road = "#59606e";
+  g.append(at(box(104, 2, 30, { c: road }), 0, 0, 0), at(box(30, 2, 104, { c: road }), 0, 0, 0), at(vigile(1.5), 0, -2, 0));
+  return g;
+}
+function miniKitchen() {
+  const g = group();
+  g.append(at(box(34, 16, 100, { c: "var(--m-wood2)" }), 0, 0, 0), at(box(38, 2, 104, { c: "var(--m-wood)" }), 0, -16, 0));
+  g.append(at(box(14, 3, 14, { c: "#2a2f3a" }), 0, -18, -28), at(box(12, 8, 12, { c: "var(--m-metal)" }), 0, -18, 6), at(box(5, 12, 5, { c: PAL.amb }), 0, -18, 34));
+  g.append(at(cook(1.1), 34, 0, 0, { ry: -90 }));
+  return g;
+}
+function miniWh() {
+  const g = group(), rk = rack(2, 2);
+  g.append(rk);
+  rk.slots.forEach((s, i) => g.append(at(crate(CATK[i % 5], 0.8), s.x, s.y, s.z)));
+  return g;
+}
+
+/* ===================== MOCKUP — percorso CPU (metafora: il vigile all'incrocio) ===================== */
+const STEPS = {};
+const CAM_X = { x: 0, y: -10, z: 0, yaw: 0, pitch: 50, dist: 330 };
+const CPX = 700;
+const CAM_ROOM = (x = CPX) => ({ x, y: -112, z: 0, yaw: 0, pitch: 7, dist: -130 });
+const FACE = { S: 0, E: 90, N: 180, W: -90 };
+
+function shiftQ(c, R, dir, ms = 600) { R.q[dir].forEach((cr, i) => c.go(cr, DIRS[dir].sp(i), ms)); }
+async function pass(c, R, dir, ms = 1500) {
+  const cr = R.q[dir].shift();
+  shiftQ(c, R, dir);
+  await drive(c, cr, ms);
+  c.go(cr, { s: 0.01 }, 1);
+  return cr;
+}
+async function morph(c, a, b, ms = 1100, ringOn) {
+  c.go(a, { s: 0.02, ry: (a._s.ry || 0) + 200 }, ms);
+  c.go(b, { s: 1, ry: 0 }, ms);
+  if (ringOn) c.ring(ringOn);
+  await c.wait(ms);
+}
+/** auto → tesseratto nello stesso punto */
+async function carToTess(c, g, cr, ms = 700) {
+  const t = tess(96);
+  g.append(t);
+  put(t, { x: cr._s.x, y: -34, z: cr._s.z, s: 0.02 });
+  c.go(cr, { s: 0.02 }, ms);
+  c.go(t, { s: 1 }, ms);
+  return t;
+}
+async function tessToCar(c, g, t, cr, ms = 700) {
+  c.go(t, { s: 0.02 }, ms);
+  c.go(cr, { s: 1 }, ms);
+}
+const TS = (g, x, z, size = 90, s = 1) => { const t = tess(size); g.append(t); put(t, { x, y: -34, z, s }); return t; };
+function podiumCpu(c, g, sz = 100) {
+  const pod = at(box(sz * 0.9, 4, sz * 0.9, { c: "var(--m-metal2)" }), 0, 0, 0);
+  g.append(pod);
+  const cp = cpu3d(sz);
+  at(cp, 0, -4, 0, { s: 0.02 });
+  g.append(cp);
+  return cp;
+}
+function chrono(c, label = "CRONOMETRO") {
+  const n = el("div", "mk-chrono", [txt("0.0 s"), el("small", "", [txt(label)])]);
+  c.S.ov.append(n);
+  n.v = el("span");
+  n.set = (s) => { n.firstChild.nodeValue = s.toFixed(1) + " s"; };
+  /** conta da `from` a `to` secondi simulati durante `ms` ms di animazione */
+  n.count = async (from, to, ms) => {
+    if (c.run.inst) return n.set(to);
+    const t0 = performance.now();
+    return new Promise((res, rej) => {
+      const step = (now) => {
+        if (c.run.dead) return rej(CANCEL);
+        const p = Math.min(1, (now - t0) / (ms * K()));
+        n.set(from + (to - from) * p);
+        if (p < 1) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+  };
+  return n;
+}
+
+/* ---------------- Step 1 ---------------- */
+STEPS.cpu = [
+  {
+    title: "Il vigile all'incrocio",
+    expl: [
+      "In un incrocio affollato arrivano automobili da più direzioni nello stesso momento, ma si può attraversare solo a turno: serve qualcuno che decida chi passa e in quale ordine.",
+      "Il vigile applica regole di precedenza e fa passare un'auto alla volta. Se arriva un'ambulanza con la sirena accesa, passa per prima: le richieste possono avere priorità diverse. Nei prossimi step vedremo che la CPU svolge un compito analogo per le richieste del computer.",
+    ],
+    note: "Semplificazione didattica: la CPU non ragiona come un vigile, esegue istruzioni una dopo l'altra. L'ordine e le priorità sono gestiti anche dal sistema operativo e dall'hardware.",
+    legend: [["Vigile", "CPU"], ["Automobile", "Richiesta o attività da gestire"], ["Ambulanza", "Attività con priorità maggiore"]],
+    build(c) {
+      c.S.setCam(CAM_X);
+      const g = crossing(c);
+      const R = { g, q: { S: [], E: [], N: [], W: [] } };
+      g.append(at(box(36, 5, 36, { c: "var(--m-metal2)" }), 0, 0, 0));
+      R.v = at(vigile(2.3), 0, -5, 0);
+      g.append(R.v);
+      [["S", 0, 1], ["E", 0, 2], ["N", 0, 3], ["W", 0, 4], ["S", 1, 5], ["E", 1, 6], ["N", 1, 7], ["W", 1, 8]].forEach(([d, i, n], k) => R.q[d].push(queueCar(c, g, d, i, CAR_COLORS[k], n)));
+      R.amb = queueCar(c, g, "E", 0, "var(--m-white)", "", { amb: true });
+      put(R.amb, { x: 640, z: 0, ry: 180 });
+      R.amb._tag.remove();
+      const al = label("Ambulanza", "hi"); at(al, 0, -56, 0); R.amb.append(al);
+      return R;
+    },
+    beats: [
+      { l: "Stato iniziale", cap: "Ogni automobile è una richiesta in attesa del proprio turno: il numero indica l'ordine di arrivo.", f: async (c) => { c.lg(0); c.lg(1); await c.wait(1800); } },
+      { l: "Osserva", cap: "Il vigile controlla le quattro direzioni: prima di decidere deve valutare tutte le richieste.", f: async (c, R) => { for (const d of ["S", "E", "N", "W"]) { await c.mv(R.v, { ry: FACE[d] }, 600); await c.wait(250); } } },
+      { l: "Precedenze", cap: "Seguendo le regole di precedenza, il vigile sceglie quale automobile attraversa per prima.", f: async (c, R) => {
+        await c.mv(R.v, { ry: FACE.S }, 500); c.go(R.v.p.armL, { rz: -100 }, 400); await c.wait(300);
+        await pass(c, R, "S", 1500);
+        await c.mv(R.v, { ry: FACE.E }, 500); c.go(R.v.p.armR, { rz: 100 }, 400); await c.wait(300);
+        await pass(c, R, "E", 1500);
+      } },
+      { l: "Arriva l'ambulanza", cap: "Arriva un'ambulanza con la sirena accesa: è una richiesta con priorità più alta.", f: async (c, R) => {
+        c.lg(2); const chip = c.tag("Priorità alta", true);
+        await c.mv(R.v, { ry: FACE.E }, 400);
+        c.go(R.amb, { x: 150, z: 0 }, 1800, "ease-out"); await c.wait(1800);
+        c.go(R.v.p.armR, { rx: 90, rz: 0 }, 400); c.go(R.v.p.armL, { rx: 90, rz: 0 }, 400); await c.wait(900);
+      } },
+      { l: "Ambulanza passa", cap: "L'ambulanza passa per prima, anche se le altre aspettavano da più tempo: la priorità vince sull'ordine di arrivo.", f: async (c, R) => {
+        await c.mv(R.amb, { x: -430, z: 0 }, 2000, "ease-in");
+        c.go(R.amb, { s: 0.01 }, 1);
+      } },
+      { l: "Riprende il traffico", cap: "Finita l'emergenza, il vigile riprende l'ordine normale: le richieste restanti passano una alla volta.", f: async (c, R) => {
+        c.clearTags(); c.go(R.v.p.armR, { rx: 0, rz: 0 }, 300); c.go(R.v.p.armL, { rx: 0, rz: 0 }, 300);
+        for (const d of ["N", "W", "S", "E", "N", "W"]) { if (!R.q[d].length) continue; await c.mv(R.v, { ry: FACE[d] }, 350); await pass(c, R, d, 1100); }
+      } },
+      { l: "Stato finale", cap: "Tutte le richieste sono state servite: l'incrocio è di nuovo libero.", f: async (c, R) => { await c.mv(R.v, { ry: 0 }, 500); await c.wait(900); } },
+    ],
+  },
+
+  /* ---------------- Step 2 ---------------- */
+  {
+    title: "L'incrocio diventa una CPU",
+    expl: [
+      "Mentre guardiamo un video e chattiamo, il computer svolge più attività nello stesso periodo. Ogni attività produce dati e richieste di elaborazione; nelle scene i dati digitali sono rappresentati dai tesseratti.",
+      "La CPU (Central Processing Unit, unità centrale di elaborazione) è il componente che esegue le istruzioni dei programmi. Come il vigile, riceve richieste da più fonti e le gestisce una dopo l'altra, rispettando le priorità.",
+    ],
+    note: null,
+    legend: [["Vigile", "CPU"], ["Automobile", "Dato o richiesta (tesseratto)"]],
+    build(c) {
+      c.S.setCam(CAM_ROOM());
+      const R = { g: crossing(c), q: { S: [], E: [], N: [], W: [] } };
+      R.room = room(c, { x: CPX });
+      R.vid = scrVideo(); setScreen(R.room, R.vid);
+      R.g.append(at(box(36, 5, 36, { c: "var(--m-metal2)" }), 0, 0, 0));
+      R.v = at(vigile(2.3), 0, -5, 0); R.g.append(R.v);
+      R.cpu = podiumCpu(c, R.g, 130);
+      [["S", 0], ["E", 0], ["N", 0], ["W", 0], ["S", 1], ["E", 1], ["N", 1], ["W", 1]].forEach(([d, i], k) => { const cr = queueCar(c, R.g, d, i, CAR_COLORS[k], k + 1); put(cr, { s: 0.01 }); R.q[d].push(cr); });
+      return R;
+    },
+    beats: [
+      { l: "Utente al computer", cap: "L'utente guarda un video e intanto scrive in chat: due attività in corso nello stesso periodo.", f: async (c, R) => {
+        const bubble = el("div", "", []); await c.wait(2200);
+      } },
+      { l: "Arrivano le richieste", cap: "Ogni attività genera richieste: le automobili diventano tesseratti, cioè dati digitali.", f: async (c, R) => {
+        await c.flash(300); c.S.setCam({ ...CAM_X, x: 0 }); c.unflash(); c.lg(0);
+        const all = [];
+        for (const i of [0, 1]) for (const d of ["S", "E", "N", "W"]) {
+          const cr = R.q[d][i]; c.go(cr, { s: 1 }, 500); await c.wait(220); all.push(cr);
+        }
+        await c.wait(500); c.lg(1);
+        R.ts = [];
+        for (const cr of all) { R.ts.push(await carToTess(c, R.g, cr, 600)); await c.wait(160); }
+      } },
+      { l: "Il vigile diventa CPU", cap: "Il vigile diventa la CPU: l'unità che esegue le istruzioni necessarie a elaborare ogni richiesta.", f: async (c, R) => {
+        await morph(c, R.v, R.cpu, 1300, R.g);
+      } },
+      { l: "La CPU gestisce", cap: "Dati e richieste arrivano da più direzioni e la CPU li elabora in sequenza, secondo le priorità.", f: async (c, R) => {
+        c.cam({ ...CAM_X, dist: 330, pitch: 46 }, 900);
+        for (const t of R.ts) { c.go(t, { x: 0, y: -40, z: 0, s: 0.02 }, 900, "ease-in"); await c.wait(380); c.ring(R.g); }
+        await c.wait(900);
+      } },
+    ],
+  },
+
+  /* ---------------- Step 3 ---------------- */
+  {
+    title: "La CPU elabora le informazioni",
+    expl: [
+      "Riprodurre un video richiede molte operazioni: i dati arrivano in forma digitale, vanno decodificati e trasformati in immagini e suono. La CPU esegue le istruzioni dei programmi che compiono queste operazioni.",
+      "Il risultato viene inviato ai dispositivi di uscita: le immagini al monitor, l'audio alle casse. La CPU elabora e coordina; non sposta da sola ogni singolo dato.",
+    ],
+    note: "Semplificazione didattica: i flussi verso monitor e casse sono mostrati in modo schematico. Nella realtà il trasferimento dei dati coinvolge anche circuiti dedicati e il sistema operativo; la CPU esegue le istruzioni e coordina le operazioni.",
+    legend: [["CPU", "Esegue le istruzioni dei programmi"], ["Tesseratti", "Dati del video"], ["Flusso verso lo schermo", "Immagini elaborate"], ["Flusso verso le casse", "Audio elaborato"]],
+    build(c) {
+      c.S.setCam(CAM_ROOM());
+      const R = { g: crossing(c), q: { S: [], E: [], N: [], W: [] } };
+      R.room = room(c, { x: CPX });
+      R.vid = scrVideo(); setScreen(R.room, R.vid);
+      R.g.append(at(box(36, 5, 36, { c: "var(--m-metal2)" }), 0, 0, 0));
+      R.v = at(vigile(2.3), 0, -5, 0); put(R.v, { s: 0.02 }); R.g.append(R.v);
+      R.cpu = podiumCpu(c, R.g, 130); put(R.cpu, { s: 1 });
+      return R;
+    },
+    beats: [
+      { l: "Il video si ferma", cap: "Il video si ferma per un istante: servono nuovi dati da elaborare prima di continuare.", f: async (c, R) => {
+        await c.wait(1500); setScreen(R.room, scrBuffer()); await c.wait(1300);
+      } },
+      { l: "I dati arrivano alla CPU", cap: "I dati digitali raggiungono la CPU, che esegue le istruzioni di riproduzione e decodifica i dati del video.", f: async (c, R) => {
+        await c.flash(300); c.S.setCam({ ...CAM_X, dist: 380 }); c.unflash(); c.lg(0); c.lg(1);
+        R.ts = [];
+        const src = [[0, 330], [330, 0], [0, -330], [-330, 0], [250, 250], [-250, -250]];
+        src.forEach(([x, z]) => R.ts.push(TS(R.g, x, z, 90, 1)));
+        await c.wait(300);
+        for (const t of R.ts) { c.go(t, { x: 0, y: -44, z: 0, s: 0.02 }, 1000, "ease-in"); await c.wait(420); c.ring(R.g); }
+        await c.wait(800);
+      } },
+      { l: "Immagini", cap: "Le istruzioni trasformano i dati in immagini: il video viene ricostruito sul monitor, fotogramma dopo fotogramma.", f: async (c, R) => {
+        c.lg(2);
+        c.cam({ x: 350, y: -40, z: 0, yaw: 0, pitch: 30, dist: 760 }, 1400); await c.wait(1400);
+        const scr = scrVideo({ noTri: true }); const veil = U("inset:0;background:#0d1117;transition:clip-path .7s;clip-path:inset(0 0 0 0)", [], "ui"); scr.append(veil); setScreen(R.room, scr);
+        for (let k = 0; k < 6; k++) {
+          const t = tess(80); R.g.append(t); put(t, { x: 40, y: -34, z: -36, s: 0.02 });
+          c.go(t, { s: 1 }, 400); await c.wait(300);
+          await c.path(t, [[360, -34, -36], [640, -34, -36], [700, -120, -20]], 450);
+          c.go(t, { s: 0.02 }, 200);
+          veil.style.clipPath = `inset(${((k + 1) / 6) * 100}% 0 0 0)`;
+        }
+        await c.wait(500);
+      } },
+      { l: "Audio", cap: "Un secondo flusso di dati contiene l'audio: una volta elaborato diventa suono nelle casse.", f: async (c, R) => {
+        c.lg(3);
+        for (let k = 0; k < 4; k++) {
+          const t = tess(70); R.g.append(t); put(t, { x: 40, y: -34, z: 40, s: 0.02 }); c.go(t, { s: 1 }, 300); await c.wait(200);
+          await c.path(t, [[360, -34, 40], [800, -34, 40], [850, -90, -8]], 450);
+          c.go(t, { s: 0.02 }, 200);
+          R.room.speakers[1].lastChild.classList.add("pulse");
+          const w = el("div", "ring v"); R.room.speakers[1].append(w); put(w, {}); void w.offsetWidth; w.classList.add("go");
+        }
+        await c.wait(700);
+      } },
+      { l: "Ritorno alla metafora", cap: "Torniamo alla metafora: la CPU coordina molte richieste, ognuna con la sua priorità.", f: async (c, R) => {
+        c.cam({ ...CAM_X, dist: 380 }, 1500); await c.wait(1500);
+        R.cars = [];
+        const set = [["S", 0], ["E", 0], ["N", 0], ["W", 0]];
+        set.forEach(([d, i], k) => { const cr = queueCar(c, R.g, d, i, CAR_COLORS[k], k + 1); put(cr, { s: 0.01 }); R.q[d].push(cr); R.cars.push(cr); });
+        const ts = R.cars.map((cr, k) => { const p = DIRS[cr.dr].sp(0); return TS(R.g, p.x, p.z, 90, 0.02); });
+        ts.forEach((t) => c.go(t, { s: 1 }, 500)); await c.wait(700);
+        await morph(c, R.cpu, R.v, 1100, R.g);
+        R.cars.forEach((cr, k) => tessToCar(c, R.g, ts[k], cr, 600)); await c.wait(800);
+      } },
+      { l: "Stato finale", cap: "Il vigile fa passare le automobili secondo le priorità; poi la scena torna alla CPU al centro.", f: async (c, R) => {
+        for (const d of ["E", "S", "N", "W"]) { await c.mv(R.v, { ry: FACE[d] }, 350); await pass(c, R, d, 1000); }
+        await morph(c, R.v, R.cpu, 1100, R.g);
+        await c.wait(600);
+      } },
+    ],
+  },
+
+  /* ---------------- Step 4 ---------------- */
+  {
+    title: "Più core, più attività contemporanee",
+    expl: [
+      "Un core è un'unità di elaborazione in grado di eseguire istruzioni in modo autonomo. Una CPU multicore ne contiene più d'uno: due, quattro, otto o più.",
+      "Con più core si possono eseguire più attività nello stesso momento, purché il lavoro sia suddivisibile. Più core non rendono più veloce la singola operazione: aumentano quante operazioni procedono insieme.",
+    ],
+    note: "Semplificazione didattica: per rendere visibile la contemporaneità senza collisioni, la strada ha più corsie parallele, una per ogni vigile.",
+    legend: [["Vigile", "Core"], ["Gruppo di automobili", "Attività suddivisa"], ["Più vigili insieme", "Più attività contemporanee"]],
+    build(c) {
+      c.S.setCam({ x: 0, y: -10, z: 0, yaw: 0, pitch: 48, dist: 520 });
+      const g = c.add(group());
+      g.append(plane(7000, 7000, "var(--m-ground)", 0), plane(8 * 40 + 20, 1000, "var(--m-road)", -0.6));
+      for (let l = 1; l < 8; l++) if (l !== 4) g.append(at(plane(2, 1000, "var(--m-line)", -1), -160 + l * 40, 0, 0));
+      g.append(at(plane(6, 1000, "var(--m-line)", -1), 0, 0, 0));
+      const R = { g, lanes: [], v: [], cars: {} };
+      R.laneX = (l) => -140 + l * 40; /* 0..3 verso +z (nord→sud), 4..7 verso -z */
+      for (const z of [-1, 1]) {
+        g.append(at(box(8 * 40 + 40, 5, 14, { c: "var(--m-metal2)" }), 0, -52, z * 78));
+        [-1, 1].forEach((sx) => g.append(at(box(8, 52, 8, { c: "var(--m-metal2)" }), sx * 170, 0, z * 78)));
+      }
+      for (let l = 0; l < 8; l++) {
+        const south = l >= 4; /* si trovano nel semipiano z>0 e vanno verso -z */
+        R.cars[l] = [];
+        for (let i = 0; i < 3; i++) R.cars[l].push(laneCar(R, l, i));
+        const v = at(vigile(1.8), R.laneX(l), -57, south ? 78 : -78);
+        put(v, { s: 0.02, ry: south ? 180 : 0 });
+        g.append(v); R.v.push(v);
+      }
+      R.cnt = el("div", "mk-chrono", [txt("1"), el("small", "", [txt("ATTIVITÀ INSIEME")])]);
+      c.S.ov.append(R.cnt);
+      R.cnt.set = (n) => { R.cnt.firstChild.nodeValue = String(n); };
+      R.active = [];
+      R.cp = cpu3d(130); at(R.cp, 0, -4, 0, { s: 0.02 }); g.append(R.cp);
+      return R;
+    },
+    beats: [
+      { l: "Un solo vigile", cap: "Con un solo vigile (un solo core) le richieste passano una alla volta.", f: async (c, R) => {
+        c.lg(0); R.active = [4]; c.go(R.v[4], { s: 1 }, 500); R.cnt.set(1); await c.wait(700);
+        await wave(c, R, 1);
+      } },
+      { l: "Due vigili", cap: "Con due vigili (due core) due gruppi di richieste procedono nello stesso momento.", f: async (c, R) => {
+        c.lg(1); R.active = [4, 3]; c.go(R.v[3], { s: 1 }, 500); R.cnt.set(2); await c.wait(700); await wave(c, R, 2);
+      } },
+      { l: "Quattro vigili", cap: "Con quattro vigili (quattro core) quattro gruppi di richieste avanzano insieme.", f: async (c, R) => {
+        R.active = [4, 3, 5, 2]; [5, 2].forEach((l) => c.go(R.v[l], { s: 1 }, 500)); R.cnt.set(4); await c.wait(700); await wave(c, R, 3);
+      } },
+      { l: "Otto vigili", cap: "Con otto vigili (otto core) otto gruppi di richieste sono gestiti contemporaneamente.", f: async (c, R) => {
+        c.lg(2); R.active = [0, 1, 2, 3, 4, 5, 6, 7]; R.v.forEach((v) => c.go(v, { s: 1 }, 500)); R.cnt.set(8); await c.wait(700);
+        for (let l = 0; l < 8; l++) { R.cars[l].forEach((cr) => cr.remove()); R.cars[l] = [0, 1, 2].map((i) => laneCar(R, l, i)); }
+        await wave(c, R, 4);
+      } },
+      { l: "I vigili diventano CPU", cap: "Ogni vigile corrisponde a un core: la CPU contiene più unità di elaborazione.", f: async (c, R) => {
+        c.cam({ x: 0, y: -30, z: 0, yaw: 0, pitch: 50, dist: 380 }, 1000);
+        R.v.forEach((v, l) => c.go(v, { x: 0, z: 0, s: 0.02 }, 1200, "ease-in")); await c.wait(1200);
+        c.go(R.cp, { s: 1 }, 900); c.ring(R.g); R.cnt.remove(); await c.wait(1000);
+      } },
+      { l: "Dentro la CPU", cap: "Dentro la CPU i core sono unità distinte e ognuna esegue le proprie istruzioni.", f: async (c, R) => {
+        c.go(R.cp.lid, { y: -70 }, 900); R.cp.lid.classList.add("ghost");
+        await c.cam({ x: 0, y: -20, z: 0, yaw: 0, pitch: 62, dist: 150 }, 1500);
+        R.nums = [];
+        for (let k = 0; k < 8; k++) {
+          const cc = R.cp.cores[k]; coreOn(c, cc, true, TESS_COLORS[k % 4]);
+          const n = numTag(k + 1); R.g.append(n); const p = cc._s; put(n, { x: p.x, y: -36, z: p.z }); R.nums.push(n);
+          await c.wait(420); coreOn(c, cc, false);
+        }
+        R.cp.cores.forEach((cc, k) => coreOn(c, cc, true, TESS_COLORS[k % 4]));
+        await c.wait(500);
+      } },
+      { l: "Attività distribuite", cap: "Il sistema operativo distribuisce le attività tra i core, che lavorano in parallelo.", f: async (c, R) => {
+        R.nums.forEach((n) => n.remove());
+        await c.cam({ x: 0, y: -20, z: 0, yaw: 0, pitch: 55, dist: 330 }, 1300);
+        R.cp.cores.forEach((cc) => coreOn(c, cc, false));
+        const ts = []; for (let k = 0; k < 8; k++) { const north = k < 4; ts.push(TS(R.g, 0, north ? -320 : 320, 80, 1)); }
+        await c.wait(300);
+        for (let k = 0; k < 8; k++) { const p = R.cp.cores[k]._s; c.go(ts[k], { x: p.x * 1.0, y: -60, z: p.z, s: 0.8 }, 1100, "ease-in-out"); await c.wait(160); coreOn(c, R.cp.cores[k], true, TESS_COLORS[k % 4]); }
+        await c.wait(1200);
+      } },
+    ],
+  },
+
+  /* ---------------- Step 5 ---------------- */
+  {
+    title: "La velocità della CPU",
+    expl: [
+      "La CPU è sincronizzata da un segnale periodico, il clock: a ogni ciclo di clock esegue una piccola parte del lavoro. La frequenza indica quanti cicli avvengono in un secondo e si misura in Hertz (Hz).",
+      "Si usa comunemente il Gigahertz: 1 GHz = 1 miliardo di cicli al secondo. A parità di architettura, una frequenza maggiore permette di completare più operazioni nello stesso tempo.",
+    ],
+    note: "Attenzione: la frequenza non determina da sola le prestazioni. Contano anche l'architettura della CPU e quante operazioni riesce a svolgere in ogni ciclo.",
+    legend: [["Vigile più lento", "Frequenza minore"], ["Vigile più veloce", "Frequenza maggiore"], ["Cronometro", "Tempo per completare le operazioni"]],
+    build(c) {
+      c.S.setCam({ ...CAM_X, dist: 400 });
+      const g = crossing(c); const R = { g, q: { S: [], E: [], N: [], W: [] } };
+      g.append(at(box(36, 5, 36, { c: "var(--m-metal2)" }), 0, 0, 0));
+      R.v = at(vigile(2.3), 0, -5, 0); g.append(R.v);
+      R.cpu = podiumCpu(c, g, 100);
+      for (let i = 0; i < 3; i++) R.q.S.push(queueCar(c, g, "S", i, CAR_COLORS[i], i + 1));
+      R.ch = chrono(c);
+      R.lab = { set: (t) => { R.chip.textContent = t; } }; R.chip = c.tag("Frequenza minore");
+      return R;
+    },
+    beats: [
+      { l: "Stato iniziale", cap: "Stesso vigile, stesso incrocio, stesso traffico: tre automobili da far passare.", f: async (c, R) => { c.lg(0); await c.wait(1400); } },
+      { l: "Vigile lento", cap: "Il vigile lavora lentamente: 3 secondi per automobile, 9 secondi in tutto.", f: async (c, R) => {
+        await c.mv(R.v, { ry: FACE.S }, 400); c.go(R.v.p.armL, { rz: -100 }, 300);
+        const tot = (async () => R.ch.count(0, 9, 9000))();
+        for (let i = 0; i < 3; i++) { const cr = R.q.S.shift(); shiftQ(c, R, "S", 200); c.go(cr, { z: -430 }, 3000, "linear"); await c.wait(3000); c.go(cr, { s: 0.01 }, 1); }
+        await tot;
+        await c.wait(600);
+      } },
+      { l: "Vigile veloce", cap: "Lo stesso vigile, ora più veloce: 1 secondo per automobile, 3 secondi in tutto.", f: async (c, R) => {
+        c.lg(1); R.lab.set("Frequenza maggiore"); R.ch.set(0);
+        for (let i = 0; i < 3; i++) { const cr = queueCar(c, R.g, "S", i, CAR_COLORS[i], i + 1); R.q.S.push(cr); }
+        await c.wait(600); c.lg(2);
+        const tot = (async () => R.ch.count(0, 3, 3000))();
+        for (let i = 0; i < 3; i++) { const cr = R.q.S.shift(); shiftQ(c, R, "S", 100); c.go(cr, { z: -430 }, 1000, "linear"); await c.wait(1000); c.go(cr, { s: 0.01 }, 1); }
+        await tot; await c.wait(900);
+      } },
+      { l: "Il vigile diventa CPU", cap: "Il vigile diventa la CPU: attraversano l'incrocio i tesseratti, cioè i dati.", f: async (c, R) => {
+        R.ch.set(0); R.lab.set("Frequenza minore");
+        R.ts = [0, 1, 2].map((i) => { const p = DIRS.S.sp(i); return TS(R.g, p.x, p.z, 90, 0.02); });
+        R.ts.forEach((t) => c.go(t, { s: 1 }, 500)); await morph(c, R.v, R.cpu, 1100, R.g);
+      } },
+      { l: "Elaborazione lenta", cap: "Con meno cicli al secondo (frequenza minore) le tre operazioni richiedono più tempo: 9 secondi.", f: async (c, R) => {
+        const tot = (async () => R.ch.count(0, 9, 9000))();
+        for (let i = 0; i < 3; i++) { const t = R.ts[i]; c.go(t, { x: 0, y: -44, z: 0, s: 0.02 }, 1500, "linear"); await c.wait(1500); c.ring(R.g); await c.wait(1500); }
+        await tot;
+      } },
+      { l: "Elaborazione veloce", cap: "Con più cicli al secondo (frequenza maggiore) le stesse operazioni richiedono meno tempo: 3 secondi.", f: async (c, R) => {
+        R.lab.set("Frequenza maggiore"); R.ch.set(0);
+        R.ts = [0, 1, 2].map((i) => { const p = DIRS.S.sp(i); return TS(R.g, p.x, p.z, 90, 1); });
+        await c.wait(600);
+        const tot = (async () => R.ch.count(0, 3, 3000))();
+        for (let i = 0; i < 3; i++) { const t = R.ts[i]; c.go(t, { x: 0, y: -44, z: 0, s: 0.02 }, 500, "linear"); await c.wait(500); c.ring(R.g); await c.wait(500); }
+        await tot; await c.wait(900);
+      } },
+    ],
+  },
+];
+function laneCar(R, l, i) {
+  const south = l >= 4, cr = car(CAR_COLORS[(l + i) % 8], { sc: 1.05 });
+  cr.dr = south ? "S" : "N"; R.g.append(cr);
+  put(cr, { x: R.laneX(l), z: south ? 120 + i * 86 : -120 - i * 86, ry: south ? 90 : -90 });
+  return cr;
+}
+/** un'ondata: il primo veicolo di ciascuna corsia attiva attraversa nello stesso momento */
+async function wave(c, R, n) {
+  const jobs = R.active.map((l) => {
+    const cr = R.cars[l].shift(); if (!cr) return null;
+    R.cars[l].forEach((x, i) => c.go(x, { z: (l >= 4 ? 120 : -120) + (l >= 4 ? 1 : -1) * i * 86 }, 500));
+    c.go(cr, { z: l >= 4 ? -460 : 460 }, 1900, "ease-in");
+    return cr;
+  });
+  await c.wait(1950);
+  jobs.forEach((cr) => cr && c.go(cr, { s: 0.01 }, 1));
+}
+
+/* ===================== MOCKUP — percorso HARD DISK (metafora: il magazzino) ===================== */
+const RX = 1000, HX = 1650, KX = -700; /* postazione, disco, cucina */
+const CAM_WH = { x: 0, y: -40, z: -50, yaw: 0, pitch: 40, dist: 300 };
+const CAM_HD = { x: HX, y: -20, z: 0, yaw: 0, pitch: 52, dist: 240 };
+
+/** magazzino con 2 scaffali (A: documenti/foto/video, B: programmi/altri) */
+function whBuild(c, R, o = {}) {
+  const wh = warehouseShell(c, { x: 0, z: 0 });
+  R.wh = wh; R.slots = []; R.racks = [];
+  const defs = o.racks || [{ x: -150, cats: ["doc", "foto", "video"] }, { x: 150, cats: ["prog", "altro"] }];
+  defs.forEach((d, ri) => {
+    const rk = rack(3, 3); at(rk, d.x, 0, -150); wh.append(rk); R.racks.push(rk);
+    rk.slots.forEach((s) => R.slots.push({ ...s, x: d.x + s.x, z: -150, cat: d.cats[s.l], rack: ri }));
+    d.cats.forEach((k, l) => { const lb = label(CAT[k].g + " " + CAT[k].n, "sm"); at(lb, d.x, -l * 44 - 3 - 33, -150 + 24); wh.append(lb); });
+  });
+  R.pallet = at(box(70, 6, 60, { c: "var(--m-wood2)" }), 215, 0, 80); wh.append(R.pallet);
+  R.w = at(worker(1.6), 150, 0, 60); wh.append(R.w);
+  return wh;
+}
+const slotOf = (R, cat, b) => R.slots.find((s) => s.cat === cat && s.b === b);
+function fillCrates(c, R, withCrates = true) {
+  R.crates = [];
+  ["doc", "foto", "video", "prog", "altro"].forEach((k) => [0, 1].forEach((b) => {
+    const s = slotOf(R, k, b), cr = crate(k, 1); at(cr, s.x, s.y, s.z); R.wh.append(cr); cr.slot = s; R.crates.push(cr);
+  }));
+}
+async function carryTo(c, R, cr, s, ms = 900) {
+  c.go(R.w, { x: s.x + 6, z: s.z + 70, ry: 180 }, ms); await c.wait(ms);
+}
+/** postazione con disco: schermo + disco 3D a destra, con tesseratti sui settori */
+function hddRoom(c, R, o = {}) {
+  R.room = room(c, { x: RX });
+  setScreen(R.room, o.screen || scrDesk(true));
+  R.hd = hdd3d(); at(R.hd, HX, 0, 0, { s: 1.5 }); c.add(R.hd);
+  R.hdBase = plane(380, 320, "var(--m-side)", -0.4); R.hdFloor = group([R.hdBase]); at(R.hdFloor, HX, 0, 0); c.add(R.hdFloor);
+  R.sect = [];
+  const cats = ["doc", "foto", "video", "prog", "altro", "doc", "foto", "video", "prog", "altro"];
+  cats.forEach((k, i) => {
+    const t = tess(48, { badge: CAT[k].g }); const p = sector(i + (i > 4 ? 1 : 0), i % 2 ? 24 : 42);
+    c.add(t, { x: HX + p.x * 1.5, y: -62, z: p.z * 1.5 }); R.sect.push(t); t.k = k;
+  });
+  return R;
+}
+
+STEPS.hdd = [
+  {
+    title: "Il magazzino dei dati",
+    expl: [
+      "In un magazzino ordinato ogni scatola ha un'etichetta e un posto preciso sullo scaffale: così si ritrova sempre. L'Hard Disk (HDD) fa lo stesso con le informazioni digitali.",
+      "È la memoria di archiviazione del computer: conserva in modo permanente programmi e dati (documenti, fotografie, video) sotto forma di file, ciascuno in una posizione definita.",
+    ],
+    note: "Semplificazione didattica: nella realtà i dati sono suddivisi in piccole unità (settori) distribuite sulla superficie dei dischi; qui ogni tesseratto rappresenta un file intero.",
+    legend: [["Magazzino", "Hard Disk"], ["Scatola", "File"], ["Etichetta e scaffale", "Posizione del file"], ["Tesseratto", "Dato conservato"]],
+    build(c) {
+      c.S.setCam(CAM_WH);
+      const R = {}; whBuild(c, R); R.crates = [];
+      ["doc", "doc", "foto", "foto", "video", "video", "prog", "prog", "altro", "altro"].forEach((k, i) => {
+        const cr = crate(k); at(cr, 205 + (i % 2) * 18 - 9, -6 - Math.floor(i / 2) * 25, 78 + (i % 2) * 6); R.wh.append(cr); cr.slot = slotOf(R, k, i % 2); R.crates.push(cr);
+      });
+      R.hd = hdd3d(); at(R.hd, 0, 0, 0, { s: 0.02 }); c.add(R.hd);
+      R.ts = [];
+      return R;
+    },
+    beats: [
+      { l: "Stato iniziale", cap: "Un magazzino vuoto: sta per ricevere materiali di cinque categorie, ognuna con il suo simbolo.", f: async (c) => { c.lg(0); await c.wait(1800); } },
+      { l: "Sistema le scatole", cap: "Ogni scatola riceve un'etichetta e una posizione precisa sullo scaffale.", f: async (c, R) => {
+        c.lg(1); c.lg(2);
+        for (let i = 0; i < 4; i++) { const cr = R.crates[i], s = cr.slot;
+          c.go(R.w, { x: 190, z: 70, ry: 90 }, 600); await c.wait(600);
+          c.go(cr, { x: 150, y: -30, z: 58 }, 400); await c.wait(400);
+          c.go(R.w, { x: s.x + 6, z: s.z + 70, ry: 180 }, 900); c.go(cr, { x: s.x + 6, y: -30, z: s.z + 52 }, 900); await c.wait(900);
+          c.go(cr, { x: s.x, y: s.y, z: s.z }, 500); await c.wait(500); }
+      } },
+      { l: "Il magazzino si riempie", cap: "Il magazzino si riempie: ogni categoria ha il suo posto e può essere ritrovata.", f: async (c, R) => {
+        for (let i = 4; i < 10; i++) { const cr = R.crates[i], s = cr.slot;
+          c.go(R.w, { x: 190, z: 70, ry: 90 }, 350); await c.wait(350);
+          c.go(R.w, { x: s.x + 6, z: s.z + 70, ry: 180 }, 600); c.go(cr, { x: s.x + 6, y: -30, z: s.z + 52 }, 600); await c.wait(600);
+          c.go(cr, { x: s.x, y: s.y, z: s.z }, 300); await c.wait(300); }
+      } },
+      { l: "Diventa Hard Disk", cap: "Il magazzino diventa un Hard Disk: al posto delle scatole ci sono informazioni digitali.", f: async (c, R) => {
+        c.go(R.wh, { s: 0.02 }, 1300, "ease-in"); c.go(R.hd, { s: 1.5 }, 1300); await c.wait(1300);
+        R.wh.style.display = "none";
+        await c.cam({ x: 0, y: -20, z: 0, yaw: 0, pitch: 52, dist: 280 }, 1400);
+        c.go(R.hd.lid, { y: -90 }, 800); await c.wait(800);
+      } },
+      { l: "Tesseratti = file", cap: "Ogni dato è un file conservato: documento, foto, video, programma, altro.", f: async (c, R) => {
+        c.lg(3);
+        ["doc", "doc", "foto", "foto", "video", "video", "prog", "prog", "altro", "altro"].forEach((k, i) => {
+          const t = tess(48, { badge: CAT[k].g }); const p = sector(i + (i > 4 ? 1 : 0), i % 2 ? 24 : 42);
+          c.add(t, { x: p.x * 1.5, y: -62, z: p.z * 1.5, s: 0.02 }); R.ts.push(t); c.go(t, { s: 1 }, 400);
+        });
+        await c.wait(1800);
+      } },
+    ],
+  },
+  {
+    title: "Recuperare un file",
+    expl: [
+      "Aprire un file significa leggere i dati conservati. L'addetto consulta l'etichetta, individua lo scaffale, preleva la scatola ed estrae la fotografia richiesta.",
+      "Nell'Hard Disk il sistema operativo ricava la posizione del file; i piatti ruotano e una testina di lettura legge i dati registrati su di essi. I dati letti vengono trasferiti al computer, che li mostra sul monitor.",
+    ],
+    note: null,
+    legend: [["Addetto", "Testina di lettura"], ["Scatola con la foto", "File richiesto"], ["Consegna", "Trasferimento dei dati al computer"]],
+    build(c) {
+      c.S.setCam(CAM_WH);
+      const R = {}; whBuild(c, R); fillCrates(c, R); hddRoom(c, R, { screen: scrFiles() });
+      R.user = at(human({ sc: 1.6, torso: PAL.inf, hat: "#3a2a22" }), 250, 0, 120); R.user.ry = 0; put(R.user, { ry: -90 }); R.wh.append(R.user);
+      R.photoCr = R.crates[2]; /* foto, bay 0 */
+      return R;
+    },
+    beats: [
+      { l: "Richiesta", cap: "L'utente chiede un file preciso: la fotografia «foto-mare».", f: async (c, R) => {
+        c.lg(0); const b = label("Vorrei «foto-mare»"); at(b, 0, -90, 0); R.user.append(b); R.bub = b; await c.wait(1800); } },
+      { l: "Etichetta", cap: "L'addetto consulta l'etichetta, che indica dove si trova la scatola delle fotografie.", f: async (c, R) => {
+        await c.mv(R.w, { x: -150, z: -88, ry: 180 }, 1400); const l = label("▣ Fotografie → ripiano 2", "hi"); at(l, -150, -130, -120); R.wh.append(l); R.l = l; await c.wait(1200); } },
+      { l: "Recupera la scatola", cap: "Individua lo scaffale giusto e preleva la scatola.", f: async (c, R) => {
+        c.go(R.photoCr, { x: R.photoCr._s.x, y: -30, z: -100 }, 700); await c.wait(900); c.lg(1);
+        c.go(R.w, { x: 100, z: 60, ry: 90 }, 1100); c.go(R.photoCr, { x: 100, y: -30, z: 40 }, 1100); await c.wait(1200); } },
+      { l: "Estrae la foto", cap: "Estrae la fotografia richiesta e la consegna all'utente.", f: async (c, R) => {
+        const ph = at(box(22, 3, 18, { c: PAL.inf }), 100, -52, 40); R.wh.append(ph);
+        c.go(ph, { y: -75 }, 500); await c.wait(500); c.lg(2);
+        c.go(R.w, { x: 215, z: 120, ry: 90 }, 900); c.go(ph, { x: 232, y: -52, z: 120 }, 900); await c.wait(1000); R.l.remove(); R.bub.remove(); } },
+      { l: "Sul computer", cap: "Sul computer l'utente apre una cartella e sceglie la fotografia.", f: async (c, R) => {
+        await c.flash(300); c.S.setCam(CAM_ROOM(RX)); c.unflash();
+        const s = R.room.scr.firstChild; await c.wait(500);
+        const cur = s.cursor; cur.style.left = "30px"; cur.style.top = "44px"; await c.wait(1000);
+        s.sel.forEach((t) => (t.style.opacity = 1)); await c.wait(500); cur.style.left = "170px"; cur.style.top = "104px"; await c.wait(1100); } },
+      { l: "Il disco legge", cap: "I piatti ruotano e la testina legge i dati del file nel punto in cui sono registrati.", f: async (c, R) => {
+        await c.cam({ ...CAM_HD, x: HX + 40, dist: 360 }, 1500);
+        c.go(R.hd.lid, { y: -90 }, 500); R.sect.forEach((t, i) => { t._t.alpha = i === 3 ? [1, 1, 1, 1] : [0.35, 0.35, 0.35, 0.35]; });
+        c.go(R.hd.arm, { ry: -52 }, 1100); await c.wait(1200); c.ring(R.hd); } },
+      { l: "Trasferimento", cap: "I dati letti vengono trasferiti al computer, che mostra la fotografia sul monitor.", f: async (c, R) => {
+        await c.cam({ x: (RX + HX) / 2, y: -50, z: 0, yaw: 0, pitch: 34, dist: 900 }, 1300);
+        const t = tess(70, { badge: "▣" }); c.add(t, { x: R.sect[3]._s.x, y: -62, z: R.sect[3]._s.z });
+        await c.path(t, [[HX - 200, -40, 40], [RX + 40, -40, 40], [RX, -110, -14]], 800, "ease-in-out");
+        c.go(t, { s: 0.02 }, 200); setScreen(R.room, scrPhoto()); await c.wait(900); } },
+    ],
+  },
+  {
+    title: "Salvare un nuovo documento",
+    expl: [
+      "Salvare significa registrare i dati in modo permanente, per poterli ritrovare in seguito. Chi scrive un documento lo mette in una cartellina e l'addetto la colloca in un posto libero sullo scaffale.",
+      "Quando scegliamo Salva, il contenuto del documento viene convertito in dati digitali e scritto sull'Hard Disk, in una posizione registrata. Chiudendo e riaprendo il file lo ritroviamo identico.",
+    ],
+    note: null,
+    legend: [["Autore con il documento", "Utente con il documento"], ["Cartellina sullo scaffale", "Dati registrati sul disco"]],
+    build(c) {
+      c.S.setCam({ x: -330, y: -40, z: -20, yaw: 0, pitch: 40, dist: 430 });
+      const R = {}; whBuild(c, R); fillCrates(c, R); hddRoom(c, R, { screen: scrDoc("", false) });
+      R.k = deskShell(c, { x: KX }); R.cook = at(human({ sc: 2.3, torso: PAL.inf, hat: "#3a2a22" }), KX, 0, -100); R.k.append(R.cook);
+      R.sheet = at(box(22, 1.5, 28, { c: "var(--m-white)" }), KX - 20, -62, -10, { s: 0.02 }); R.k.append(R.sheet);
+      R.fold = at(box(26, 3, 32, { c: PAL.amb }), KX + 30, -62, -10, { s: 0.02 }); R.k.append(R.fold);
+      return R;
+    },
+    beats: [
+      { l: "Nuovo documento", cap: "Un autore scrive un nuovo documento su un foglio.", f: async (c, R) => {
+        c.lg(0); c.go(R.sheet, { s: 1 }, 600); await c.wait(900);
+        for (let i = 0; i < 3; i++) { const ln = at(box(16 - i * 2, 0.6, 1.4, { c: "#1a1c21" }), KX - 20, -64, -18 + i * 7); R.k.append(ln); await c.wait(350); } } },
+      { l: "Cartellina", cap: "Mette il foglio in una cartellina e la consegna all'addetto.", f: async (c, R) => {
+        c.go(R.fold, { s: 1 }, 500); await c.wait(600); c.go(R.sheet, { x: KX + 30, y: -66 }, 500); await c.wait(700);
+        c.go(R.w, { x: KX + 60, z: 40, ry: -90 }, 1500); await c.wait(1500);
+        c.go(R.fold, { x: KX + 60, y: -38, z: 40 }, 500); c.go(R.sheet, { s: 0.02 }, 300); await c.wait(600); } },
+      { l: "Sullo scaffale", cap: "L'addetto la colloca in un posto libero dello scaffale: il documento ora è conservato.", f: async (c, R) => {
+        c.cam({ x: -250, y: -40, z: -40, yaw: 0, pitch: 40, dist: 480 }, 1200);
+        const s = R.slots.find((q) => q.cat === "doc" && q.b === 2); c.lg(1);
+        c.go(R.w, { x: s.x + 6, z: s.z + 70, ry: 180 }, 2000, "ease-in-out"); c.go(R.fold, { x: s.x + 6, y: -30, z: s.z + 52 }, 2000, "ease-in-out"); await c.wait(2100);
+        c.go(R.fold, { x: s.x, y: s.y - 3, z: s.z }, 600); await c.wait(900); } },
+      { l: "Scrive e salva", cap: "Sul computer l'utente scrive un documento e sceglie il comando Salva.", f: async (c, R) => {
+        await c.flash(300); c.S.setCam(CAM_ROOM(RX)); c.unflash();
+        const s = scrDoc("", false); setScreen(R.room, s); const full = "Appunti di lezione";
+        for (let i = 1; i <= full.length; i += 2) { s.sheet.textContent = full.slice(0, i); await c.wait(60); }
+        s.sheet.textContent = full; await c.wait(500); s.save.style.background = PAL.amb; s.save.style.color = "#000"; await c.wait(800); R.doc = s; } },
+      { l: "Diventa dati", cap: "Il contenuto del documento viene convertito in dati digitali: un tesseratto.", f: async (c, R) => {
+        c.lg(0); const t = tess(90, { badge: "▤" }); c.add(t, { x: RX, y: -120, z: -10, s: 0.02 }); R.nt = t;
+        c.go(t, { s: 1 }, 600); await c.wait(900); } },
+      { l: "Scritti sul disco", cap: "I dati raggiungono il disco e vengono scritti in una posizione precisa: ora sono conservati.", f: async (c, R) => {
+        await c.cam({ x: (RX + HX) / 2, y: -50, z: 0, yaw: 0, pitch: 34, dist: 900 }, 1200);
+        await c.path(R.nt, [[RX, -50, 60], [HX - 120, -50, 60], [HX + 20, -62, 52]], 700, "ease-in-out");
+        c.go(R.hd.lid, { y: -90 }, 400); c.ring(R.hd); await c.wait(900); c.lg(1); R.nt.firstChild.firstChild.style.opacity = 1; } },
+      { l: "Chiude e riapre", cap: "Chiuso e riaperto, il documento è ancora lì, identico: i dati sono stati salvati.", f: async (c, R) => {
+        await c.cam(CAM_ROOM(RX), 1200); setScreen(R.room, scrDesk(true)); await c.wait(1100);
+        const s = scrDoc("Appunti di lezione", true); setScreen(R.room, s); await c.wait(1400); } },
+    ],
+  },
+  {
+    title: "I dati rimangono conservati",
+    expl: [
+      "Chiudere un file o terminare un lavoro non cancella ciò che è stato archiviato: il magazzino resta intatto, con tutte le scatole al loro posto.",
+      "L'Hard Disk è una memoria non volatile: registra i dati magnetizzando la superficie dei piatti, perciò le informazioni restano anche senza corrente. Quando il computer si spegne i piatti rallentano gradualmente fino a fermarsi, ma i dati non si perdono; alla riaccensione i piatti riprendono a girare e i file sono ancora disponibili.",
+    ],
+    note: null,
+    legend: [["Magazzino intatto", "Dati conservati"], ["Computer spento", "Senza corrente"], ["Piatti che rallentano", "Il disco si ferma, i dati restano"], ["Riaccensione", "I piatti ripartono, file disponibili"]],
+    build(c) {
+      c.S.setCam(CAM_ROOM(RX));
+      const R = {}; whBuild(c, R); fillCrates(c, R); hddRoom(c, R, { screen: scrDoc("Documento aperto", true) });
+      return R;
+    },
+    beats: [
+      { l: "Il lavoro termina", cap: "Il lavoro termina: il documento viene chiuso e lo spazio di lavoro si libera.", f: async (c, R) => {
+        await c.wait(900); setScreen(R.room, scrDesk(true)); await c.wait(1200); } },
+      { l: "Magazzino intatto", cap: "Il magazzino resta intatto: tutte le scatole sono al loro posto.", f: async (c, R) => {
+        c.lg(0); await c.cam({ x: 0, y: -40, z: -40, yaw: 0, pitch: 40, dist: 430 }, 1300); R.crates.forEach((cr) => cr.classList.add("glow")); await c.wait(1300); R.crates.forEach((cr) => cr.classList.remove("glow")); } },
+      { l: "Recupero possibile", cap: "L'addetto può recuperare di nuovo qualsiasi materiale.", f: async (c, R) => {
+        const cr = R.crates[4], s = cr.slot; await c.mv(R.w, { x: s.x + 6, z: s.z + 70, ry: 180 }, 1100);
+        c.go(cr, { y: -30, z: s.z + 40 }, 500); await c.wait(700); c.go(cr, { y: s.y, z: s.z }, 400); await c.wait(500); } },
+      { l: "Computer spento", cap: "Il computer viene spento: non arriva più corrente.", f: async (c, R) => {
+        c.lg(1); await c.flash(300); c.S.setCam(CAM_ROOM(RX)); c.unflash(); await c.wait(500);
+        setScreen(R.room, scrBase([], "#000")); const l = label("Spento"); at(l, RX, -200, 20); c.add(l); R.off = l; await c.wait(1200); } },
+      { l: "Il disco rallenta", cap: "Senza corrente i piatti non sono più mantenuti in rotazione: rallentano gradualmente fino a fermarsi.", f: async (c, R) => {
+        c.lg(2); c.go(R.hd.lid, { y: -90 }, 1); await c.cam({ ...CAM_HD, dist: 300 }, 1400);
+        R.rpm = c.tag("7200 giri/min", true);
+        await spinRate(c, R.hd, 0, 3400, (r) => { R.rpm.textContent = Math.round(r * 7200) + " giri/min"; });
+        R.rpm.textContent = "0 giri/min · disco fermo"; await c.wait(700); } },
+      { l: "Il disco conserva", cap: "A disco fermo i dati restano registrati sulla superficie magnetica: i tesseratti non si sono mossi.", f: async (c, R) => {
+        R.hd.base.classList.add("glow"); R.sect.forEach((t) => c.go(t, { s: 1.15 }, 500)); const l = label("Dati conservati ✓", "hi"); c.add(l, { x: HX, y: -90, z: 0 }); R.l2 = l; await c.wait(1800); } },
+      { l: "Riaccensione", cap: "Alla riaccensione i piatti riprendono a girare fino alla velocità di lavoro e i file sono ancora disponibili.", f: async (c, R) => {
+        c.lg(3); R.l2.remove(); R.hd.base.classList.remove("glow"); R.off.remove(); R.sect.forEach((t) => c.go(t, { s: 1 }, 300));
+        await spinRate(c, R.hd, 1, 2400, (r) => { R.rpm.textContent = Math.round(r * 7200) + " giri/min"; });
+        R.rpm.textContent = "7200 giri/min"; await c.wait(500); R.rpm.remove();
+        await c.cam(CAM_ROOM(RX), 1300); setScreen(R.room, scrDesk(true)); await c.wait(1500); } },
+    ],
+  },
+  {
+    title: "Quanto spazio possiamo conservare?",
+    expl: [
+      "La capacità indica quanti dati può conservare il disco. L'unità di misura di base è il byte: 1 byte = 8 bit. I multipli si ottengono di 1024 in 1024 (1 KB = 1024 byte; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB).",
+      "Maggiore è la capacità, maggiore è il numero di file che si possono conservare. Quando lo spazio finisce non si può aggiungere nulla: bisogna liberare spazio eliminando file oppure usare un disco più capiente.",
+    ],
+    note: "I produttori di dischi indicano spesso le capacità con multipli di 1000: per questo un disco da 1 TB mostra nel sistema meno di 1024 GB.",
+    legend: [["Dimensione del magazzino", "Capacità di archiviazione"], ["Magazzino pieno", "Spazio esaurito"], ["Libero spazio / ampliamento", "Eliminare file o aumentare la capacità"]],
+    table: { title: "Unità di misura", rows: [["8 bit", "1 byte (B)"], ["1024 byte", "1 kilobyte (KB)"], ["1024 KB", "1 megabyte (MB)"], ["1024 MB", "1 gigabyte (GB)"], ["1024 GB", "1 terabyte (TB)"]] },
+    build(c) {
+      c.S.setCam({ x: 0, y: -40, z: -40, yaw: 0, pitch: 42, dist: 800 });
+      const R = {}; R.wh = warehouseShell(c, { w: 760, d: 480 }); R.slots = []; R.racks = []; R.crs = [];
+      const pos = [[-200, -190], [200, -190], [0, -190], [-200, -60], [200, -60], [0, -60]]; /* ordine di comparsa */
+      R.pos = pos;
+      pos.forEach(([x, z], i) => { const rk = rack(3, 3); at(rk, x, 0, z, { s: 0.02 }); R.wh.append(rk); R.racks.push(rk);
+        rk.slots.forEach((s) => { const cr = crate(CATK[(i + s.b + s.l) % 5]); at(cr, x + s.x, s.y, z, { s: 0.02 }); R.wh.append(cr); R.crs.push({ cr, i, x: x + s.x, y: s.y, z }); }); });
+      R.sign = label("128 GB"); at(R.sign, 0, -190, -20, { s: 0.02 }); R.wh.append(R.sign);
+      R.un = [["8 bit = 1 byte", "#8aa4d6"], ["1024 byte = 1 KB", "#5b8bd6"], ["1024 KB = 1 MB", "#3b6fd4"], ["1024 MB = 1 GB", "#2a52b0"], ["1024 GB = 1 TB", "#1d3a80"]].map(([t, col], i) => {
+        const x = -260 + i * 130, bx = box(14 + i * 9, 12 + i * 13, 14 + i * 9, { c: col }); at(bx, x, 0, -70, { s: 0.02 }); R.wh.append(bx);
+        const lb = label(t, "sm"); at(lb, x, -(40 + i * 13 + (i % 2) * 22), -70, { s: 0.02 }); R.wh.append(lb); return [bx, lb]; });
+      R.w = at(worker(1.6), 0, 0, 150); R.wh.append(R.w);
+      R.hd = hdd3d(); at(R.hd, HX, 0, 0, { s: 1.5 }); c.add(R.hd); R.hdf = at(group([plane(380, 320, "var(--m-side)", -0.4)]), HX, 0, 0); c.add(R.hdf);
+      R.cnt = []; R.cap = label("Capacità: 128 GB"); at(R.cap, HX, -150, 0); c.add(R.cap);
+      return R;
+    },
+    beats: [
+      { l: "Unità di misura", cap: "L'unità di base è il byte, pari a 8 bit. Ogni multiplo vale 1024 volte il precedente: KB, MB, GB, TB.", f: async (c, R) => {
+        await c.cam({ x: 0, y: -40, z: -30, yaw: 0, pitch: 42, dist: 500 }, 600);
+        for (const [bx, lb] of R.un) { c.go(bx, { s: 1 }, 400); c.go(lb, { s: 1 }, 400); await c.wait(700); }
+        await c.wait(1800); } },
+      ...[["128 GB", 1, 0.5, "128 GB: un piccolo magazzino, con pochi scaffali."], ["256 GB", 2, 0.5, "256 GB: più scaffali, più scatole: la capacità raddoppia."], ["512 GB", 3, 0.5, "512 GB: la capacità raddoppia ancora."], ["1 TB", 4, 0.5, "1 TB = 1024 GB: oltre mille volte la capacità di 1 GB."], ["2 TB", 6, 0.5, "2 TB: il magazzino più grande."]].map(([nm, n, , cap], j) => ({
+        l: nm, cap, f: async (c, R) => {
+          if (j === 0) { c.lg(0); c.cam({ x: 0, y: -40, z: -40, yaw: 0, pitch: 42, dist: 800 }, 700); R.un.forEach(([bx, lb]) => { c.go(bx, { s: 0.02 }, 400); c.go(lb, { s: 0.02 }, 400); }); await c.wait(500); c.go(R.sign, { s: 1 }, 300); }
+          R.sign.firstChild.firstChild.textContent = nm;
+          for (let i = 0; i < n; i++) if (!R.racks[i]._s || R.racks[i]._s.s < 1) {
+            c.go(R.racks[i], { s: 1 }, 600); R.crs.filter((q) => q.i === i).forEach((q) => c.go(q.cr, { s: 1 }, 700)); await c.wait(500);
+          }
+          await c.wait(900);
+        },
+      })),
+      { l: "Magazzino pieno", cap: "Il magazzino è pieno: non c'è posto per una nuova scatola.", f: async (c, R) => {
+        c.lg(1); R.sign.firstChild.firstChild.textContent = "Spazio esaurito";
+        const nb = crate("video"); at(nb, 0, -30, 150); R.wh.append(nb); R.nb = nb; c.go(R.w, { x: 0, z: 40 }, 1000); c.go(nb, { x: 0, y: -30, z: 28 }, 1000); await c.wait(1300);
+        for (let i = 0; i < 3; i++) { await c.mv(R.w, { ry: 12 }, 160); await c.mv(R.w, { ry: -12 }, 160); } await c.mv(R.w, { ry: 0 }, 160); } },
+      { l: "Libera o amplia", cap: "Si libera spazio eliminando materiale, oppure si amplia il magazzino: così la nuova scatola trova posto.", f: async (c, R) => {
+        c.lg(2); const gone = R.crs.slice(0, 3); gone.forEach((q) => c.go(q.cr, { s: 0.02 }, 600)); await c.wait(900);
+        const q = R.crs[0]; c.go(R.w, { x: q.x, z: q.z + 70 }, 900); c.go(R.nb, { x: q.x, y: q.y, z: q.z + 52 }, 900); await c.wait(1000); c.go(R.nb, { z: q.z }, 400); await c.wait(900); } },
+      { l: "Capacità del disco", cap: "Sull'Hard Disk la capacità cresce allo stesso modo: più spazio significa più file (tesseratti) conservabili.", f: async (c, R) => {
+        await c.cam({ x: HX, y: -40, z: 0, yaw: 0, pitch: 50, dist: 380 }, 1500); c.go(R.hd.lid, { y: -90 }, 500);
+        const tiers = [["128 GB", 3], ["256 GB", 5], ["512 GB", 8], ["1 TB", 12], ["2 TB", 18]]; let n = 0;
+        for (const [nm, tot] of tiers) {
+          R.cap.firstChild.firstChild.textContent = "Capacità: " + nm;
+          for (; n < tot; n++) { const t = tess(52, { badge: CAT[CATK[n % 5]].g }); const p = sector(n % 12, 22 + (n % 3) * 14); c.add(t, { x: HX + p.x * 1.5, y: -62 - Math.floor(n / 12) * 8, z: p.z * 1.5, s: 0.02 }); c.go(t, { s: 1 }, 350); await c.wait(160); }
+          await c.wait(500);
+        }
+        await c.wait(700); } },
+    ],
+  },
+];
+
+/* ===================== MOCKUP — percorso RAM (metafora: il bancone della cucina) ===================== */
+const MX = 1650; /* modulo RAM */
+const CAM_K = { x: 0, y: -50, z: -40, yaw: 0, pitch: 38, dist: 400 };
+const APP10 = [...APPS, { k: "fot", n: "Foto", g: "▣" }, { k: "map", n: "Mappe", g: "⌖" }, { k: "cal", n: "Agenda", g: "▦" }, { k: "not", n: "Note", g: "✎" }, { k: "doc", n: "Testi", g: "▤" }];
+const itemPos = (it) => ({ x: it.slot[0], y: -61 - (it.slot[2] || 0), z: -30 + it.slot[1] });
+function kitchenItems(c, R, placed) {
+  R.items = ITEMS.map((it) => {
+    const e = it.mk(); R.k.append(e); e.it = it;
+    if (placed) put(e, itemPos(it)); else put(e, { x: it.slot[0], y: -72, z: -150, s: 0.02 });
+    return e;
+  });
+}
+async function enterItem(c, e) {
+  const p = itemPos(e.it);
+  put(e, { x: p.x, y: -72, z: -150, s: 0.02, ry: 0, rz: 0 });
+  c.go(e, { s: 1 }, 1);
+  switch (e.it.enter) {
+    case "roll": await c.mv(e, { y: -64, z: -80 }, 400); await c.mv(e, { x: p.x, y: p.y, z: p.z, ry: 540 }, 800, "ease-out"); break;
+    case "drop": await c.mv(e, { x: p.x, y: -190, z: p.z }, 420, "ease-out"); await c.mv(e, { y: p.y }, 380, "ease-in"); break;
+    case "swing": put(e, { rz: 80, x: p.x, y: -110, z: p.z - 20 }); await c.mv(e, { y: p.y, z: p.z, rz: 0 }, 800, "ease-out"); break;
+    case "slide": put(e, { x: p.x + 200, y: p.y, z: p.z }); await c.mv(e, { x: p.x }, 700, "ease-out"); break;
+    default: await c.mv(e, { x: (p.x + 0) / 2, y: -140, z: -100 }, 380, "ease-out"); await c.mv(e, { x: p.x, y: p.y, z: p.z }, 380, "ease-in");
+  }
+}
+function ramRoom(c, R, o = {}) {
+  R.room = room(c, { x: RX }); setScreen(R.room, o.screen || scrDesk(true));
+  R.mfloor = at(group([plane(380, 320, "var(--m-side)", -0.4)]), MX, 0, 0); c.add(R.mfloor);
+  R.ram = ram3d(); at(R.ram, MX, 0, 0, { s: 1.8 }); c.add(R.ram);
+}
+function tileIn(c, R, panel, idx, a, ms = 380) {
+  const p = cellPos(panel, idx);
+  const t = sprite(el("div", "", []), true); const box = el("span", "lbl sm", [txt(a.g + " " + a.n)]); t._i.append(box);
+  const ts = tess(46); t._i.append(ts._i.firstChild);
+  c.add(t, { x: MX + p.x, y: -120 + p.y - 120, z: 60, s: 0.02 }); c.go(t, { y: -120 + p.y + 0, s: 1 }, ms);
+  panel.cells[idx].style.borderStyle = "solid"; panel.cells[idx].style.borderColor = "var(--m-gold)";
+  return t;
+}
+STEPS.ram = [
+  {
+    title: "Il bancone si riempie",
+    expl: [
+      "Mentre cucina, il cuoco tiene sul bancone ciò che sta usando: olio, sale, padelle, utensili. Non li rimette nella credenza dopo ogni uso, perché averli a portata di mano rende il lavoro più rapido.",
+      "La RAM (Random Access Memory, memoria ad accesso casuale) funziona così: contiene temporaneamente i programmi e i dati in uso in questo momento. L'accesso ai dati è molto rapido, per questo ciò che serve subito viene tenuto qui.",
+    ],
+    note: null,
+    legend: [["Bancone", "RAM"], ["Oggetti sul bancone", "Programmi e dati in uso"], ["Slot del modulo", "Posti per le applicazioni"]],
+    build(c) {
+      c.S.setCam(CAM_K); const R = {}; R.k = kitchenShell(c, {}); R.cook = at(cook(1.8), 0, 0, -50); R.k.append(R.cook);
+      kitchenItems(c, R, false); ramRoom(c, R); R.panel = null; return R;
+    },
+    beats: [
+      { l: "Bancone vuoto", cap: "Un bancone completamente vuoto: il cuoco sta per preparare una pietanza.", f: async (c) => { c.lg(0); await c.wait(1600); } },
+      { l: "Prende gli strumenti", cap: "Preleva dalla credenza ciò che gli serve e lo dispone sul bancone, un oggetto alla volta.", f: async (c, R) => {
+        c.lg(1); for (const e of R.items) { await enterItem(c, e); await c.wait(120); } } },
+      { l: "A portata di mano", cap: "Ciò che usa spesso resta a portata di mano invece di essere riposto ogni volta.", f: async (c, R) => {
+        await c.mv(R.cook, { ry: 25 }, 300); await c.mv(R.cook, { ry: -25 }, 500); await c.mv(R.cook, { ry: 0 }, 300); await c.wait(900); } },
+      { l: "Il bancone diventa RAM", cap: "Il bancone diventa un modulo RAM: ogni slot è lo spazio occupato da un programma in uso.", f: async (c, R) => {
+        c.go(R.k, { s: 0.02 }, 1100, "ease-in"); await c.wait(1100); R.k.style.display = "none";
+        await c.flash(250); c.S.setCam({ x: MX, y: -30, z: 0, yaw: 0, pitch: 34, dist: 500 }); c.unflash(); await c.wait(900);
+        await c.cam({ x: MX, y: -90, z: 20, yaw: 0, pitch: 14, dist: 260 }, 1400);
+        R.panel = ramPanel(5, 2, { cw: 92, ch: 64 }); const pw = group([R.panel]); c.add(pw, { x: MX, y: -120, z: 40, s: 0.02 }); R.pw = pw; c.go(pw, { s: 1 }, 700); c.lg(2); await c.wait(900); } },
+      { l: "Applicazioni negli slot", cap: "Ogni applicazione in uso occupa una parte della RAM: musica, video, gioco, messaggi, browser.", f: async (c, R) => {
+        R.tiles = []; c.go(R.ram, { y: 80 }, 1); for (let i = 0; i < 5; i++) { R.tiles.push(tileIn(c, R, R.panel, i, APPS[i])); await c.wait(550); } await c.wait(500); } },
+      { l: "Dati delle applicazioni", cap: "I tesseratti sono i dati di ogni applicazione, tenuti subito a disposizione.", f: async (c, R) => { R.tiles.forEach((t) => c.go(t, { s: 1.12 }, 350)); await c.wait(500); R.tiles.forEach((t) => c.go(t, { s: 1 }, 350)); await c.wait(1100); } },
+    ],
+  },
+  {
+    title: "Il bancone non è infinito",
+    expl: [
+      "Il bancone ha uno spazio limitato. Quando il cuoco deve appoggiare una nuova padella e non c'è posto, deve spostare qualcosa che potrebbe servirgli di nuovo.",
+      "Anche la RAM ha una capacità limitata. Quando è piena, il sistema operativo deve liberare spazio per i nuovi dati, spostando o rimuovendo quelli usati meno di recente. Questa gestione richiede tempo e può rallentare il computer.",
+    ],
+    note: "Non è automatico né inevitabile che un'applicazione venga chiusa: il sistema operativo sceglie come liberare spazio, ad esempio spostando dati usati meno di recente.",
+    legend: [["Bancone pieno", "Slot tutti occupati"], ["Oggetto spostato", "Dati rimossi per fare spazio"], ["Lavoro più lento", "Possibile rallentamento"]],
+    build(c) {
+      c.S.setCam(CAM_K); const R = {}; R.k = kitchenShell(c, {}); R.cook = at(cook(1.8), 0, 0, -50); R.k.append(R.cook);
+      kitchenItems(c, R, true);
+      R.np = at(box(32, 5, 32, { c: PAL.ver }), 150, -88, 10); R.np.append(at(box(26, 3, 5, { c: "#2a2f3a" }), 28, -1, 0)); R.k.append(R.np);
+      ramRoom(c, R); R.panel = ramPanel(5, 2, { cw: 92, ch: 64 }); R.pw = group([R.panel]); c.add(R.pw, { x: MX, y: -120, z: 40 }); c.go(R.ram, { y: 80 }, 1);
+      R.tiles = APP10.map((a, i) => { const t = tileIn(c, R, R.panel, i, a, 1); return t; });
+      return R;
+    },
+    beats: [
+      { l: "Bancone pieno", cap: "Il bancone è completamente occupato e il cuoco ha in mano una nuova padella.", f: async (c) => { c.lg(0); await c.wait(1600); } },
+      { l: "Non c'è posto", cap: "Cerca di posarla ma non c'è spazio: deve spostare qualcosa che potrebbe servirgli ancora.", f: async (c, R) => {
+        for (let i = 0; i < 2; i++) { await c.mv(R.np, { x: 40, y: -110 }, 300); await c.mv(R.np, { x: 70 }, 300); } await c.mv(R.np, { x: 150, y: -88 }, 300);
+        const m = R.items.find((e) => e.it.id === "mestolo"); R.m = m; c.lg(1);
+        await c.mv(m, { x: 130, y: -120, z: -150 }, 800); } },
+      { l: "Posa la padella", cap: "Con lo spazio liberato può posare la padella; se gli servirà di nuovo il mestolo, dovrà recuperarlo.", f: async (c, R) => {
+        c.go(R.m, { y: -72, s: 0.02 }, 500); await c.mv(R.np, { x: 20, y: -63, z: -14 }, 900); await c.wait(500); } },
+      { l: "Slot tutti occupati", cap: "Tutti gli slot sono occupati e sta per arrivare una nuova applicazione.", f: async (c, R) => {
+        await c.flash(250); c.S.setCam({ x: MX, y: -100, z: 20, yaw: 0, pitch: 14, dist: 260 }); c.unflash();
+        R.nt = sprite(el("span", "lbl hi", [txt("Nuova app: Editor foto")])); c.add(R.nt, { x: MX, y: -290, z: 40 }); await c.wait(1500); } },
+      { l: "Il sistema fa spazio", cap: "Il sistema operativo deve recuperare spazio: sceglie quali dati spostare o liberare, in genere quelli usati meno di recente.", f: async (c, R) => {
+        c.lg(1); const v = R.tiles[2]; c.go(v, { y: v._s.y - 10 }, 300); R.panel.cells[2].style.borderColor = PAL.ros;
+        R.ex = label("Usato meno di recente", "sm"); c.add(R.ex, { x: MX + cellPos(R.panel, 2).x, y: -250, z: 50 }); await c.wait(1400); } },
+      { l: "Dati sostituiti", cap: "I dati rimossi lasciano il modulo e quelli nuovi prendono il loro posto: nel frattempo il computer può rallentare.", f: async (c, R) => {
+        const v = R.tiles[2]; c.go(v, { y: -330, s: 0.02 }, 900); await c.wait(900); R.ex.remove(); c.lg(2);
+        const p = cellPos(R.panel, 2); c.go(R.nt, { x: MX + p.x, y: -120 + p.y, z: 50 }, 900); await c.wait(1000);
+        const slow = label("⏳ Il computer può rallentare"); c.add(slow, { x: MX, y: -92, z: 60 }); await c.wait(1400); } },
+    ],
+  },
+  {
+    title: "Aumentare lo spazio disponibile",
+    expl: [
+      "Con un secondo bancone il cuoco ha più superficie di lavoro e può tenere a portata di mano più cose senza spostarne altre.",
+      "Con più RAM il computer può mantenere disponibili più programmi e più dati contemporaneamente. La capacità si misura in gigabyte (GB), ad esempio 4, 8, 16 o 32 GB: più memoria riduce la necessità di liberare spazio.",
+    ],
+    note: "L'indicatore di capacità è schematico: non ogni gigabyte corrisponde a uno slot fisico.",
+    legend: [["Secondo bancone", "Più RAM"], ["Più oggetti a portata di mano", "Più programmi e dati disponibili"]],
+    build(c) {
+      c.S.setCam(CAM_K); const R = {}; R.k = kitchenShell(c, {}); R.cook = at(cook(1.8), 0, 0, -50); R.k.append(R.cook);
+      kitchenItems(c, R, true); R.b2 = at(box(300, 56, 80, { c: "var(--m-wood2)" }), 310, 0, -30, { s: 0.02 }); R.t2 = at(box(306, 5, 86, { c: "var(--m-wood)" }), 310, -56, -30, { s: 0.02 }); R.k.append(R.b2, R.t2);
+      R.more = [["ciotola", 270, 8, "var(--m-white)", 24, 9], ["ciotolaB", 340, 10, PAL.inf, 24, 9], ["mattarello", 300, 20, "var(--m-wood)", 40, 6], ["scatola", 380, 0, PAL.amb, 20, 14]].map(([id, x, z, col, w, h]) => { const e = box(w, h, w > 30 ? 8 : w, { c: col }); R.k.append(e); put(e, { x, y: -150, z: -30 + z, s: 0.02 }); e.fin = { x, y: -61, z: -30 + z }; return e; });
+      ramRoom(c, R); R.mfloor.style.display = "";
+      return R;
+    },
+    beats: [
+      { l: "Secondo bancone", cap: "Il cuoco aggiunge un secondo bancone: la superficie di lavoro raddoppia.", f: async (c, R) => {
+        c.lg(0); await c.cam({ ...CAM_K, x: 150, dist: 520 }, 1000); c.go(R.b2, { s: 1 }, 900); c.go(R.t2, { s: 1 }, 900); await c.wait(1100); } },
+      { l: "Più cose a disposizione", cap: "Può disporre nuovi utensili, ingredienti e contenitori: lavorare diventa più comodo.", f: async (c, R) => {
+        c.lg(1); for (const e of R.more) { c.go(e, { s: 1 }, 1); await c.mv(e, { ...e.fin }, 600, "ease-in"); await c.wait(120); } await c.wait(600); } },
+      ...[["2 GB", 2, 2, "2 GB: pochi programmi possono restare disponibili insieme."], ["4 GB", 3, 2, "4 GB: lo spazio raddoppia, qualche programma in più."], ["8 GB", 4, 2, "8 GB: più programmi e più dati in uso contemporaneamente."], ["16 GB", 4, 3, "16 GB: adatto a molte applicazioni aperte insieme."], ["32 GB", 6, 3, "32 GB: ancora più spazio per programmi e dati voluminosi."], ["64 GB", 8, 3, "64 GB: moltissimi programmi e dati disponibili nello stesso momento."]].map(([nm, cols, rows, cap], j) => ({
+        l: nm, cap, f: async (c, R) => {
+          if (j === 0) { R.k.style.display = "none"; await c.flash(250); c.S.setCam({ x: MX, y: -100, z: 20, yaw: 0, pitch: 14, dist: 260 }); c.unflash(); c.go(R.ram, { y: 80 }, 1); R.lab = label(""); c.add(R.lab, { x: MX, y: -60, z: 60 }); }
+          if (R.pw) R.pw.remove(); R.tl && R.tl.forEach((t) => t.remove());
+          const p = ramPanel(cols, rows, { cw: 92, ch: 64 }); R.panel = p; R.pw = group([p]); c.add(R.pw, { x: MX, y: -120, z: 40 });
+          const used = Math.max(1, Math.round(cols * rows * 0.7)); R.tl = [];
+          R.lab.firstChild.firstChild.textContent = "RAM: " + nm + "  " + "█".repeat(j + 1) + "░".repeat(5 - j);
+          await c.cam({ x: MX, y: -110, z: 20, yaw: 0, pitch: 14, dist: 200 + cols * 55 }, 600);
+          for (let i = 0; i < used; i++) { R.tl.push(tileIn(c, R, p, i, APP10[i % 10], 200)); await c.wait(80); }
+          await c.wait(900);
+        },
+      })),
+    ],
+  },
+  {
+    title: "Quando il computer si spegne",
+    expl: [
+      "A fine lavoro il cuoco riordina tutto e il bancone torna vuoto: ciò che teneva a portata di mano non rimane lì.",
+      "La RAM è una memoria volatile: per conservare le informazioni ha bisogno di alimentazione elettrica. Quando il computer si spegne, i dati che conteneva vanno persi.",
+    ],
+    note: null,
+    legend: [["Bancone libero", "RAM vuota"], ["Computer spento", "Dati temporanei persi"]],
+    build(c) {
+      c.S.setCam(CAM_K); const R = {}; R.k = kitchenShell(c, {}); R.cook = at(cook(1.8), 0, 0, -50); R.k.append(R.cook); kitchenItems(c, R, true);
+      ramRoom(c, R); c.go(R.ram, { y: 80 }, 1); R.panel = ramPanel(5, 2, { cw: 92, ch: 64 }); R.pw = group([R.panel]); c.add(R.pw, { x: MX, y: -120, z: 40 });
+      R.tiles = APP10.map((a, i) => tileIn(c, R, R.panel, i, a, 1)); return R;
+    },
+    beats: [
+      { l: "Riordina", cap: "Il cuoco finisce e comincia a riporre ogni cosa.", f: async (c, R) => {
+        c.lg(0); for (const e of R.items.slice(0, 6)) { await c.mv(e, { y: -72, z: -150 }, 350); c.go(e, { s: 0.02 }, 100); } } },
+      { l: "Bancone vuoto", cap: "Alla fine il bancone è completamente vuoto.", f: async (c, R) => { for (const e of R.items.slice(6)) { await c.mv(e, { y: -72, z: -150 }, 300); c.go(e, { s: 0.02 }, 100); } await c.wait(900); } },
+      { l: "Computer acceso", cap: "Mentre il computer è acceso, ogni slot contiene i dati in uso.", f: async (c, R) => {
+        R.k.style.display = "none"; await c.flash(250); c.S.setCam({ x: MX, y: -100, z: 20, yaw: 0, pitch: 14, dist: 260 }); c.unflash(); await c.wait(1300); } },
+      { l: "Si spegne", cap: "Il computer si spegne: la RAM non è più alimentata.", f: async (c, R) => {
+        c.lg(1); const l = label("Alimentazione: SPENTO", "hi"); c.add(l, { x: MX, y: -60, z: 60 }); R.pl = l; await c.wait(1100); } },
+      { l: "Slot che si svuotano", cap: "Gli slot si svuotano: i dati temporanei scompaiono.", f: async (c, R) => {
+        for (let i = 9; i >= 0; i--) { c.go(R.tiles[i], { s: 0.02 }, 400); R.panel.cells[i].style.borderStyle = "dashed"; R.panel.cells[i].style.borderColor = "#5d6b83"; await c.wait(280); } } },
+      { l: "RAM vuota", cap: "La RAM è completamente vuota: è una memoria volatile.", f: async (c, R) => { await c.wait(1600); } },
+    ],
+  },
+];
+
+/* ===================== MOCKUP — percorso ROM (metafora: la centralina) ===================== */
+const CAM_CAR = { x: 20, y: -60, z: 0, yaw: -28, pitch: 24, dist: 420 };
+function instrPanel(rows = 6) {
+  const p = wallp(150, rows * 18 + 10, "#0f1620"); p.style.display = "grid"; p.style.gap = "4px"; p.style.padding = "5px"; p.style.alignContent = "center"; p.style.boxShadow = "0 0 0 3px var(--m-gold)"; p.style.borderRadius = "6px";
+  p.rows = []; for (let i = 0; i < rows; i++) { const r = el("div"); r.style.cssText = "height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,#33415b 0 14px,#1d2740 14px 18px);opacity:.5;transition:all .4s"; p.append(r); p.rows.push(r); }
+  return p;
+}
+STEPS.rom = [
+  {
+    title: "Le istruzioni sono già presenti",
+    expl: [
+      "Un'automobile moderna ha una centralina elettronica con istruzioni già scritte: appena arriva la corrente sa cosa fare per avviarsi, senza che nessuno gliele insegni di nuovo.",
+      "Anche un computer ha bisogno di istruzioni di base per partire: sono memorizzate dentro il dispositivo prima ancora che venga acceso.",
+    ],
+    note: null,
+    legend: [["Centralina", "Contiene le istruzioni fondamentali"], ["Sequenza di istruzioni", "Eseguite a ogni accensione"]],
+    build(c) {
+      c.S.setCam(CAM_CAR); const g = c.add(group()); const R = { g };
+      g.append(plane(1200, 900, "var(--m-ground)", 0), plane(700, 170, "var(--m-road)", -0.6));
+      R.car = bigCar(); at(R.car, 0, 0, 0); g.append(R.car);
+      R.car.lights = []; R.ecu = ecu3d(); at(R.ecu, 40, -112, 0); g.append(R.ecu);
+      R.pan = instrPanel(6); at(R.pan, 40, -112 + 60, 0, { ry: 0 }); const pw = group([R.pan]); at(pw, 40, -150, 40); g.append(pw);
+      R.ecu.classList.add("ghost"); R.lab = label("Centralina", ""); at(R.lab, 40, -140, 0); g.append(R.lab);
+      return R;
+    },
+    beats: [
+      { l: "Auto spenta", cap: "L'automobile è spenta: la centralina contiene già le sue istruzioni.", f: async (c, R) => { c.lg(0); await c.wait(1800); } },
+      { l: "Arriva la corrente", cap: "Arriva l'alimentazione: la centralina si attiva.", f: async (c, R) => {
+        R.ecu.classList.remove("ghost"); R.ecu.classList.add("glow"); c.ring(R.g); R.car.classList.add("pulse"); await c.wait(1400); R.car.classList.remove("pulse"); } },
+      { l: "Esegue le istruzioni", cap: "La centralina esegue le istruzioni che ha già, una dopo l'altra, nell'ordine previsto.", f: async (c, R) => {
+        c.lg(1); for (const r of R.pan.rows) { r.style.opacity = 1; r.style.background = "repeating-linear-gradient(90deg," + PAL.amb + " 0 14px,#1d2740 14px 18px)"; await c.wait(550); } } },
+      { l: "Stesse procedure", cap: "A ogni accensione le procedure fondamentali sono le stesse: la macchina non deve impararle di nuovo.", f: async (c, R) => { R.car.classList.add("pulse"); await c.wait(2000); R.car.classList.remove("pulse"); } },
+    ],
+  },
+  {
+    title: "La centralina diventa ROM",
+    expl: [
+      "La ROM (Read-Only Memory, memoria di sola lettura) è una memoria non volatile: conserva le informazioni anche senza alimentazione. Contiene il firmware, cioè le istruzioni fondamentali per avviare un dispositivo.",
+      "Nei computer moderni il firmware (BIOS o UEFI) è in genere memorizzato in una memoria Flash, che può essere aggiornata con procedure speciali.",
+    ],
+    note: "Il termine ROM indica storicamente memorie scritte in fabbrica; oggi il firmware risiede in genere in memorie Flash, aggiornabili con procedure speciali.",
+    legend: [["Centralina", "Chip di memoria (ROM / Flash)"], ["Istruzioni", "Firmware"], ["Memoria non volatile", "Informazioni conservate senza corrente"]],
+    build(c) {
+      c.S.setCam({ x: 0, y: -40, z: 0, yaw: -20, pitch: 38, dist: 420 }); const g = c.add(group()); const R = { g };
+      g.append(plane(900, 700, "var(--m-ground)", 0));
+      R.ecu = at(ecu3d(), 0, -4, 0, { s: 1.6 }); g.append(R.ecu);
+      R.rom = rom3d(); at(R.rom, 0, 0, 0, { s: 0.02 }); g.append(R.rom);
+      R.pan = instrPanel(6); R.pw = group([R.pan]); at(R.pw, 0, -130, 60, { s: 0.02 }); g.append(R.pw);
+      return R;
+    },
+    beats: [
+      { l: "La centralina", cap: "La centralina contiene le istruzioni fondamentali dell'auto.", f: async (c, R) => { c.lg(0); await c.wait(1600); } },
+      { l: "Diventa chip", cap: "Diventa un chip di memoria: le istruzioni al suo interno sono dati.", f: async (c, R) => {
+        c.go(R.ecu, { s: 0.02 }, 1100, "ease-in"); c.go(R.rom, { s: 1.6 }, 1100); c.ring(R.g); await c.wait(1300); } },
+      { l: "Dentro il chip", cap: "Dentro il chip le informazioni sono memorizzate in celle: qui sono rappresentate dai tesseratti.", f: async (c, R) => {
+        c.lg(1); await c.cam({ x: 0, y: -50, z: 20, yaw: 0, pitch: 34, dist: 260 }, 1400);
+        R.pan.remove(); const gp = wallp(230, 110, "#0f1620"); gp.style.boxShadow = "0 0 0 3px var(--m-gold)"; gp.style.borderRadius = "6px"; R.pw.replaceChildren(gp); put(R.pw, { y: -130, z: 60, s: 1 });
+        R.ts = []; for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) { const t = tess(52); c.add(t, { x: -88 + k * 35, y: -130 - 30 + r * 38, z: 62, s: 0.02 }); c.go(t, { s: 1 }, 300); R.ts.push(t); await c.wait(70); }
+        await c.wait(900); } },
+      { l: "Senza corrente", cap: "Anche senza alimentazione le informazioni restano: la ROM è non volatile.", f: async (c, R) => {
+        c.lg(2); const l = label("Alimentazione: SPENTA", "hi"); c.add(l, { x: 0, y: -210, z: 70 }); R.ts.forEach((t) => c.go(t, { s: 1.15 }, 400)); R.rom.chip.classList.add("glow"); await c.wait(1800); } },
+    ],
+  },
+  {
+    title: "Le istruzioni permettono l'avvio",
+    expl: [
+      "All'accensione parte una sequenza già prevista: il firmware inizializza le funzionalità fondamentali, esegue un controllo di base (autotest, POST) e verifica che si possa proseguire.",
+      "Se i controlli hanno esito positivo, il firmware avvia il sistema operativo. Le istruzioni iniziali sono sempre quelle conservate nel firmware.",
+    ],
+    note: null,
+    legend: [["1 · Alimentazione", "Il computer riceve corrente"], ["2 · Avvio del firmware", "Parte la sequenza di istruzioni"], ["3 · Controllo e inizializzazione", "Funzionalità fondamentali"], ["4 · Verifica", "Condizioni per proseguire"], ["5 · Sistema operativo", "Il computer è pronto"]],
+    build: (c) => romBoot(c),
+    beats: [
+      { l: "Computer spento", cap: "Il computer è spento: le istruzioni sono conservate ma non in esecuzione.", f: async (c) => { await c.wait(1600); } },
+      ...bootBeats(),
+    ],
+  },
+  {
+    title: "Spegnimento e nuova accensione",
+    expl: [
+      "La ROM è non volatile: le sue informazioni restano anche a computer spento, perché non dipendono dall'alimentazione.",
+      "Alla riaccensione le stesse istruzioni sono ancora presenti e la sequenza di avvio si ripete identica.",
+    ],
+    note: null,
+    legend: [["Computer spento", "Nessuna alimentazione"], ["Istruzioni ancora presenti", "Memoria non volatile"], ["Nuova accensione", "Stessa sequenza di avvio"]],
+    build: (c) => { const R = romBoot(c); setScreen(R.room, scrDesk(true)); R.seq.forEach((grp) => grp.forEach((t) => (t._t.alpha = [1, 1, 1, 1]))); return R; },
+    beats: [
+      { l: "Computer acceso", cap: "Il computer è acceso: il firmware ha già svolto il suo compito.", f: async (c) => { await c.wait(1500); } },
+      { l: "Si spegne", cap: "Si spegne il computer: nessuna alimentazione.", f: async (c, R) => { c.lg(0); setScreen(R.room, scrBase([], "#000")); R.led.style.setProperty("--c", "#444"); await c.wait(1300); } },
+      { l: "Istruzioni presenti", cap: "Il chip resta evidenziato: i tesseratti, cioè le istruzioni, sono ancora tutti al loro posto.", f: async (c, R) => {
+        c.lg(1); R.chip.classList.add("glow"); R.seq.forEach((g) => g.forEach((t) => c.go(t, { s: 1.15 }, 400))); await c.wait(1800); R.seq.forEach((g) => g.forEach((t) => c.go(t, { s: 1 }, 300))); } },
+      { l: "Riaccensione", cap: "Alla riaccensione la sequenza di avvio si ripete.", f: async (c, R) => {
+        c.lg(2); R.chip.classList.remove("glow"); R.led.style.setProperty("--c", PAL.ver); R.seq.forEach((g) => g.forEach((t) => (t._t.alpha = [0.45, 0.45, 0.45, 0.45])));
+        const s = scrBoot(); setScreen(R.room, s);
+        for (let i = 0; i < 5; i++) { R.seq[i].forEach((t) => { t._t.alpha = [1, 1, 1, 1]; c.go(t, { s: 1.2 }, 250); }); s.msg.textContent = BOOT_MSG[i]; await c.wait(650); R.seq[i].forEach((t) => c.go(t, { s: 1 }, 200)); } } },
+      { l: "Stesse istruzioni", cap: "Le stesse istruzioni sono ancora disponibili: il computer riparte.", f: async (c, R) => { setScreen(R.room, scrDesk(true)); await c.wait(1600); } },
+    ],
+  },
+];
+const BOOT_MSG = ["Alimentazione attiva", "Avvio del firmware…", "Controllo e inizializzazione…", "Verifica delle condizioni…", "Avvio del sistema operativo…"];
+function romBoot(c) {
+  c.S.setCam({ x: RX, y: -70, z: 30, yaw: 0, pitch: 24, dist: 520 });
+  const R = {}; R.room = room(c, { x: RX }); setScreen(R.room, scrBase([], "#000"));
+  const cs = at(box(60, 100, 80, { c: "var(--m-dark2)" }), RX - 215, 0, -20); c.add(cs); R.btn = at(box(10, 10, 4, { c: "#cfd5df" }), RX - 215, -80, 21); c.add(R.btn);
+  R.led = at(box(4, 4, 3, { c: "#444" }), RX - 215, -62, 21); c.add(R.led); R.led.style.setProperty("--c", "#444");
+  c.add(label("Pulsante di accensione", "sm"), { x: RX - 215, y: -105, z: 21 });
+  R.rom = rom3d(); at(R.rom, RX - 20, 0, 190, { s: 0.9 }); c.add(R.rom); R.chip = R.rom.chip;
+  c.add(label("Firmware (ROM / Flash)", "sm"), { x: RX - 20, y: -22, z: 170 });
+  R.seq = [];
+  for (let i = 0; i < 5; i++) { const gp = []; for (let k = 0; k < 2; k++) { const t = tess(54); c.add(t, { x: RX + 80 + i * 56, y: -22 + k * 0, z: 190 - k * 0 + (k ? 28 : -22) }); t._t.alpha = [0.45, 0.45, 0.45, 0.45]; gp.push(t); } R.seq.push(gp); c.add(label(String(i + 1), "sm"), { x: RX + 80 + i * 56, y: 8, z: 220 }); }
+  return R;
+}
+function bootBeats() {
+  const lbls = ["Alimentazione", "Avvio del firmware", "Controllo e inizializzazione", "Verifica delle condizioni", "Avvio del sistema operativo"];
+  const caps = ["Premendo il pulsante arriva l'alimentazione elettrica: passo 1.", "Parte il firmware: le sue istruzioni vengono eseguite in sequenza: passo 2.", "Il firmware esegue l'autotest (POST) e inizializza le funzionalità fondamentali: passo 3.", "Verifica che le funzioni essenziali siano a posto e che si possa proseguire: passo 4.", "Avvia il sistema operativo: passo 5, il computer è pronto."];
+  return lbls.map((l, i) => ({
+    l: (i + 1) + " · " + l, cap: caps[i], f: async (c, R) => {
+      c.lg(i);
+      if (i === 0) { R.led.style.setProperty("--c", PAL.ver); R.btn.classList.add("glow"); await c.wait(500); R.btn.classList.remove("glow"); R.bs = scrBoot(); setScreen(R.room, R.bs); }
+      R.bs.msg.textContent = BOOT_MSG[i];
+      R.seq[i].forEach((t) => { t._t.alpha = [1, 1, 1, 1]; c.go(t, { s: 1.25 }, 300); });
+      await c.wait(1100); R.seq[i].forEach((t) => c.go(t, { s: 1 }, 300));
+      if (i === 4) { setScreen(R.room, scrDesk(true)); await c.wait(800); }
+    },
+  }));
+}
+
+/* ===================== MOCKUP — percorso SCHEDA MADRE (metafora: la pianta della città) ===================== */
+const CAM_MB = { x: 40, y: -10, z: 20, yaw: 0, pitch: 52, dist: 430 };
+const CAM_MBZ = (x, z, d = 340) => ({ x, y: -10, z, yaw: 0, pitch: 52, dist: d });
+const YT = -22; /* quota dei tesseratti sulle piste */
+
+/** un tesseratto percorre una spezzata [[x,z],...] sopra le piste */
+async function flow(c, pts, o = {}) {
+  const t = tess(o.size || 36, o.badge ? { badge: o.badge } : {});
+  c.add(t, { x: pts[0][0], y: YT, z: pts[0][1], s: 0.02 });
+  c.go(t, { s: 1 }, 200); await c.wait(220);
+  await c.path(t, pts.slice(1).map(([x, z]) => [x, YT, z]), o.ms || 450, "ease-in-out");
+  if (o.keep) return t;
+  c.go(t, { s: 0.02 }, 250); await c.wait(260); t.remove();
+  return t;
+}
+const P = { // percorsi (x,z) sopra le piste
+  bus: [[-45, -47], [40, -47]],
+  fw: [[-100, 108], [-100, 30]],
+  hd: [[340, 125], [153, 125], [-55, 125], [-55, 30]],
+};
+const rev = (a) => a.slice().reverse();
+/** componenti già inseriti negli step precedenti */
+function mbParts(c, R, upTo) {
+  R.mb = mb3d(); c.add(R.mb);
+  if (upTo >= 2) { R.cpu = cpu3d(110); at(R.cpu, MB.cpu.x, -10, MB.cpu.z); c.add(R.cpu); }
+  if (upTo >= 3) { R.mods = MB.ram.map((p) => { const m = ramMod(); at(m, p.x, -12, p.z); c.add(m); return m; }); }
+  if (upTo >= 4) { R.fw = fwChip(); at(R.fw, MB.fw.x, -6, MB.fw.z); c.add(R.fw); }
+  return R;
+}
+const mbLabel = (c, t, x, z, y = -52, cls = "hi") => c.add(label(t, cls), { x, y, z });
+
+STEPS.mobo = [
+  {
+    title: "La pianta della città diventa scheda madre",
+    expl: [
+      "Una città ha una pianta: le strade collegano i quartieri e ogni edificio ha un posto prestabilito. Anche un computer ha bisogno di un'infrastruttura simile, per far comunicare i suoi componenti.",
+      "La scheda madre (motherboard) è la scheda elettronica principale del computer: offre a ogni componente un alloggiamento (socket, slot, connettori) e le piste di rame che li collegano tra loro.",
+    ],
+    note: "Semplificazione didattica: nella realtà le piste sono sottilissime, distribuite su più strati della scheda, e la scheda ospita anche altri circuiti (chipset, porte, alimentazione) che qui non sono mostrati.",
+    legend: [["Pianta della città", "Scheda madre"], ["Strade", "Piste di rame (bus)"], ["Posti prestabiliti per gli edifici", "Socket, slot e connettori"]],
+    build(c) {
+      c.S.setCam(CAM_MB);
+      const R = {};
+      R.mb = mb3d(); c.add(R.mb, { s: 0.02 });
+      R.city = c.add(group(), { x: 0, z: 0 });
+      R.city.append(at(plane(540, 400, "#d9d0b8", 0), 0, 0, 0));
+      const road = "#59606e";
+      R.roads = [trk(-45, -47, 40, -47, 56, road, -0.4), trk(-100, 25, -100, 110, 30, road, -0.4), trk(-55, 25, -55, 125, 24, road, -0.4), trk(-55, 125, 153, 125, 24, road, -0.4)];
+      R.plots = [[MB.cpu.x, MB.cpu.z, 118, 118, "Incrocio"], [115, -47, 170, 70, "Cucina"], [MB.fw.x, MB.fw.z, 78, 56, "Centralina"], [MB.sata.x, MB.sata.z, 44, 28, "Uscita verso il magazzino"]]
+        .map(([x, z, w, d, t]) => { const p = at(box(w, 1, d, { c: "#b9a97a" }), x, -0.2, z); const l = label(t, "sm"); at(l, x, -14, z); return [p, l]; });
+      R.city.append(...R.roads, ...R.plots.flat());
+      return R;
+    },
+    beats: [
+      { l: "La pianta", cap: "Una città ha una pianta: le strade collegano i quartieri e ogni edificio ha un posto prestabilito.", f: async (c) => { c.lg(0); await c.wait(1800); } },
+      { l: "Le strade", cap: "Senza strade gli edifici resterebbero isolati: le strade permettono di spostarsi da un quartiere all'altro.", f: async (c, R) => {
+        c.lg(1); R.roads.forEach((r) => r.classList.add("glow")); await c.wait(1700); R.roads.forEach((r) => r.classList.remove("glow")); } },
+      { l: "Diventa scheda madre", cap: "La pianta diventa la scheda madre: le strade sono le piste di rame e i posti prestabiliti sono socket e slot.", f: async (c, R) => {
+        c.lg(2); await morph(c, R.city, R.mb, 1400, R.mb); await c.wait(400); } },
+      { l: "Gli alloggiamenti", cap: "Ogni componente ha il suo alloggiamento e le sue piste: la scheda madre li tiene insieme e li fa comunicare.", f: async (c, R) => {
+        R.mb.tracks.forEach((t) => t.classList.add("glow"));
+        R.lb = [mbLabel(c, "Socket CPU", MB.cpu.x, MB.cpu.z, -44), mbLabel(c, "Slot RAM", 115, -108, -30), mbLabel(c, "Chip del firmware", MB.fw.x, MB.fw.z + 36, -24), mbLabel(c, "Connettore dischi (SATA)", MB.sata.x + 10, MB.sata.z + 30, -24)];
+        await c.wait(2200); R.mb.tracks.forEach((t) => t.classList.remove("glow")); } },
+    ],
+  },
+  {
+    title: "La CPU nel suo socket",
+    expl: [
+      "Il socket è l'alloggiamento della CPU: un telaio con una grande quantità di contatti elettrici, uno per ogni collegamento con la scheda madre.",
+      "Una volta inserita, la CPU riceve l'alimentazione e può scambiare segnali con il resto della scheda attraverso le piste che partono dal socket.",
+    ],
+    note: "Semplificazione didattica: nella realtà i contatti del socket sono centinaia; qui sono rappresentati dalle linee dorate sulla CPU.",
+    legend: [["Incrocio", "Socket della CPU"], ["Vigile", "CPU"], ["Strade che partono dall'incrocio", "Piste verso gli altri alloggiamenti"]],
+    build(c) {
+      c.S.setCam(CAM_MBZ(-40, 10, 340));
+      const R = {}; mbParts(c, R, 1);
+      R.mini = at(miniCross(), MB.cpu.x, -10, MB.cpu.z); c.add(R.mini);
+      R.cpu = cpu3d(110); at(R.cpu, MB.cpu.x, -110, MB.cpu.z, { s: 0.02 }); c.add(R.cpu);
+      return R;
+    },
+    beats: [
+      { l: "Il posto dell'incrocio", cap: "Nella pianta, l'incrocio è il punto in cui il vigile coordina tutto il traffico: sulla scheda è il socket.", f: async (c, R) => {
+        c.lg(0); R.l1 = mbLabel(c, "Socket CPU", MB.cpu.x, MB.cpu.z, -60); await c.wait(1800); } },
+      { l: "Il vigile diventa CPU", cap: "Il vigile diventa la CPU, che si inserisce nel socket: i contatti elettrici la collegano alla scheda.", f: async (c, R) => {
+        c.lg(1); R.l1.remove(); await morph(c, R.mini, R.cpu, 1000, R.cpu); c.go(R.cpu, { y: -10 }, 1100, "ease-in"); await c.wait(1300); c.ring(R.cpu); await c.wait(500); } },
+      { l: "Le piste della CPU", cap: "Dalla CPU partono le piste verso gli altri alloggiamenti: sono ancora vuoti, i dati non hanno dove andare.", f: async (c, R) => {
+        c.lg(2); R.mb.tracks.slice(0, 6).forEach((t) => t.classList.add("glow")); await c.wait(900);
+        await Promise.all([flow(c, [[-45, -47], [40, -47]], { size: 46 }), flow(c, [[-100, 30], [-100, 104]], { size: 46 })]);
+        R.mb.tracks.forEach((t) => t.classList.remove("glow")); await c.wait(300); } },
+    ],
+  },
+  {
+    title: "La RAM negli slot",
+    expl: [
+      "Gli slot RAM sono alloggiamenti lunghi e stretti, posti vicino alla CPU: i moduli di memoria si inseriscono a pressione e i contatti dorati si collegano alle piste.",
+      "La vicinanza alla CPU e le piste dedicate rendono molto rapido lo scambio di dati. Ogni slot libero permette di aggiungere un modulo e quindi di aumentare la RAM.",
+    ],
+    note: null,
+    legend: [["Cucina", "Slot RAM"], ["Bancone", "Modulo RAM"], ["Strada verso l'incrocio", "Piste tra RAM e CPU"], ["Secondo bancone", "Secondo modulo: più RAM"]],
+    build(c) {
+      c.S.setCam(CAM_MBZ(40, 0, 380));
+      const R = {}; mbParts(c, R, 2);
+      R.mini = at(miniKitchen(), 115, -6, -47, { ry: 90 }); c.add(R.mini);
+      R.mods = MB.ram.map((p, i) => { const m = ramMod(); at(m, p.x, -110, p.z, { s: 0.02 }); c.add(m); return m; });
+      return R;
+    },
+    beats: [
+      { l: "Il posto della cucina", cap: "Accanto all'incrocio c'è la cucina: il bancone tiene a portata di mano ciò che serve subito.", f: async (c, R) => {
+        c.lg(0); R.l1 = mbLabel(c, "Slot RAM", 115, -108, -30); await c.wait(1800); } },
+      { l: "Il bancone diventa RAM", cap: "Il bancone diventa un modulo RAM, che si inserisce nello slot accanto alla CPU.", f: async (c, R) => {
+        c.lg(1); R.l1.remove(); c.go(R.mini, { s: 0.02 }, 1000); c.go(R.mods[0], { s: 1 }, 1000); c.ring(R.mods[0]); await c.wait(1000); c.go(R.mods[0], { y: -12 }, 1000, "ease-in"); await c.wait(1200); c.ring(R.mods[0]); await c.wait(400); } },
+      { l: "Scambio di dati", cap: "Tra CPU e RAM corrono piste molto veloci: la CPU legge e scrive di continuo i dati dei programmi in uso.", f: async (c, R) => {
+        c.lg(2); R.mb.bus.forEach((t) => t.classList.add("glow"));
+        await Promise.all([flow(c, [[-45, -70], [40, -70]], { size: 46, badge: "▶" }), flow(c, [[40, -25], [-45, -25]], { size: 46, badge: "♪" })]);
+        await c.wait(300); R.mb.bus.forEach((t) => t.classList.remove("glow")); } },
+      { l: "Un secondo modulo", cap: "Gli slot sono più d'uno: inserendo un altro modulo la capacità della RAM aumenta.", f: async (c, R) => {
+        c.lg(3); c.go(R.mods[1], { s: 1 }, 400); await c.mv(R.mods[1], { y: -12 }, 1100, "ease-in"); c.ring(R.mods[1]); await c.wait(900); } },
+    ],
+  },
+  {
+    title: "Il firmware sulla scheda",
+    expl: [
+      "Il firmware è l'insieme di istruzioni di base che servono ad avviare il computer. È memorizzato in un chip (ROM / Flash) montato sulla scheda madre, che mantiene i dati anche senza corrente.",
+      "All'accensione la CPU legge da questo chip le prime istruzioni da eseguire: da lì comincia l'avvio del computer.",
+    ],
+    note: "Semplificazione didattica: il chip del firmware è collegato alla CPU tramite i circuiti della scheda madre; qui il collegamento è mostrato come una pista diretta.",
+    legend: [["Centralina", "Chip del firmware (ROM / Flash)"], ["Istruzioni già scritte", "Firmware"], ["Strada verso l'incrocio", "Piste tra firmware e CPU"]],
+    build(c) {
+      c.S.setCam(CAM_MBZ(-70, 70, 330));
+      const R = {}; mbParts(c, R, 3);
+      R.mini = at(ecu3d(), MB.fw.x, -6, MB.fw.z); c.add(R.mini);
+      R.fw = fwChip(); at(R.fw, MB.fw.x, -90, MB.fw.z, { s: 0.02 }); c.add(R.fw);
+      return R;
+    },
+    beats: [
+      { l: "La centralina", cap: "Nella città c'è un edificio che conserva le istruzioni già scritte, pronte a ogni accensione: la centralina.", f: async (c, R) => {
+        c.lg(0); R.l1 = mbLabel(c, "Posto del firmware", MB.fw.x, MB.fw.z + 40, -30); await c.wait(1800); } },
+      { l: "Diventa chip del firmware", cap: "La centralina diventa il chip del firmware: è fissato alla scheda madre e conserva le istruzioni anche senza corrente.", f: async (c, R) => {
+        c.lg(1); R.l1.remove(); await morph(c, R.mini, R.fw, 1000, R.fw); c.go(R.fw, { y: -6 }, 900, "ease-in"); await c.wait(1100); c.ring(R.fw); await c.wait(500); } },
+      { l: "Le prime istruzioni", cap: "All'accensione la CPU legge dal chip le prime istruzioni: da qui comincia l'avvio del computer.", f: async (c, R) => {
+        c.lg(2); R.mb.tfw.forEach((t) => t.classList.add("glow")); await c.wait(500);
+        await flow(c, P.fw, { size: 46, badge: "▤" }); R.cpu.cores.forEach((cc) => coreOn(c, cc, true)); c.ring(R.cpu); await c.wait(1400);
+        R.cpu.cores.forEach((cc) => coreOn(c, cc, false)); R.mb.tfw.forEach((t) => t.classList.remove("glow")); } },
+    ],
+  },
+  {
+    title: "L'Hard Disk si collega alla scheda",
+    expl: [
+      "L'Hard Disk è grande e non si inserisce in uno slot: è fissato nel case e collegato con un cavo dati a un connettore della scheda madre (SATA).",
+      "I dati dal disco raggiungono il resto del computer passando per le piste della scheda madre: la scheda è il punto d'incontro di tutti i componenti.",
+    ],
+    note: "Semplificazione didattica: nella realtà i dati passano anche per circuiti di controllo della scheda madre (chipset); qui le piste sono mostrate in modo schematico.",
+    legend: [["Magazzino", "Hard Disk"], ["Strada verso il magazzino", "Cavo dati e connettore"], ["Pianta della città completa", "Scheda madre con tutti i componenti"]],
+    build(c) {
+      c.S.setCam(CAM_MBZ(150, 40, 560));
+      const R = {}; mbParts(c, R, 4);
+      R.mat = at(plane(220, 180, "var(--m-side)", -0.4), MB.hd.x, 0, MB.hd.z); c.add(R.mat);
+      R.mini = at(miniWh(), MB.hd.x, 0, MB.hd.z + 20, { s: 1.5 }); c.add(R.mini);
+      R.hd = hdd3d(); at(R.hd, MB.hd.x, 0, MB.hd.z, { s: 0.02 }); c.add(R.hd);
+      R.cable = []; for (let i = 0; i < 7; i++) { const x = 160 + i * 28; const s = trk(x, 125, x + 28, 125, 5, "#d94a4a", -8); put(s, { s: 0.02 }); c.add(s); R.cable.push(s); }
+      return R;
+    },
+    beats: [
+      { l: "Il posto del magazzino", cap: "Il magazzino è un edificio grande: sta fuori dall'area dei servizi, collegato alla città da una strada.", f: async (c, R) => {
+        c.lg(0); R.l1 = mbLabel(c, "Connettore SATA", MB.sata.x, MB.sata.z + 26, -26); await c.wait(1800); } },
+      { l: "Il magazzino diventa Hard Disk", cap: "Il magazzino diventa un Hard Disk: un componente separato dalla scheda madre.", f: async (c, R) => {
+        c.lg(1); await morph(c, R.mini, R.hd, 1200, R.hd); await c.wait(500); } },
+      { l: "Il cavo dati", cap: "Un cavo dati collega il disco al connettore della scheda madre: il disco non si inserisce in uno slot.", f: async (c, R) => {
+        c.lg(1); R.l1.remove(); for (const s of R.cable) { c.go(s, { s: 1 }, 150); await c.wait(160); } c.ring(R.mb.sata); await c.wait(800); } },
+      { l: "Tutto collegato", cap: "La scheda madre è il punto d'incontro: i dati viaggiano lungo le sue piste tra CPU, RAM, firmware e disco.", f: async (c, R) => {
+        c.lg(2); await c.cam(CAM_MBZ(120, 30, 600), 1000);
+        await Promise.all([flow(c, [[340, 125], [153, 125], [-55, 125], [-55, 30]], { size: 46, badge: "▣", ms: 380 }), flow(c, [[-45, -70], [40, -70]], { size: 44, badge: "♪", ms: 380 }), flow(c, [[40, -25], [-45, -25]], { size: 44, badge: "▶", ms: 380 }), flow(c, P.fw, { size: 44, badge: "▤", ms: 380 })]);
+        R.keep = [await flow(c, [[-45, -47], [10, -47]], { size: 44, keep: true }), await flow(c, [[-55, 80], [-55, 100]], { size: 44, keep: true })]; await c.wait(900); } },
+    ],
+  },
+];
+
+/* ===================== MOCKUP — guscio: home, percorsi, controlli ===================== */
+const SELS = [
+  { id: "cpu", name: "CPU", met: "Il vigile all'incrocio", model: () => cpu3d(70) },
+  { id: "hdd", name: "HARD DISK", met: "Il magazzino", model: () => { const h = hdd3d(); put(h, { s: 0.55 }); return h; } },
+  { id: "ram", name: "RAM", met: "Il bancone della cucina", model: () => { const r = ram3d(); put(r, { s: 0.8, y: 20 }); return r; } },
+  { id: "rom", name: "ROM", met: "Il manuale delle istruzioni incorporate in una centralina", model: () => { const r = rom3d(); put(r, { s: 0.8 }); return r; } },  { id: "mobo", name: "SCHEDA MADRE", met: "La pianta della città", sum: true, model: () => { const m = mb3d(); const c = cpu3d(110); at(c, MB.cpu.x, -10, MB.cpu.z); const r = ramMod(); at(r, MB.ram[0].x, -12, MB.ram[0].z); const f = fwChip(); at(f, MB.fw.x, -6, MB.fw.z); m.append(c, r, f); put(m, { s: 0.25, y: -30 }); return m; } },
+];
+const FORBID = {
+  cpu: /hard\s?disk|\bdisco\b|\bram\b|\brom\b|firmware|archiviazione|magazzin|centralina|bancone|cuoc|cucina|scheda madre/i,
+  hdd: /\bcpu\b|processore|\bcore\b|\bram\b|\brom\b|firmware|vigile|centralina|bancone|cuoc|cucina|ricett|scheda madre/i,
+  ram: /\bcpu\b|processore|\bcore\b|hard\s?disk|\bdisco\b|archiviazione|\brom\b|firmware|magazzin|centralina|vigile|scheda madre/i,
+  rom: /\bcpu\b|processore|\bcore\b|\bram\b|hard\s?disk|\bdisco\b|archiviazione|vigile|magazzin|bancone|cuoc|cucina|scheda madre/i,
+};
+const $ = (s, r = document) => r.querySelector(s);
+const store = (() => { try { sessionStorage.setItem("t", "1"); return sessionStorage; } catch { return null; } })();
+const STATE = {};
+SELS.forEach((s) => {
+  let v = null; try { v = JSON.parse(store && store.getItem("mk-" + s.id)); } catch {}
+  STATE[s.id] = v || { done: [], cur: 0 };
+});
+const save = () => SELS.forEach((s) => { try { store && store.setItem("mk-" + s.id, JSON.stringify(STATE[s.id])); } catch {} });
+let REVIEW = false, SEL = null, STAGE = null, RUN = null, PLAYING = false, CURBEAT = -1, UIREF = {};
+
+function renderHome() {
+  const home = $("#home"); home.replaceChildren();
+  const cards = el("div", "mk-cards");
+  SELS.forEach((s) => {
+    const st = STATE[s.id], n = STEPS[s.id].length;
+    const vis = el("div", "mk-card__vis"); const w = el("div", "mk-world"); vis.append(w);
+    const m = s.model(); const tw = group([m], "turn"); w.style.transform = "scale(1.7) translateZ(-60px) rotateX(-28deg)"; w.append(tw); w.style.setProperty("--yaw", 0); w.style.setProperty("--pitch", 0);
+    const dots = el("span", "mk-dots"); for (let i = 0; i < n; i++) dots.append(el("i", st.done.includes(i) ? "on" : ""));
+    const b = el("button", "mk-card" + (s.sum ? " mk-card--sum" : ""), [vis, el("div", "mk-card__n", [txt(s.name)]), el("div", "mk-card__m", [txt("Metafora: " + s.met)]),
+      el("div", "mk-card__p", [dots, el("span", "", [txt(st.done.length + " di " + n + " step completati")])])], { type: "button", "aria-label": `${s.name}. Metafora: ${s.met}. ${st.done.length} step completati su ${n}.` });
+    b.onclick = () => (location.hash = "#" + s.id);
+    cards.append(b);
+  });
+  home.append(el("h1", "mk-title", [txt("COMPONENTI INTERNI")]), el("p", "mk-lead", [txt("Scegli un componente: ogni percorso è autonomo e puoi aprirli in qualsiasi ordine. La scheda madre riunisce i componenti visti negli altri percorsi.")]), cards);
+}
+
+function buildPath() {
+  const p = $("#path"); p.replaceChildren();
+  const back = el("button", "mk-btn", [txt("← Componenti interni")], { type: "button" }); back.onclick = () => (location.hash = "");
+  const h2 = el("h2", "", [txt(""), el("small")]);
+  const head = el("div", "mk-head", [back, h2]);
+  const prog = el("div", "mk-prog"); const bar = el("div", "mk-prog__bar", [el("i")], { role: "progressbar", "aria-label": "Avanzamento del percorso", "aria-valuemin": 0, "aria-valuemax": 100 }); const pt = el("span", "mk-prog__t");
+  prog.append(bar, pt);
+  const stepper = el("ol", "mk-stepper", [], { "aria-label": "Step del percorso" });
+  const stageEl = el("div", "mk-stage", [], { role: "img" });
+  const bProceed = el("button", "mk-btn mk-btn--primary", [txt("PROSEGUI")], { type: "button" });
+  const bReplay = el("button", "mk-btn", [txt("RIVEDI")], { type: "button" });
+  const bRestart = el("button", "mk-btn", [txt("RICOMINCIA")], { type: "button" });
+  const seg = el("div", "mk-seg", [], { role: "radiogroup", "aria-label": "Velocità delle animazioni" });
+  [["Lenta", 0.5], ["Normale", 1], ["Veloce", 2]].forEach(([l, v]) => {
+    const i = el("input", "", [], { type: "radio", name: "spd", value: v }); if (v === ENG.speed) i.checked = true; i.onchange = () => { ENG.speed = v; };
+    seg.append(el("label", "", [i, el("span", "", [txt(l)])]));
+  });
+  const ctl = el("div", "mk-ctl", [bProceed, bReplay, bRestart, el("div", "mk-ctl__sp", [el("span", "", [txt("Velocità")]), seg])]);
+  const panel = el("div", "mk-panel"); const side = el("div", "mk-panel");
+  const reg = el("details", "mk-reg", [el("summary", "", [txt("Regia dello step (solo mockup): stati iniziale, intermedi e finale")])]); const beats = el("div", "mk-beats"); reg.append(el("p", "", [txt("Clicca uno stato per vederlo subito, senza attendere l'animazione.")]), beats);
+  p.append(head, prog, stepper, stageEl, ctl, el("div", "mk-cols", [panel, side]), reg);
+  STAGE = new Stage(stageEl);
+  UIREF = { h2, bar, pt, stepper, stageEl, bProceed, bReplay, bRestart, panel, side, beats };
+  bProceed.onclick = () => openStep(STATE[SEL.id].cur + 1);
+  bReplay.onclick = () => openStep(STATE[SEL.id].cur, true);
+  bRestart.onclick = () => { STATE[SEL.id] = { done: [], cur: 0 }; save(); openStep(0, true); };
+}
+
+function updateUi() {
+  const U_ = UIREF, st = STATE[SEL.id], steps = STEPS[SEL.id], n = steps.length, cur = st.cur;
+  U_.h2.firstChild.nodeValue = SEL.name; U_.h2.lastChild.textContent = "Metafora: " + SEL.met;
+  U_.pt.textContent = `Step ${cur + 1} di ${n} · ${steps[cur].title}`;
+  const pct = Math.round((st.done.length / n) * 100); U_.bar.firstChild.style.width = pct + "%"; U_.bar.setAttribute("aria-valuenow", pct); U_.bar.setAttribute("aria-valuetext", `${st.done.length} step completati su ${n}`);
+  U_.stepper.replaceChildren(...steps.map((s, i) => {
+    const reach = REVIEW || i === 0 || st.done.includes(i - 1) || st.done.includes(i);
+    const done = st.done.includes(i);
+    const b = el("button", done ? "done" : "", [el("b", "", [txt(done ? "✓" : reach ? String(i + 1) : "🔒")]), el("span", "mk-st-t", [txt(s.title)])], { type: "button", title: s.title + (done ? " (completato)" : reach ? "" : " (bloccato: completa lo step precedente)") });
+    if (i === cur) b.setAttribute("aria-current", "step");
+    if (!reach) b.setAttribute("aria-disabled", "true");
+    b.onclick = () => { if (reach) openStep(i); };
+    return el("li", "", [b]);
+  }));
+  const last = cur === n - 1;
+  U_.bProceed.disabled = PLAYING || last || !(st.done.includes(cur) || REVIEW);
+  U_.bProceed.title = PLAYING ? "Disponibile al termine dell'animazione" : last ? "Ultimo step" : "";
+  U_.bReplay.disabled = false;
+  const s = steps[cur];
+  U_.panel.replaceChildren(el("h3", "", [txt(`${cur + 1}. ${s.title}`)]), ...s.expl.map((t) => el("p", "", [txt(t)])), ...(s.table ? [el("table", "mk-units", [el("caption", "", [txt(s.table.title)]), ...s.table.rows.map(([a, b]) => el("tr", "", [el("td", "", [txt(a)]), el("td", "", [txt("= " + b)])]))])] : []), ...(s.note ? [el("div", "mk-note", [el("b", "", [txt("Precisazione")]), txt(s.note)])] : []));
+  const leg = el("ul", "mk-leg"); s.legend.forEach(([a, b]) => leg.append(el("li", "", [el("s", "", [txt(a)]), el("em", "", [txt("=")]), el("span", "", [txt(b)])])));
+  U_.side.replaceChildren(el("h3", "", [txt("Metafora e componente")]), leg); U_.leg = leg;
+  U_.beats.replaceChildren(...[{ l: "Iniziale" }, ...s.beats.map((b) => ({ l: b.l })).slice(0)].map((b, i) => { const x = el("button", i - 1 === CURBEAT ? "cur" : "", [txt(i === 0 ? "Iniziale" : `${i}. ${b.l}`)], { type: "button" }); x.onclick = () => openStep(cur, false, i - 1); return x; }));
+  U_.stageEl.setAttribute("aria-label", `Animazione: ${s.title}`);
+}
+
+async function openStep(i, replay, jump) {
+  const st = STATE[SEL.id], steps = STEPS[SEL.id];
+  if (i < 0 || i >= steps.length) return;
+  if (RUN) RUN.kill();
+  const run = (RUN = new Run()); st.cur = i; CURBEAT = -1; PLAYING = true; save();
+  history.replaceState(null, "", `#${SEL.id}/${i + 1}`);
+  STAGE.clear(); updateUi();
+  const step = steps[i];
+  const ctx = new Ctx(STAGE, run, { legend: (k) => { const li = UIREF.leg && UIREF.leg.children[k]; li && li.classList.add("on"); } });
+  UIREF.ctx = ctx;
+  const R = step.build(ctx);
+  try {
+    const target = jump === undefined ? steps[i].beats.length - 1 : jump;
+    if (jump !== undefined) {
+      run.inst = true;
+      for (let b = 0; b <= jump; b++) { CURBEAT = b; ctx.say(step.beats[b].cap); await step.beats[b].f(ctx, R); }
+      run.inst = false; CURBEAT = jump; PLAYING = false;
+      if (jump === steps[i].beats.length - 1 && !st.done.includes(i)) { st.done.push(i); save(); }
+      updateUi(); return;
+    }
+    for (let b = 0; b < step.beats.length; b++) {
+      CURBEAT = b; ctx.say(step.beats[b].cap); UIREF.stageEl.setAttribute("aria-label", step.title + ". " + step.beats[b].cap); highlightBeat();
+      await step.beats[b].f(ctx, R);
+    }
+    PLAYING = false; if (!st.done.includes(i)) st.done.push(i); save(); updateUi();
+  } catch (e) { if (e !== CANCEL) { console.error(e); PLAYING = false; updateUi(); } }
+}
+function highlightBeat() { [...UIREF.beats.children].forEach((b, k) => b.classList.toggle("cur", k - 1 === CURBEAT)); }
+
+function route() {
+  const h = location.hash.replace("#", "").split("/");
+  const sel = SELS.find((s) => s.id === h[0]);
+  if (RUN) RUN.kill();
+  if (!sel) { SEL = null; $("#path").hidden = true; $("#home").hidden = false; renderHome(); return; }
+  $("#home").hidden = true; $("#path").hidden = false;
+  if (!SEL || SEL.id !== sel.id || !STAGE) { SEL = sel; buildPath(); } else SEL = sel;
+  const start = h[1] ? Math.max(0, Math.min(STEPS[sel.id].length - 1, +h[1] - 1)) : STATE[sel.id].cur;
+  if (h[1] && START_REVIEW) REVIEW = true;
+  const J = /beat=(-?\d+)/.exec(location.search);
+  openStep(start, false, J ? Math.min(+J[1], STEPS[sel.id][start].beats.length - 1) : undefined);
+}
+let START_REVIEW = /unlock=1/.test(location.search);
+
+/* verifica automatica dell'indipendenza dei percorsi (testi di tutte le schermate) */
+function independence() {
+  const out = [];
+  SELS.forEach((s) => {
+    const texts = [s.met];
+    STEPS[s.id].forEach((st) => { texts.push(st.title, ...st.expl, st.note || "", ...st.legend.flat(), ...(st.table ? st.table.rows.flat() : []), ...st.beats.map((b) => b.cap)); });
+    const hits = FORBID[s.id] ? texts.filter((t) => FORBID[s.id].test(t)) : [];
+    out.push({ id: s.name, n: texts.length, hits, na: !FORBID[s.id] });
+  });
+  return out;
+}
+function renderIndep() {
+  const r = independence(); const t = $("#indep");
+  t.innerHTML = "<thead><tr><th>Percorso</th><th>Testi controllati</th><th>Riferimenti ad altri componenti</th></tr></thead>" +
+    "<tbody>" + r.map((x) => `<tr><th>${x.id}</th><td>${x.n}</td><td>${x.na ? "non applicabile: è il percorso di sintesi e richiama volutamente gli altri componenti" : x.hits.length ? "<b>" + x.hits.length + "</b>: " + x.hits.join(" | ") : "nessuno"}</td></tr>`).join("") + "</tbody>";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("#mk-theme").onclick = (e) => { const d = document.documentElement; const dark = d.dataset.theme !== "dark"; d.dataset.theme = dark ? "dark" : "light"; e.target.setAttribute("aria-pressed", dark); };
+  $("#mk-review").onclick = (e) => { REVIEW = !REVIEW; e.target.setAttribute("aria-pressed", REVIEW); if (SEL) updateUi(); };
+  renderIndep();
+  window.addEventListener("hashchange", route);
+  window.addEventListener("resize", () => STAGE && STAGE.applyCam());
+  route();
+});
+</script>
+</body></html>
