@@ -33,6 +33,7 @@
  * Firma richiesta dall'engine: (container, scenario) => Promise<destroy|undefined>.
  */
 
+import * as animClock from "../../utils/animationClock.js";
 import { createElement, clearChildren } from "../../utils/dom.js";
 import { svgNode } from "../../utils/svg.js";
 import { buildFallbackMessage } from "../../utils/fallbackMessage.js";
@@ -122,7 +123,7 @@ export async function renderHttpCompare(container, scenario) {
   let destroyed = false;
   let P = { ...DEFAULTS };
   const path = () => config.paths[pathIdx];
-  const poseStart = performance.now();
+  const poseStart = animClock.now();
 
   // --- Componente condiviso: barra passaggi, comandi, velocità -----------------------
   const flow = make(
@@ -480,7 +481,7 @@ export async function renderHttpCompare(container, scenario) {
     trayLabel.style.opacity = String(Math.min(1, Math.max(0, (tMs - model.lastEndMs) / 400)) * P.packetsO);
     hackerG.style.opacity = String(P.hackerO);
 
-    dataView.render(reducedMotion ? CANONICAL_POSE : idlePose(performance.now() - poseStart), P.dataSplit, ZERO_ALPHA);
+    dataView.render(reducedMotion ? CANONICAL_POSE : idlePose(animClock.now() - poseStart), P.dataSplit, ZERO_ALPHA);
     dataG.setAttribute("transform", `translate(${P.dataX} ${P.dataY}) scale(${P.dataS})`);
     dataG.style.opacity = String(P.dataO);
     const vaultTransform = `translate(560 340) scale(1.9)`;
@@ -515,7 +516,7 @@ export async function renderHttpCompare(container, scenario) {
   function loop() {
     if (destroyed) return;
     paint();
-    frameId = requestAnimationFrame(loop);
+    frameId = animClock.frame(loop);
   }
   let frameId = 0;
 
@@ -677,12 +678,12 @@ export async function renderHttpCompare(container, scenario) {
   infoButton.element.addEventListener("sl:click", onInfo);
 
   paint();
-  frameId = requestAnimationFrame(loop);
+  frameId = animClock.frame(loop);
 
   return function destroy() {
     destroyed = true;
     motion.cancel();
-    cancelAnimationFrame(frameId);
+    animClock.cancelFrame(frameId);
     flow.element.removeEventListener("sl:step-select", onSelect);
     flow.element.removeEventListener("sl:step-proceed", onProceed);
     flow.element.removeEventListener("sl:step-replay", onReplay);

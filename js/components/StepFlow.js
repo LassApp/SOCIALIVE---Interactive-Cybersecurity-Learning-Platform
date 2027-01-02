@@ -72,6 +72,8 @@
 import { createElement, clearChildren } from "../utils/dom.js";
 import { create as createButton } from "./Button.js";
 import { buildSettingsIcon } from "../utils/settingsIcon.js";
+import * as animClock from "../utils/animationClock.js";
+import { bindPlaybackShortcuts } from "../utils/playbackShortcuts.js";
 import { buildStateIcon } from "../utils/stateIcons.js";
 
 const DEFAULT_PREFIX = "sl-disk-compare";
@@ -111,7 +113,9 @@ export function create(props = {}) {
   const proceedButton = make(createButton({ variant: "primary", label: L().next }));
   const replayButton = make(createButton({ variant: "secondary", label: L().replay }));
   const restartButton = make(createButton({ variant: "secondary", label: L().restart }));
+  const pauseButton = make(createButton({ variant: "secondary", label: L().pause || "Pausa", disabled: true }));
   const actions = createElement("div", { classNames: ui("actions") }, [
+    pauseButton.element,
     proceedButton.element,
     replayButton.element,
     restartButton.element,
@@ -191,6 +195,8 @@ export function create(props = {}) {
     });
 
     const last = cur >= total - 1;
+    if (!playing) animClock.resume();
+    pauseButton.update({ label: animClock.isPaused() ? L().play || "Play" : L().pause || "Pausa", disabled: !playing });
     const nextLocked = !last && locked(cur + 1);
     proceedButton.update({ label: labels.next, disabled: playing || !done.has(cur) || last || nextLocked });
     proceedButton.element.title = playing ? labels.proceedBusy || "" : nextLocked ? labels.stepLocked || "" : "";
@@ -201,7 +207,26 @@ export function create(props = {}) {
     element.dataset.done = String(done.size);
   }
 
-  const emit = (name, detail) => element.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+  const emit = (name, detail) => {
+    // Qualunque nuovo comando esce dalla pausa.
+    if (name !== "sl:speed-change" && animClock.isPaused()) {
+      animClock.resume();
+      render();
+    }
+    element.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+  };
+  const onPause = () => {
+    if (animClock.isPaused()) animClock.resume();
+    else animClock.pause();
+    render();
+  };
+  pauseButton.element.addEventListener("sl:click", onPause);
+  const unbindShortcuts = bindPlaybackShortcuts(actions, {
+    pause: pauseButton.element,
+    next: proceedButton.element,
+    replay: replayButton.element,
+    restart: restartButton.element,
+  });
 
   // --- Eventi ----------------------------------------------------------------------
   const onStepClick = (event) => {
@@ -271,6 +296,7 @@ export function create(props = {}) {
     },
     /** Il consumatore sta avviando il passaggio i. */
     begin(i) {
+      animClock.resume();
       cur = i;
       playing = true;
       render();
@@ -283,11 +309,13 @@ export function create(props = {}) {
     },
     /** Animazione interrotta: nessun completamento. */
     interrupt() {
+      animClock.resume();
       playing = false;
       render();
     },
     /** Ricomincia: azzera storico e posizione. */
     reset() {
+      animClock.resume();
       cur = 0;
       done = new Set();
       playing = false;
@@ -303,6 +331,9 @@ export function create(props = {}) {
     destroy() {
       if (destroyed) return;
       destroyed = true;
+      unbindShortcuts();
+      animClock.resume();
+      pauseButton.element.removeEventListener("sl:click", onPause);
       setSettingsOpen(false);
       stepList.removeEventListener("click", onStepClick);
       proceedButton.element.removeEventListener("sl:click", onProceed);

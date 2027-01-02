@@ -24,6 +24,7 @@
  * Il fattore è letto a ogni attesa: un cambio di velocità durante la
  * simulazione vale dall'attesa successiva.
  */
+import * as animClock from "./animationClock.js";
 
 export function createMotion({ getSpeed = () => 1, isReduced = () => false } = {}) {
   let current = null;
@@ -42,7 +43,7 @@ export function createMotion({ getSpeed = () => 1, isReduced = () => false } = {
         return new Promise((resolve) => {
           if (!alive) return resolve(false);
           const entry = { resolve };
-          entry.timer = setTimeout(() => {
+          entry.timer = animClock.timeout(() => {
             pending.delete(entry);
             resolve(alive);
           }, ms * factor());
@@ -54,22 +55,22 @@ export function createMotion({ getSpeed = () => 1, isReduced = () => false } = {
         return new Promise((resolve) => {
           if (!alive) return resolve(false);
           const duration = ms * factor();
-          const start = performance.now();
+          const start = animClock.now();
           const tick = (now) => {
             if (!alive) return resolve(false);
             const p = duration <= 0 ? 1 : Math.min(1, (now - start) / duration);
             onFrame(p);
-            if (p < 1) frameId = requestAnimationFrame(tick);
+            if (p < 1) frameId = animClock.frame(tick);
             else resolve(true);
           };
-          frameId = requestAnimationFrame(tick);
+          frameId = animClock.frame(tick);
         });
       },
       cancel() {
         alive = false;
-        cancelAnimationFrame(frameId);
+        animClock.cancelFrame(frameId);
         pending.forEach((entry) => {
-          clearTimeout(entry.timer);
+          animClock.clearTimer(entry.timer);
           entry.resolve(false);
         });
         pending.clear();

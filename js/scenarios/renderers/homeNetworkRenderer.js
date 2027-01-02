@@ -36,6 +36,7 @@
  * Firma richiesta dall'engine: (container, scenario) => Promise<destroy|undefined>.
  */
 
+import * as animClock from "../../utils/animationClock.js";
 import { createElement } from "../../utils/dom.js";
 import { buildFallbackMessage } from "../../utils/fallbackMessage.js";
 import { createLocalJsonResource } from "../../repositories/localJsonRepository.js";
@@ -337,12 +338,12 @@ export async function renderHomeNetwork(container, scenario) {
   (function loop(now) {
     if (destroyed) return;
     if (scene) drawToken(scene, now, reducedQuery.matches);
-    rafId = requestAnimationFrame(loop);
+    rafId = animClock.frame(loop);
   })(0);
 
   return function destroy() {
     destroyed = true;
-    cancelAnimationFrame(rafId);
+    animClock.cancelFrame(rafId);
     motion.cancel();
     observer.disconnect();
     dialog.destroy();

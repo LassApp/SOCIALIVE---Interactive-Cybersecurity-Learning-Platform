@@ -25,6 +25,7 @@
  *   { element, render(state), resize(), destroy() }
  */
 
+import * as animClock from "./animationClock.js";
 import { createElement, clearChildren } from "../utils/dom.js";
 import { svgNode } from "../utils/svg.js";
 import { idlePose } from "../utils/tesseract.js";
@@ -169,7 +170,7 @@ export function createCookieScene({ config, onInspect, inspectLabel = "Mostra il
   let current = null;
   let frameId = 0;
   let destroyed = false;
-  const poseStart = performance.now();
+  const poseStart = animClock.now();
 
   const cam = el("div", [`${C}__cam`]);
   const scaler = createElement("div", { classNames: [`${C}__scaler`] }, [cam]);
@@ -235,12 +236,12 @@ export function createCookieScene({ config, onInspect, inspectLabel = "Mostra il
     if (destroyed) return;
     if (current) {
       Object.entries(ctx.packets).forEach(([id, view]) => {
-        if (current.el[id].op > 0.01) view.render(idlePose(performance.now() - poseStart), 0, [1, 1, 1, 1]);
+        if (current.el[id].op > 0.01) view.render(idlePose(animClock.now() - poseStart), 0, [1, 1, 1, 1]);
       });
     }
-    frameId = requestAnimationFrame(loop);
+    frameId = animClock.frame(loop);
   }
-  frameId = requestAnimationFrame(loop);
+  frameId = animClock.frame(loop);
 
   function resize() {
     const width = element.clientWidth;
@@ -252,7 +253,7 @@ export function createCookieScene({ config, onInspect, inspectLabel = "Mostra il
 
   function destroy() {
     destroyed = true;
-    cancelAnimationFrame(frameId);
+    animClock.cancelFrame(frameId);
     if (observer) observer.disconnect();
     window.removeEventListener("resize", resize);
     element.remove();

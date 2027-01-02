@@ -114,3 +114,25 @@
 .sl-button[hidden] {
   display: none;
 }
+
+/* Suggerimento con il tasto della tastiera (solo dove esiste il passaggio del mouse). */
+.sl-button[data-key] { position: relative; }
+.sl-button[data-key]:disabled { pointer-events: auto; }
+@media (hover: hover) {
+  .sl-button[data-key]:hover::after {
+    content: attr(data-key);
+    content: attr(data-key) / ""; /* non entra nel nome accessibile */
+    position: absolute;
+    bottom: calc(100% + var(--sl-space-2));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding: var(--sl-space-1) var(--sl-space-2);
+    border-radius: var(--sl-radius-sm);
+    background: var(--sl-color-text-primary);
+    color: var(--sl-color-bg-surface);
+    font-size: var(--sl-font-size-xs);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}

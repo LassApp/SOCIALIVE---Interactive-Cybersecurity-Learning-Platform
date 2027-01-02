@@ -3,6 +3,7 @@
  * Una sola scena 3D continua su canvas; passaggi e controlli sono quelli condivisi (StepFlow,
  * createMotion). I testi didattici stanno in data/scenarios/le-reti/content.json.
  */
+import * as animClock from "../../utils/animationClock.js";
 import { createElement, clearChildren } from "../../utils/dom.js";
 import { svgNode } from "../../utils/svg.js";
 import { buildFallbackMessage } from "../../utils/fallbackMessage.js";
@@ -100,7 +101,7 @@ export async function renderNetScales(container, scenario) {
 
   let lastT = 0;
   function frame(t) {
-    raf = requestAnimationFrame(frame);
+    raf = animClock.frame(frame);
     if (!renderer) return;
     const dt = Math.min(64, t - lastT); lastT = t;
     if (S.wan.idle && !reduced.matches) S.wan.spin -= dt * 0.00011;
@@ -253,7 +254,7 @@ export async function renderNetScales(container, scenario) {
     observer = new ResizeObserver(() => { renderer.resize(); ui.stage.classList.toggle("sl-reti-stage--narrow", ui.stage.clientWidth < 560); });
     observer.observe(ui.stage);
     renderer.resize();
-    raf = requestAnimationFrame(frame);
+    raf = animClock.frame(frame);
     playStep(0);
   }
 
@@ -263,7 +264,7 @@ export async function renderNetScales(container, scenario) {
   return function destroy() {
     playId += 1;
     motion.cancel();
-    cancelAnimationFrame(raf);
+    animClock.cancelFrame(raf);
     observer.disconnect();
     flow.destroy();
     root.remove();

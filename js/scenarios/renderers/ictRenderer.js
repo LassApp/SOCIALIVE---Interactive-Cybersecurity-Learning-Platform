@@ -4,6 +4,7 @@
  * fasi precedenti, poi l'animazione della fase corrente.
  * Firma richiesta dall'engine: (container, scenario) => Promise<destroy|undefined>.
  */
+import * as animClock from "../../utils/animationClock.js";
 import {createElement as h} from "../../utils/dom.js";
 import {create as createButton} from "../../components/Button.js";
 import {create as createStepFlow} from "../../components/StepFlow.js";
@@ -62,7 +63,7 @@ function createPath(path,draw,content,product,reduced){
   flow.complete(n);
  }
  function tick(now){
-  frame=requestAnimationFrame(tick);
+  frame=animClock.frame(tick);
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(element.hidden)return;
   if(!reduced.matches){clock+=dt*speed;if(state.run)state.belt+=dt*speed*.5*state.run}
@@ -72,11 +73,11 @@ function createPath(path,draw,content,product,reduced){
  ["select","proceed","replay"].forEach(n=>flow.element.addEventListener(`sl:step-${n}`,onStep));
  flow.element.addEventListener("sl:step-restart",()=>{motion.cancel();flow.reset();play(0)});
  flow.element.addEventListener("sl:speed-change",e=>{speed=e.detail.speed});
- frame=requestAnimationFrame(tick);
+ frame=animClock.frame(tick);
  return{element,
   enter(){element.hidden=false;play(started?current:0)},
   leave(){element.hidden=true;motion.cancel();flow.interrupt()},
-  destroy(){cancelAnimationFrame(frame);motion.cancel();element.remove()}};
+  destroy(){animClock.cancelFrame(frame);motion.cancel();element.remove()}};
 }
 
 export async function renderIct(container,scenario){
